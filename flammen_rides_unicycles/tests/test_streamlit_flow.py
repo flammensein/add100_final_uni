@@ -108,6 +108,76 @@ class GuidedOrderFlowTests(unittest.TestCase):
             ).disabled
         )
 
+    def test_separate_shipping_survives_toggle_and_edit_build(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        for label in (
+            "Continue to saddle & seatpost",
+            "Continue to rim & drivetrain",
+            "Review build",
+            "Confirm build and continue to billing & shipping",
+        ):
+            self.click(app, label)
+        app.checkbox(key="same_as_billing").uncheck().run()
+        shipping_fields = {
+            "shipping_name": "Test Recipient",
+            "shipping_address": "123 Test Way",
+            "shipping_city": "Test City",
+            "shipping_state": "CA",
+            "shipping_zip": "90210",
+        }
+        for key, value in shipping_fields.items():
+            app.text_input(key=key).set_value(value).run()
+        app.checkbox(key="same_as_billing").check().run()
+        app.checkbox(key="same_as_billing").uncheck().run()
+        for key, value in shipping_fields.items():
+            self.assertEqual(app.text_input(key=key).value, value)
+        app.radio(key="app_page").set_value("Manage orders").run()
+        self.click(app, "Keep editing")
+        for key, value in shipping_fields.items():
+            self.assertEqual(app.text_input(key=key).value, value)
+        app.checkbox(key="same_as_billing").check().run()
+        self.click(app, "Edit build")
+        self.click(app, "Confirm build and continue to billing & shipping")
+        app.checkbox(key="same_as_billing").uncheck().run()
+        for key, value in shipping_fields.items():
+            self.assertEqual(app.text_input(key=key).value, value)
+
+    def test_navigation_requires_confirmation_before_discarding_draft(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        app.selectbox(key="frame_brand").select("Club Unicycles").run()
+        app.radio(key="app_page").set_value("Manage orders").run()
+        self.assertTrue(any("discard" in warning.value.lower() for warning in app.warning))
+        self.click(app, "Keep editing")
+        self.assertEqual(app.selectbox(key="frame_brand").value, "Club Unicycles")
+        self.click(app, "Continue to saddle & seatpost")
+        app.radio(key="app_page").set_value("Manage orders").run()
+        self.click(app, "Discard and switch")
+        app.radio(key="app_page").set_value("Build a unicycle").run()
+        self.assertEqual(app.selectbox(key="frame_brand").value, "Nimbus Unicycles")
+        self.assertTrue(any("1 of 5" in caption.value for caption in app.caption))
+
+    def test_navigation_protects_saved_order_edit(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30)
+        app.secrets["admin_password"] = "test-password"
+        app.run()
+        self.create_order(app)
+        app.radio(key="app_page").set_value("Manage orders").run()
+        app.text_input(key="admin_password_input").set_value("test-password")
+        self.click(app, "Sign in")
+        self.click(app, "Edit selected order")
+        app.radio(key="app_page").set_value("Build a unicycle").run()
+        self.click(app, "Keep editing")
+        self.assertEqual(app.radio(key="app_page").value, "Manage orders")
+        self.assertEqual(len(order_storage.read_orders()), 1)
+        app.selectbox(key="frame_brand").select("Club Unicycles").run()
+        self.click(app, "Return to saved orders")
+        self.click(app, "Keep editing")
+        self.assertEqual(app.selectbox(key="frame_brand").value, "Club Unicycles")
+        app.radio(key="app_page").set_value("Build a unicycle").run()
+        self.click(app, "Discard and switch")
+        self.assertEqual(app.selectbox(key="frame_brand").value, "Nimbus Unicycles")
+        self.assertEqual(len(order_storage.read_orders()), 1)
+
     def test_admin_login_edit_and_confirmed_delete(self) -> None:
         app = AppTest.from_file(str(APP_PATH), default_timeout=30)
         app.secrets["admin_password"] = "test-password"
@@ -181,6 +251,8 @@ class GuidedOrderFlowTests(unittest.TestCase):
         self.assertTrue(any("changed or was deleted" in error.value for error in app.error))
         self.assertTrue(order_storage.read_orders()[0]["external_change"])
         self.click(app, "Sign out")
+        self.assertTrue(any("discard" in warning.value.lower() for warning in app.warning))
+        self.click(app, "Discard and continue")
         self.assertNotIn("Select an order", {item.label for item in app.selectbox})
         self.assertIn("Administrator password", {item.label for item in app.text_input})
 
