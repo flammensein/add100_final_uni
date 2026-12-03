@@ -5,21 +5,21 @@ import hmac
 import streamlit as st
 
 from configurator import (
-   _compatible_rims,
-   _compatible_saddles,
-   _compatible_seat_posts,
-   _compatible_tires,
-   _frame_seatpost_diameter,
+    _compatible_rims,
+    _compatible_saddles,
+    _compatible_seat_posts,
+    _compatible_tires,
+    _frame_seatpost_diameter,
 )
 from checkout import _calculate_financials, format_invoice
 from dictionaries import get_catalog
 from order_management import _edit_conflicts
 from order_storage import (
-   create_order,
-   delete_order,
-   generate_invoice_number,
-   read_orders,
-   update_order,
+    create_order,
+    delete_order,
+    generate_invoice_number,
+    read_orders,
+    update_order,
 )
 from pos_defaults import (
     BASE_PRICE,
@@ -97,9 +97,7 @@ def _render_frame_step(draft):
     selected_model = st.selectbox(
         "Model",
         model_names,
-        format_func=lambda model: (
-            f"{model} ({models[model]['wheel_size']} wheel)"
-        ),
+        format_func=lambda model: (f"{model} ({models[model]['wheel_size']} wheel)"),
         index=_option_index(model_names, draft.get("selected_model")),
         key=f"model_{frame_brand}",
     )
@@ -118,11 +116,7 @@ def _render_frame_step(draft):
     ):
         st.warning("The previous tire does not fit this wheel. Choose a replacement.")
     saved_tire_brand = next(
-        (
-            brand
-            for brand in compatible_tires
-            if saved_tire.startswith(f"{brand} ")
-        ),
+        (brand for brand in compatible_tires if saved_tire.startswith(f"{brand} ")),
         None,
     )
     saved_tire_size = (
@@ -176,7 +170,9 @@ def _render_saddle_step(draft):
             st.error("No saddles have a compatible seatpost for this frame.")
             st.stop()
         if saved_saddle and saved_saddle.get("saddle_name") not in saddle_names:
-            st.warning("The previous saddle is incompatible with this frame. Choose a replacement.")
+            st.warning(
+                "The previous saddle is incompatible with this frame. Choose a replacement."
+            )
         saddle_name = st.selectbox(
             "Saddle",
             saddle_names,
@@ -282,7 +278,9 @@ def _render_drivetrain_step(draft):
     col1, col2 = st.columns(2)
     with col1:
         if saved_rim and saved_rim.get("rim_model") not in compatible_rims:
-            st.warning("The previous rim does not fit this wheel. Choose a replacement.")
+            st.warning(
+                "The previous rim does not fit this wheel. Choose a replacement."
+            )
         rim_name = st.selectbox(
             "Rim",
             compatible_rims,
@@ -402,9 +400,13 @@ def _render_drivetrain_step(draft):
 
 def _render_build_review(order_data):
     st.header("Review your build")
-    st.caption("Billing and shipping details come after you confirm this configuration.")
+    st.caption(
+        "Billing and shipping details come after you confirm this configuration."
+    )
     try:
-        conflicts = _edit_conflicts(order_data, order_data["brakes"]["brakes_installed"])
+        conflicts = _edit_conflicts(
+            order_data, order_data["brakes"]["brakes_installed"]
+        )
     except (KeyError, ValueError) as error:
         st.error(f"Cannot validate this build: {error}")
         return
@@ -541,7 +543,9 @@ def _render_checkout(order_data):
                 value=saved_billing.get("state", ""),
                 max_chars=2,
                 key="billing_state",
-            ).strip().upper(),
+            )
+            .strip()
+            .upper(),
             "zip_code": st.text_input(
                 "ZIP code",
                 value=saved_billing.get("zip_code", ""),
@@ -598,7 +602,9 @@ def _render_checkout(order_data):
                     value=saved_destination.get("state", ""),
                     max_chars=2,
                     key="shipping_state",
-                ).strip().upper(),
+                )
+                .strip()
+                .upper(),
                 "zip_code": st.text_input(
                     "Shipping ZIP code",
                     value=saved_destination.get("zip_code", ""),
@@ -688,8 +694,11 @@ def _render_checkout(order_data):
                 if editing_invoice:
                     original_order = st.session_state["editing_original"]
                     current_order = next(
-                        (order for order in read_orders()
-                         if order["invoice_num"] == editing_invoice),
+                        (
+                            order
+                            for order in read_orders()
+                            if order["invoice_num"] == editing_invoice
+                        ),
                         None,
                     )
                     if current_order != original_order:
@@ -701,11 +710,13 @@ def _render_checkout(order_data):
                     update_order(invoice_num, {**order_data, "financials": financials})
                 else:
                     invoice_num = generate_invoice_number()
-                    create_order({
-                        "invoice_num": invoice_num,
-                        **order_data,
-                        "financials": financials,
-                    })
+                    create_order(
+                        {
+                            "invoice_num": invoice_num,
+                            **order_data,
+                            "financials": financials,
+                        }
+                    )
             except (OSError, ValueError, KeyError) as error:
                 st.error(f"Could not save the order: {error}")
             else:
@@ -728,8 +739,13 @@ def _render_checkout(order_data):
 
 def _clear_order_draft():
     for key in (
-        "flow_step", "draft_order", "checkout_draft", "editing_invoice",
-        "editing_original", "submitted_invoice", "submitted_invoice_num",
+        "flow_step",
+        "draft_order",
+        "checkout_draft",
+        "editing_invoice",
+        "editing_original",
+        "submitted_invoice",
+        "submitted_invoice_num",
         "submission_message",
     ):
         st.session_state.pop(key, None)
@@ -753,15 +769,21 @@ def _render_order_management():
     try:
         password = st.secrets["admin_password"]
     except (FileNotFoundError, KeyError):
-        st.error("Order management is unavailable: configure the admin_password Streamlit secret.")
+        st.error(
+            "Order management is unavailable: configure the admin_password Streamlit secret."
+        )
         return
     if not isinstance(password, str) or not password.strip():
-        st.error("Order management is unavailable: admin_password must be a non-empty string.")
+        st.error(
+            "Order management is unavailable: admin_password must be a non-empty string."
+        )
         return
 
     if not st.session_state.get("admin_authenticated", False):
         with st.form("admin_login", clear_on_submit=True):
-            st.text_input("Administrator password", type="password", key="admin_password_input")
+            st.text_input(
+                "Administrator password", type="password", key="admin_password_input"
+            )
             st.form_submit_button("Sign in", on_click=_check_admin_password)
         if st.session_state.get("admin_login_failed", False):
             st.error("Incorrect administrator password.")
@@ -773,7 +795,10 @@ def _render_order_management():
         _clear_order_draft()
         st.rerun()
 
-    if st.session_state.get("editing_invoice") or st.session_state.get("flow_step") == "submitted":
+    if (
+        st.session_state.get("editing_invoice")
+        or st.session_state.get("flow_step") == "submitted"
+    ):
         if st.sidebar.button("Return to saved orders"):
             _clear_order_draft()
             st.rerun()
@@ -796,8 +821,11 @@ def _render_order_management():
     financials = order.get("financials") or _calculate_financials(order)
     st.code(
         format_invoice(
-            order, invoice_num, financials["subtotal"],
-            financials["tax_amount"], financials["total_cost"],
+            order,
+            invoice_num,
+            financials["subtotal"],
+            financials["tax_amount"],
+            financials["total_cost"],
         ),
         language=None,
     )
@@ -806,7 +834,8 @@ def _render_order_management():
     edit_col, delete_col = st.columns(2)
     if edit_col.button("Edit selected order"):
         draft = {
-            key: value for key, value in order.items()
+            key: value
+            for key, value in order.items()
             if key not in {"invoice_num", "financials"}
         }
         billing = draft.get("billing", {})
@@ -817,12 +846,17 @@ def _render_order_management():
             destination.get(key) == billing.get(key) for key in address_fields
         )
         shipping_choice = next(
-            (key for key, spec in SHIPPING_METHODS.items()
-             if spec["name"] == shipping.get("method_name")),
+            (
+                key
+                for key, spec in SHIPPING_METHODS.items()
+                if spec["name"] == shipping.get("method_name")
+            ),
             None,
         )
         if shipping_choice is None:
-            st.error("The order's shipping method is no longer available; it cannot be edited.")
+            st.error(
+                "The order's shipping method is no longer available; it cannot be edited."
+            )
             return
         st.session_state["draft_order"] = draft
         st.session_state["editing_invoice"] = invoice_num
