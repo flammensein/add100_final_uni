@@ -1,4 +1,11 @@
-"""Default values and validation options for point-of-sale checkout."""
+"""
+-----------------------------------------------------------------------
+ASSIGNMENT 13B: Python Portion of Final
+Project: Flammen Rides Unicycles v4.0.0
+Module: Point-of-sale defaults and validation options
+Entry point: main.py
+-----------------------------------------------------------------------
+"""
 
 import re
 

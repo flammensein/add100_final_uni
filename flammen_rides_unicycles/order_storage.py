@@ -1,4 +1,11 @@
-"""Persistent JSON storage for submitted unicycle orders."""
+"""
+-----------------------------------------------------------------------
+ASSIGNMENT 13B: Python Portion of Final
+Project: Flammen Rides Unicycles v4.0.0
+Module: Persistent order storage
+Entry point: main.py
+-----------------------------------------------------------------------
+"""
 
 import json
 import os
@@ -7,7 +14,6 @@ from pathlib import Path
 from uuid import uuid4
 
 ORDERS_FILE: Path = Path(__file__).with_name("orders.json")
-# ℹ️ Order records contain mixed JSON values, so their annotations stay at dict/list level.
 
 
 def read_orders() -> list:
@@ -15,7 +21,7 @@ def read_orders() -> list:
     if not ORDERS_FILE.exists():
         return []
 
-    # 📁 JSON parsing is O(n) in the size of the order-history file.
+    # Parsing is O(B), where B is the size of the JSON data.
     with ORDERS_FILE.open(encoding="utf-8") as file:
         orders = json.load(file)
 
@@ -30,7 +36,7 @@ def read_orders() -> list:
 
 def generate_invoice_number() -> str:
     """Generate an invoice identifier not already present in the order file."""
-    # 🧠 Build the existing-ID set in O(n); membership checks are O(1) on average.
+    # Building the set scans N saved orders; ID lookup is O(1) on average.
     existing_numbers = {order["invoice_num"] for order in read_orders()}
     while True:
         invoice_num = f"INV-{uuid4().hex[:8].upper()}"
@@ -43,7 +49,7 @@ def _write_orders(orders: list) -> None:
     temporary_path = None
     try:
         # 💾 A same-directory temporary file keeps os.replace on one filesystem.
-        # 🧠 JSON serialization and replacement are O(n) in the saved history.
+        # Serialization takes O(B), where B is the size of the output JSON.
         with tempfile.NamedTemporaryFile(
             mode="w",
             encoding="utf-8",
@@ -69,10 +75,10 @@ def create_order(order: dict) -> dict:
         raise ValueError("An order must include a non-empty invoice_num.")
 
     orders = read_orders()
+    # Duplicate checking scans saved orders; file I/O depends on JSON size.
     if any(saved["invoice_num"] == invoice_num for saved in orders):
         raise ValueError(f"Order {invoice_num} already exists.")
 
-    # 💾 Reading, checking, and rewriting the history make order creation O(n).
     saved_order = {"invoice_num": invoice_num}
     saved_order.update(
         {key: value for key, value in order.items() if key != "invoice_num"}
@@ -88,7 +94,7 @@ def update_order(invoice_num: str, updates: dict) -> dict:
         raise ValueError("An order's invoice_num cannot be changed.")
 
     orders = read_orders()
-    # 🧠 Finding the order and rewriting JSON are both O(n) in saved order count.
+    # Finding the order scans saved orders; rewriting depends on JSON size.
     for index, order in enumerate(orders):
         if order["invoice_num"] == invoice_num:
             updated_order = dict(order)
@@ -103,7 +109,7 @@ def update_order(invoice_num: str, updates: dict) -> dict:
 def delete_order(invoice_num: str) -> dict:
     """Remove and return a saved order."""
     orders = read_orders()
-    # 🧠 Locate and remove one record in O(n), then rewrite the remaining history.
+    # Finding and removing an order take O(N), where N is the saved order count.
     for index, order in enumerate(orders):
         if order["invoice_num"] == invoice_num:
             deleted_order = orders.pop(index)

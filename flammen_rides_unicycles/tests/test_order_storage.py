@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from flammen_rides_unicycles import order_storage
-from flammen_rides_unicycles import main as configurator
+from flammen_rides_unicycles import order_management
 from flammen_rides_unicycles.main import format_invoice
 
 
@@ -103,12 +103,14 @@ class OrderStorageTests(unittest.TestCase):
         output = StringIO()
         with (
             patch.object(
-                configurator, "generate_invoice_number", return_value="INV-SUBMIT"
+                order_management,
+                "generate_invoice_number",
+                return_value="INV-SUBMIT",
             ),
-            patch.object(configurator, "get_menu_choice", return_value="1"),
+            patch.object(order_management, "get_menu_choice", return_value="1"),
             redirect_stdout(output),
         ):
-            status = configurator.final_order(order)
+            status = order_management.final_order(order)
 
         self.assertEqual(status, "SUBMITTED")
         self.assertIn("INV-SUBMIT", output.getvalue())
