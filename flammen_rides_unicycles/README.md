@@ -27,6 +27,9 @@ python3 -m streamlit run flammen_rides_unicycles/streamlit_app.py
 The guided build uses the same catalog and component compatibility rules as the
 command-line app. Customers confirm their build before entering billing and
 shipping details. Payment selections are recorded but no payment is processed.
+Separate shipping details are retained when toggling the billing-address
+option. Switching sidebar views while an order is in progress asks for
+confirmation before discarding the draft.
 
 The **Manage orders** sidebar option allows an administrator to view, edit, and
 delete saved orders. To enable it locally, create `.streamlit/secrets.toml` in

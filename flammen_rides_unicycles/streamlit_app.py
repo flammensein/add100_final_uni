@@ -66,6 +66,10 @@ def _save_build(section):
     }
 
 
+def _mark_draft_started():
+    st.session_state["draft_started"] = True
+
+
 def _render_frame_step(draft):
     st.header("Choose your frame and tire")
     st.caption("Start with a frame. Tire choices will be limited to its wheel size.")
@@ -91,6 +95,7 @@ def _render_frame_step(draft):
         brands,
         index=_option_index(brands, draft.get("frame_brand")),
         key="frame_brand",
+        on_change=_mark_draft_started,
     )
     models = UNICYCLE_BRANDS[frame_brand]
     model_names = available_models[frame_brand]
@@ -100,6 +105,7 @@ def _render_frame_step(draft):
         format_func=lambda model: (f"{model} ({models[model]['wheel_size']} wheel)"),
         index=_option_index(model_names, draft.get("selected_model")),
         key=f"model_{frame_brand}",
+        on_change=_mark_draft_started,
     )
     wheel_size = models[selected_model]["wheel_size"]
 
@@ -133,6 +139,7 @@ def _render_frame_step(draft):
             tire_brands,
             index=_option_index(tire_brands, saved_tire_brand),
             key=f"tire_brand_{wheel_size}",
+            on_change=_mark_draft_started,
         )
     with col2:
         tire_sizes = compatible_tires[tire_brand]
@@ -141,6 +148,7 @@ def _render_frame_step(draft):
             tire_sizes,
             index=_option_index(tire_sizes, saved_tire_size),
             key=f"tire_size_{wheel_size}_{tire_brand}",
+            on_change=_mark_draft_started,
         )
 
     return {
@@ -502,10 +510,27 @@ def _checkout_errors(billing, shipping):
     return errors
 
 
+def _remember_separate_shipping():
+    if st.session_state["same_as_billing"]:
+        st.session_state["separate_shipping_destination"] = {
+            field: st.session_state.get(key, "")
+            for field, key in (
+                ("full_name", "shipping_name"),
+                ("address", "shipping_address"),
+                ("city", "shipping_city"),
+                ("state", "shipping_state"),
+                ("zip_code", "shipping_zip"),
+            )
+        }
+
+
 def _render_checkout(order_data):
     checkout_draft = st.session_state.get("checkout_draft", {})
     saved_billing = checkout_draft.get("billing", {})
-    saved_destination = checkout_draft.get("destination", {})
+    saved_destination = st.session_state.get(
+        "separate_shipping_destination",
+        checkout_draft.get("separate_destination", checkout_draft.get("destination", {})),
+    )
 
     st.header("Billing and shipping")
     st.caption("Your build is confirmed. Complete these details to place the order.")
@@ -571,6 +596,7 @@ def _render_checkout(order_data):
             "Use billing address for shipping",
             value=checkout_draft.get("same_as_billing", True),
             key="same_as_billing",
+            on_change=_remember_separate_shipping,
         )
         if same_as_billing:
             destination = {
@@ -670,9 +696,12 @@ def _render_checkout(order_data):
         )
 
     if edit_build:
+        separate_destination = saved_destination if same_as_billing else destination
+        st.session_state["separate_shipping_destination"] = separate_destination
         st.session_state["checkout_draft"] = {
             "billing": billing,
             "destination": destination,
+            "separate_destination": separate_destination,
             "same_as_billing": same_as_billing,
             "payment_method": payment_method,
             "shipping_choice": shipping_choice,
@@ -741,18 +770,75 @@ def _clear_order_draft():
     for key in (
         "flow_step",
         "draft_order",
+        "draft_started",
         "checkout_draft",
+        "separate_shipping_destination",
         "editing_invoice",
         "editing_original",
+        "pending_page",
+        "pending_order_action",
         "submitted_invoice",
         "submitted_invoice_num",
         "submission_message",
     ):
         st.session_state.pop(key, None)
+    for key in list(st.session_state):
+        if key == "frame_brand" or key.startswith(
+            ("model_", "tire_brand_", "tire_size_")
+        ):
+            st.session_state.pop(key, None)
+
+
+def _has_order_draft():
+    return bool(
+        st.session_state.get("draft_started")
+        or st.session_state.get("draft_order")
+        or st.session_state.get("editing_invoice")
+    ) and st.session_state.get("flow_step") != "submitted"
 
 
 def _change_page():
+    requested_page = st.session_state["app_page"]
+    current_page = st.session_state["current_page"]
+    st.session_state.pop("pending_order_action", None)
+    if _has_order_draft():
+        st.session_state["pending_page"] = requested_page
+        st.session_state["app_page"] = current_page
+    else:
+        _clear_order_draft()
+        st.session_state["current_page"] = requested_page
+
+
+def _keep_editing():
+    st.session_state.pop("pending_page", None)
+    st.session_state.pop("pending_order_action", None)
+
+
+def _discard_and_switch():
+    page = st.session_state.pop("pending_page")
     _clear_order_draft()
+    st.session_state["current_page"] = page
+    st.session_state["app_page"] = page
+
+
+def _finish_order_action(action):
+    if action == "sign_out":
+        st.session_state["admin_authenticated"] = False
+        st.session_state.pop("admin_login_failed", None)
+    _clear_order_draft()
+
+
+def _request_order_action(action):
+    st.session_state.pop("pending_page", None)
+    if _has_order_draft():
+        st.session_state["pending_order_action"] = action
+    else:
+        _finish_order_action(action)
+
+
+def _discard_and_continue():
+    action = st.session_state.pop("pending_order_action")
+    _finish_order_action(action)
 
 
 def _check_admin_password():
@@ -789,19 +875,17 @@ def _render_order_management():
             st.error("Incorrect administrator password.")
         return
 
-    if st.sidebar.button("Sign out"):
-        st.session_state["admin_authenticated"] = False
-        st.session_state.pop("admin_login_failed", None)
-        _clear_order_draft()
-        st.rerun()
+    st.sidebar.button("Sign out", on_click=_request_order_action, args=("sign_out",))
 
     if (
         st.session_state.get("editing_invoice")
         or st.session_state.get("flow_step") == "submitted"
     ):
-        if st.sidebar.button("Return to saved orders"):
-            _clear_order_draft()
-            st.rerun()
+        st.sidebar.button(
+            "Return to saved orders",
+            on_click=_request_order_action,
+            args=("return_to_orders",),
+        )
         return True
 
     message = st.session_state.pop("order_management_message", None)
@@ -892,12 +976,21 @@ st.caption(
     "only after you confirm the build."
 )
 
+st.session_state.setdefault("current_page", "Build a unicycle")
 page = st.sidebar.radio(
     "Navigation",
     ["Build a unicycle", "Manage orders"],
     key="app_page",
     on_change=_change_page,
 )
+if st.session_state.get("pending_page"):
+    st.sidebar.warning("Switching pages will discard your current order draft.")
+    st.sidebar.button("Keep editing", on_click=_keep_editing)
+    st.sidebar.button("Discard and switch", on_click=_discard_and_switch)
+elif st.session_state.get("pending_order_action"):
+    st.sidebar.warning("This action will discard your current order draft.")
+    st.sidebar.button("Keep editing", on_click=_keep_editing)
+    st.sidebar.button("Discard and continue", on_click=_discard_and_continue)
 if page == "Manage orders" and not _render_order_management():
     st.stop()
 
