@@ -11,7 +11,7 @@ from configurator import (
     _compatible_tires,
     _frame_seatpost_diameter,
 )
-from checkout import _calculate_financials, format_invoice
+from checkout import format_invoice
 from dictionaries import get_catalog
 from order_management import _edit_conflicts
 from order_storage import (
@@ -22,11 +22,14 @@ from order_storage import (
     update_order,
 )
 from pos_defaults import (
-    BASE_PRICE,
     EMAIL_PATTERN,
     SHIPPING_METHODS,
     US_STATE_CODES,
     ZIP_CODE_PATTERN,
+)
+from pricing import (
+    PricingUnavailable, financials_for, has_complete_starter, load_prices,
+    quote_build, unchanged_build,
 )
 
 st.set_page_config(page_title="Flammen Rides Unicycles", page_icon="🚲", layout="wide")
@@ -73,6 +76,16 @@ def _mark_draft_started():
 def _render_frame_step(draft):
     st.header("Choose your frame and tire")
     st.caption("Start with a frame. Tire choices will be limited to its wheel size.")
+    if not st.session_state.get("editing_original"):
+        try:
+            pricing_ready = has_complete_starter(load_prices())
+        except PricingUnavailable as error:
+            st.error(f"Pricing is unavailable: {error}")
+        else:
+            if not pricing_ready:
+                st.warning(
+                    "Pricing is being verified. New build checkout is currently unavailable."
+                )
 
     try:
         available_models = {
@@ -406,6 +419,20 @@ def _render_drivetrain_step(draft):
     }
 
 
+def _build_price(order_data):
+    original = st.session_state.get("editing_original")
+    if original is not None and unchanged_build(order_data, original):
+        financials = financials_for(
+            {**order_data, "shipping": {"shipping_cost": 0}}, original=original
+        )
+        return None, financials, True
+    quote = quote_build(order_data)
+    financials = financials_for(
+        {**order_data, "shipping": {"shipping_cost": 0}}, quote=quote
+    )
+    return quote, financials, False
+
+
 def _render_build_review(order_data):
     st.header("Review your build")
     st.caption(
@@ -462,12 +489,27 @@ def _render_build_review(order_data):
         )
         st.write(f"**Brakes:** {brake_summary}")
 
-    tax_amount = BASE_PRICE * 0.08
-    before_shipping = BASE_PRICE + tax_amount
-    price_col1, price_col2 = st.columns(2)
-    price_col1.metric("Build subtotal", f"${BASE_PRICE:.2f}")
-    price_col2.metric("Estimated total before shipping", f"${before_shipping:.2f}")
-    st.caption("Shipping is selected during checkout and added to the final invoice.")
+    try:
+        quote, financials, historical = _build_price(order_data)
+    except PricingUnavailable as error:
+        st.warning(f"Price unavailable: {error} Checkout is unavailable until pricing is verified.")
+        price_available = False
+    else:
+        price_available = True
+        price_col1, price_col2 = st.columns(2)
+        price_col1.metric("Build subtotal", f"${financials['subtotal']:.2f}")
+        price_col2.metric(
+            "Estimated total before shipping", f"${financials['total_cost']:.2f}"
+        )
+        if quote is None:
+            st.caption("This unchanged build retains its saved subtotal and tax.")
+        else:
+            with st.expander("Price breakdown"):
+                for label, amount in quote["lines"].items():
+                    st.write(f"{label}: ${amount / 100:.2f}")
+            if st.session_state.get("editing_original"):
+                st.warning("Changing the build reprices it at current verified prices.")
+        st.caption("Shipping is selected during checkout and added to the final invoice.")
 
     edit_cols = st.columns(3)
     edit_steps = (
@@ -483,7 +525,7 @@ def _render_build_review(order_data):
     if st.button(
         "Confirm build and continue to billing & shipping",
         type="primary",
-        disabled=bool(conflicts),
+        disabled=bool(conflicts) or not price_available,
     ):
         st.session_state["flow_step"] = "checkout"
         st.rerun()
@@ -666,17 +708,37 @@ def _render_checkout(order_data):
         "billing": billing,
         "shipping": shipping,
     }
-    financials = _calculate_financials(order_data)
+    try:
+        quote, _, historical = _build_price(order_data)
+        financials = financials_for(
+            order_data, quote=quote,
+            original=st.session_state.get("editing_original") if historical else None,
+        )
+    except PricingUnavailable as error:
+        st.error(f"Price unavailable: {error} Return to the build to make changes.")
+        if st.button("Edit build"):
+            st.session_state["flow_step"] = "review"
+            st.rerun()
+        return
+    breakdown = (
+        quote["lines"] if quote is not None
+        else st.session_state["editing_original"].get("pricing_breakdown")
+    )
+    order_data["pricing_version"] = 1
+    order_data["pricing_breakdown"] = breakdown
     tax_amount = financials["tax_amount"]
     total_cost = financials["total_cost"]
 
     st.subheader("Final order review")
     price_col1, price_col2, price_col3 = st.columns(3)
-    price_col1.metric("Build subtotal", f"${BASE_PRICE:.2f}")
+    price_col1.metric("Build subtotal", f"${financials['subtotal']:.2f}")
     price_col2.metric("Estimated tax (8%)", f"${tax_amount:.2f}")
     price_col3.metric("Total with shipping", f"${total_cost:.2f}")
     st.code(
-        format_invoice(order_data, "PREVIEW", BASE_PRICE, tax_amount, total_cost),
+        format_invoice(
+            order_data, "PREVIEW", financials["subtotal"], tax_amount, total_cost,
+            price_breakdown=breakdown,
+        ),
         language=None,
     )
 
@@ -752,9 +814,10 @@ def _render_checkout(order_data):
                 st.session_state["submitted_invoice"] = format_invoice(
                     order_data,
                     invoice_num,
-                    BASE_PRICE,
+                    financials["subtotal"],
                     tax_amount,
                     total_cost,
+                    price_breakdown=breakdown,
                 )
                 st.session_state["submitted_invoice_num"] = invoice_num
                 st.session_state["submission_message"] = (
@@ -901,18 +964,27 @@ def _render_order_management():
         return
     order_ids = [order["invoice_num"] for order in orders]
     invoice_num = st.selectbox("Select an order", order_ids)
+    if invoice_num is None:
+        st.error("Select an order to continue.")
+        return
     order = next(item for item in orders if item["invoice_num"] == invoice_num)
-    financials = order.get("financials") or _calculate_financials(order)
-    st.code(
-        format_invoice(
-            order,
-            invoice_num,
-            financials["subtotal"],
-            financials["tax_amount"],
-            financials["total_cost"],
-        ),
-        language=None,
-    )
+    financials = order.get("financials")
+    if financials and all(
+        key in financials for key in ("subtotal", "tax_amount", "total_cost")
+    ):
+        st.code(
+            format_invoice(
+                order,
+                invoice_num,
+                financials["subtotal"],
+                financials["tax_amount"],
+                financials["total_cost"],
+                price_breakdown=order.get("pricing_breakdown"),
+            ),
+            language=None,
+        )
+    else:
+        st.error("This saved order has no complete financial snapshot.")
     with st.expander("Full order details"):
         st.json(order)
     edit_col, delete_col = st.columns(2)

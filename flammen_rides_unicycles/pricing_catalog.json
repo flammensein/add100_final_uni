@@ -1,0 +1,148 @@
+{
+  "starters": {
+    "[\"Kris Holm Unicycles (KHU)\",\"KH20 Trials\"]": {
+      "price_cents": 70000,
+      "source": "https://www.unicycle.com/kris-holm-19-trials-unicycle/",
+      "included": {
+        "rim": {
+          "key": "[\"KH Trials Rim\",\"20\\\"\"]",
+          "source": "https://www.unicycle.com/kris-holm-19-trials-unicycle/"
+        }
+      }
+    },
+    "[\"Kris Holm Unicycles (KHU)\",\"KH24 Mountain\"]": {
+      "price_cents": 93000,
+      "source": "https://www.unicycle.com/kris-holm-24-mountain-unicycle/",
+      "included": {
+        "rim": {
+          "key": "[\"KH Freeride 24\\\" Rim\",\"24\\\"\"]",
+          "source": "https://www.unicycle.com/kris-holm-24-mountain-unicycle/"
+        }
+      }
+    },
+    "[\"Kris Holm Unicycles (KHU)\",\"KH27.5 Mountain\"]": {
+      "price_cents": 95000,
+      "source": "https://www.unicycle.com/kris-holm-27-5-mountain-unicycle/",
+      "included": {}
+    },
+    "[\"Kris Holm Unicycles (KHU)\",\"KH29 Mountain/Road\"]": {
+      "price_cents": 97000,
+      "source": "https://www.unicycle.com/kris-holm-29-mountain-unicycle/",
+      "included": {}
+    },
+    "[\"Kris Holm Unicycles (KHU)\",\"KH36 Road/Touring\"]": {
+      "price_cents": 105000,
+      "source": "https://www.unicycle.com/kris-holm-36-road-unicycle/",
+      "included": {}
+    },
+    "[\"Club Unicycles\",\"Club 20\\\" Beginner\"]": {
+      "price_cents": 16000,
+      "source": "https://www.unicycle.com/club-20-freestyle-unicycle-black/",
+      "included": {
+        "cranks": {
+          "key": "[\"United Steel\",\"114mm\"]",
+          "price_cents": 2500,
+          "source": "https://www.unicycle.com/club-20-freestyle-unicycle-black/ ; https://www.unicycle.com/united-black-cotterless-cranks-114mm/"
+        }
+      }
+    },
+    "[\"Club Unicycles\",\"Club 24\\\"\"]": {
+      "price_cents": 17500,
+      "source": "https://www.unicycle.com/club-24-unicycle-black/",
+      "included": {
+        "cranks": {
+          "key": "[\"United Steel\",\"127mm\"]",
+          "price_cents": 2500,
+          "source": "https://www.unicycle.com/club-24-unicycle-black/ ; https://www.unicycle.com/united-black-cotterless-cranks-127mm/"
+        }
+      }
+    },
+    "[\"Nimbus Unicycles\",\"Hatchet 27.5\\\" Mountain\"]": {
+      "price_cents": 80000,
+      "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/",
+      "included": {
+        "seat_post": {
+          "key": "[\"Nimbus Standard Aluminum Seatpost\",300]",
+          "price_cents": 2500,
+          "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/"
+        },
+        "clamp": {
+          "key": "[\"Nimbus DoubleQuick 31.8mm\"]",
+          "price_cents": 2000,
+          "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/nimbus-doublequick-31-8mm-seatpost-clamp-red/"
+        }
+      }
+    },
+    "[\"Nimbus Unicycles\",\"Oracle 24\\\" Mountain\"]": {
+      "price_cents": 60000,
+      "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/",
+      "included": {}
+    },
+    "[\"Nimbus Unicycles\",\"Oracle 29\\\" Mountain\"]": {
+      "price_cents": 72000,
+      "source": "https://www.unicycle.com/nimbus-29-oracle-mountain-unicycle-u6k6/",
+      "included": {
+        "cranks": {
+          "key": "[\"Nimbus VCX\",\"150mm\"]",
+          "source": "https://www.unicycle.com/nimbus-29-oracle-mountain-unicycle-u6k6/"
+        }
+      }
+    },
+    "[\"Nimbus Unicycles\",\"Oracle 36\\\"\"]": {
+      "price_cents": 87500,
+      "source": "https://www.unicycle.com/nimbus-36-oracle-unicycle/",
+      "included": {}
+    },
+    "[\"Qu-Ax Unicycles\",\"Muni 24\\\" Q-Axle\"]": {
+      "price_cents": 47800,
+      "source": "https://www.goudurix.com/en/muni-24-q-axle-quax/",
+      "included": {}
+    },
+    "[\"Qu-Ax Unicycles\",\"Muni 27.5\\\" Q-Axle\"]": {
+      "price_cents": 41034,
+      "source": "https://qu-ax.de/catalog/QU-AX-Muni-584-mm-275-black",
+      "source_amount": "379.00 EUR including VAT",
+      "exchange_rate": "1 EUR = 1.0827 USD",
+      "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+      "exchange_rate_date": "2026-12-03",
+      "included": {}
+    },
+    "[\"Qu-Ax Unicycles\",\"RGB 29\\\" Cross/Muni\"]": {
+      "price_cents": 94500,
+      "source": "https://www.goudurix.com/en/qx-rgb-disc-muni-622-mm-29/",
+      "included": {}
+    }
+  },
+  "parts": {
+    "seat_post": {
+      "[\"Nimbus Standard Aluminum Seatpost\",200]": {
+        "price_cents": 2500,
+        "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-200mm/"
+      },
+      "[\"Nimbus Standard Aluminum Seatpost\",300]": {
+        "price_cents": 2500,
+        "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/"
+      },
+      "[\"Nimbus Standard Aluminum Seatpost\",400]": {
+        "price_cents": 2500,
+        "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-400mm/"
+      },
+      "[\"QU-AX Pivotal Seatpost\",500]": {
+        "price_cents": 2804,
+        "source": "https://qu-ax.de/catalog/QU-AX-Pivotal-Seatpost-aluminum-316-mm",
+        "source_amount": "25.90 EUR including VAT",
+        "exchange_rate": "1 EUR = 1.0827 USD",
+        "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+        "exchange_rate_date": "2026-12-03"
+      },
+      "[\"Qu-Ax Gusseted Aluminum Seatpost\",350]": {
+        "price_cents": 2220,
+        "source": "https://qu-ax.de/catalog/Seatpost-254-mm-aluminum-gusset-black-350-mm",
+        "source_amount": "20.50 EUR including VAT",
+        "exchange_rate": "1 EUR = 1.0827 USD",
+        "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+        "exchange_rate_date": "2026-12-03"
+      }
+    }
+  }
+}

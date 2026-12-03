@@ -1,0 +1,37 @@
+category,catalog_item,listing_usd,source,checked_on,status,notes
+starter,"Nimbus Unicycles / Hatchet 27.5"" Mountain",800.00,https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/,2026-12-03,review,Stock 3.8-inch tire Hatchet rim and VCX Plus cranks are absent from catalog; included credits missing
+starter,"Nimbus Unicycles / Oracle 24"" Mountain",600.00,https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/,2026-12-03,review,Out of stock; stock Innova Podium 24 x 2.8 tire is absent from catalog; included credits missing
+starter,"Nimbus Unicycles / Oracle 29"" Mountain",720.00,https://www.unicycle.com/nimbus-29-oracle-mountain-unicycle-u6k6/,2026-12-03,candidate,Confirm included parts and model version
+starter,"Nimbus Unicycles / Oracle 36""",875.00,https://www.unicycle.com/nimbus-36-oracle-unicycle/,2026-12-03,candidate,Confirm included parts and model version
+starter,Kris Holm Unicycles (KHU) / KH20 Trials,700.00,https://www.unicycle.com/kris-holm-19-trials-unicycle/,2026-12-03,review,Requires a trials tire for a 19-inch rim; generic 20-inch catalog tires do not specify rim fit
+starter,Kris Holm Unicycles (KHU) / KH24 Mountain,930.00,https://www.unicycle.com/kris-holm-24-mountain-unicycle/,2026-12-03,review,Out of stock; stock 320mm pivotal post is not in catalog
+starter,Kris Holm Unicycles (KHU) / KH27.5 Mountain,950.00,https://www.unicycle.com/kris-holm-27-5-mountain-unicycle/,2026-12-03,review,Out of stock; included 320 mm seatpost and 55 mm rim differ from catalog
+starter,Kris Holm Unicycles (KHU) / KH29 Mountain/Road,970.00,https://www.unicycle.com/kris-holm-29-mountain-unicycle/,2026-12-03,candidate,Out of stock; confirm included parts
+starter,Kris Holm Unicycles (KHU) / KH36 Road/Touring,1050.00,https://www.unicycle.com/kris-holm-36-road-unicycle/,2026-12-03,candidate,Confirm included parts
+starter,"Qu-Ax Unicycles / Muni 24"" Q-Axle",478.00,https://www.goudurix.com/en/muni-24-q-axle-quax/,2026-12-03,review,Stock Duro tire and ZeroQ cranks are not selectable; credits missing
+starter,"Qu-Ax Unicycles / Muni 27.5"" Q-Axle",410.34,https://qu-ax.de/catalog/QU-AX-Muni-584-mm-275-black,2026-12-03,converted,Manufacturer SKU 1712; 379 EUR including VAT converted at ECB rate 1 EUR = 1.0827 USD; stock components need confirmation
+starter,"Qu-Ax Unicycles / RGB 29"" Cross/Muni",945.00,https://www.goudurix.com/en/qx-rgb-disc-muni-622-mm-29/,2026-12-03,review,Displayed USD; listing does not identify included components
+starter,"Mad4One / URC 24"" Muni",,,,missing,No exact complete-build price verified
+starter,"Mad4One / URC 27.5"" Muni",,,,missing,No exact complete-build price verified
+starter,"Mad4One / URC 29"" Road/Muni",,https://www.mad4one.com/gb/road/667-29-urc-road-isis.html,2026-12-03,review,URC Road ISIS is 220 EUR; uncertain whether it supports disc brakes required by catalog; exact version needs confirmation
+starter,"Club Unicycles / Club 20"" Beginner",160.00,https://www.unicycle.com/club-20-freestyle-unicycle-black/,2026-12-03,review,Stock 20 x 1.95 tire Club rim Club steel post and United cranks are absent from catalog; credits missing
+starter,"Club Unicycles / Club 24""",175.00,https://www.unicycle.com/club-24-unicycle-black/,2026-12-03,review,Stock 24 x 2.0 tire Club rim Club steel post and United cranks are absent from catalog; credits missing
+saddle,Nimbus Air Saddle,150.00,https://www.unicycle.com/nimbus-air-saddle/,2026-12-03,candidate,Confirm selected width and customization
+saddle,Club Logo,40.00,https://www.unicycle.com/club-saddle-logo/,2026-12-03,candidate,Confirm selected width and customization
+saddle,Kris Holm Fusion One,100.00,https://www.unicycle.com/kris-holm-fusion-one-saddle/,2026-12-03,candidate,Out of stock; confirm selected width
+saddle,Nimbus Stadium,65.00,https://www.unicycle.com/nimbus-stadium-saddle-black/,2026-12-03,candidate,Black version; confirm selected width
+saddle,Impact Naomi,65.00,https://www.unicycle.com/impact-naomi-saddle-black/,2026-12-03,candidate,Black version; confirm selected width
+saddle,Kris Holm Fusion Freeride,90.00,https://www.unicycle.com/kris-holm-freeride-saddle/,2026-12-03,review,Listing says Freeride; confirm exact Fusion model
+saddle,Qu-Ax QX Eleven,71.00,https://www.goudurix.com/en/saddle-qx-series-eleven/,2026-12-03,candidate,Displayed USD; confirm selected width
+cranks,KH Boundary 117/137mm dual hole,130.00,https://www.unicycle.com/kris-holm-boundary-cranks-117mm-137mm-splined/,2026-12-03,review,Listed finish is silver; validate black base and color surcharge
+cranks,KH Boundary 127/150mm dual hole,130.00,https://www.unicycle.com/kris-holm-boundary-cranks-127mm-150mm-splined/,2026-12-03,candidate,Confirm finish and black base
+cranks,Nimbus VCX 125mm,80.00,https://www.unicycle.com/nimbus-vcx-isis-cranks-125mm/,2026-12-03,review,Listed finish is grey; black base price is not verified
+clamp,Double Bolt Clamp,10.00,https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/,2026-12-03,review,Catalog does not specify manufacturer or frame outer diameter
+seat_post,Nimbus Standard Aluminum Seatpost 200mm,25.00,https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-200mm/,2026-12-03,matched,Black 25.4mm standard aluminum post
+seat_post,Nimbus Standard Aluminum Seatpost 300mm,25.00,https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/,2026-12-03,matched,Black 25.4mm standard aluminum post
+seat_post,Nimbus Standard Aluminum Seatpost 400mm,25.00,https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-400mm/,2026-12-03,matched,Black 25.4mm standard aluminum post
+seat_post,QU-AX Pivotal Seatpost 500mm,28.04,https://qu-ax.de/catalog/QU-AX-Pivotal-Seatpost-aluminum-316-mm,2026-12-03,converted,EUR 25.90 including VAT converted at ECB rate 1 EUR = 1.0827 USD; shipping excluded
+seat_post,Qu-Ax Gusseted Aluminum Seatpost 350mm,22.20,https://qu-ax.de/catalog/Seatpost-254-mm-aluminum-gusset-black-350-mm,2026-12-03,converted,EUR 20.50 including VAT converted at ECB rate 1 EUR = 1.0827 USD; shipping excluded
+included_cranks,Club 20 stock United black 114mm,25.00,https://www.unicycle.com/united-black-cotterless-cranks-114mm/,2026-12-03,matched,Stock manufacturer and length match Club 20 listing; not a selectable crank model
+included_cranks,Club 24 stock United black 127mm,25.00,https://www.unicycle.com/united-black-cotterless-cranks-127mm/,2026-12-03,matched,Stock manufacturer and length match Club 24 listing; not a selectable crank model
+included_clamp,Hatchet stock Nimbus red DoubleQuick 31.8mm,20.00,https://www.unicycle.com/nimbus-doublequick-31-8mm-seatpost-clamp-red/,2026-12-03,matched,Stock manufacturer style size and color match Hatchet listing; not a selectable clamp model

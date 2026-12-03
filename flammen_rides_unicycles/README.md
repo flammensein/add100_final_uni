@@ -51,6 +51,53 @@ Use fictional customer information for demonstrations; use durable,
 appropriately protected storage and production authentication before handling
 real customer orders.
 
+### Streamlit pricing
+
+The web app uses `pricing_catalog.json`, not the command-line app's $450
+placeholder. This price catalog contains fourteen sourced starter prices and five
+seatpost prices, but no complete verified bills of materials: new checkout and
+build-changing edits are blocked until the missing data are verified.
+`pricing-research.csv` contains additional candidate listings, not approved
+replacement prices. Some catalog entries do not identify a purchasable SKU.
+The KH20 trials rim requires a tire for a 19-inch rim: some tires called
+"20-inch trials" fit it, but a regular 20-inch tire does not. The generic tire
+catalog does not identify which 20-inch tires fit.
+Confirm model versions, specifications, fit and included parts before quoting.
+One starter and two seatpost prices are converted from EUR VAT-inclusive listings using the
+[ECB rate](https://www.ecb.europa.eu/rss/fxref-usd.html) on 2026-12-03;
+these are reference prices, not U.S. retailer quotes, and exclude shipping.
+
+The web quote adds the starter price and the difference between each selected
+replacement and its original included component, avoiding double charging.
+Cheaper replacements receive a credit for the verified price difference.
+Each
+selected non-black cushion, handle leather, clamp, rim, crank or pedal color
+adds $24; frame colors are excluded. Tax is calculated at 8%, rounded to cents;
+shipping is added afterward. A saved, unchanged build retains its original
+subtotal and tax when shipping changes. Changed builds are repriced and must
+be confirmed. Orders with web pricing must be edited in Streamlit, not the
+command-line app.
+
+Prices are in integer cents. In `pricing_catalog.json`, `starters` maps the
+compact JSON array key `[brand, model]` to `price_cents`, `source`, and an
+`included` dictionary. That dictionary must contain `tire`, `saddle`,
+`seat_post`, `clamp`, `rim`, `cranks`, `pedals`, `brakes`, and
+`handle_leather`. Each entry has a compact JSON array `key` and a `source`;
+replacements also require the original component's `price_cents` for its
+credit. `parts` maps each category to compact JSON array keys with
+`price_cents` and `source`. Generate keys with `pricing.part_key(...)`:
+
+- Tire: tire display name; saddle: model and width; seatpost: model and length.
+- Clamp and pedals: name; rim: model and wheel size; cranks: model and length.
+- Brakes: model and rotor size, or `part_key("None")`.
+- Handle leather: `part_key("Custom handle leather")` or `part_key("None")`.
+
+An unselected option can have a zero original credit with an explanatory
+source. Include a verified black/base price for selected custom handle leather;
+the color surcharge is separate. Only enter prices and included parts after
+verifying the exact specifications and source. Existing orders without a
+financial snapshot cannot be repriced silently.
+
 ## Project Status
 
 This project is currently in an educational/prototype stage. It contains multiple iterative versions of the customization flow and archived backups, which is common in early-stage development. Some scripts are likely incomplete or transitional, and the codebase should be treated as a working learning project rather than a production e-commerce platform.

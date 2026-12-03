@@ -155,6 +155,7 @@ def format_invoice(
     subtotal: float,
     tax_amount: float,
     total_cost: float,
+    price_breakdown: dict[str, int] | None = None,
 ) -> str:
     """Return a customer-readable invoice for the selected order."""
     saddle = order_data.get("saddle", {})
@@ -205,6 +206,13 @@ def format_invoice(
             f"(${shipping_cost:.2f})",
             "",
             "TOTALS",
+            *(
+                [
+                    f"  {label}: ${amount / 100:.2f}"
+                    for label, amount in price_breakdown.items()
+                ]
+                if price_breakdown else []
+            ),
             f"  Subtotal:             ${subtotal:>8.2f}",
             f"  Estimated Tax (8%):   ${tax_amount:>8.2f}",
             f"  Shipping & Handling:  ${shipping_cost:>8.2f}",

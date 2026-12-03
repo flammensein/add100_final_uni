@@ -443,6 +443,9 @@ def update_saved_order() -> None:
     selected = _select_saved_order(orders, "Select an order to update:")
     if selected is None:
         return
+    if selected.get("pricing_version"):
+        print("\n\tThis order uses web pricing. Edit it in the Streamlit app instead.")
+        return
     invoice_num = selected["invoice_num"]
     working_order = deepcopy(
         {

@@ -11,6 +11,26 @@ APP_PATH = PROJECT_DIRECTORY / "streamlit_app.py"
 sys.path.insert(0, str(PROJECT_DIRECTORY))
 
 import order_storage
+import pricing
+
+REAL_QUOTE_BUILD = pricing.quote_build
+
+
+def quote_with_test_prices(order):
+    starter = {
+        "price_cents": 45000,
+        "source": "test fixture",
+        "included": {
+            category: {"key": key, "source": "test fixture"}
+            for category, key in pricing.build_components(order).items()
+        },
+    }
+    return REAL_QUOTE_BUILD(order, {
+        "starters": {
+            pricing.part_key(order["frame_brand"], order["selected_model"]): starter
+        },
+        "parts": {},
+    })
 
 
 class GuidedOrderFlowTests(unittest.TestCase):
@@ -22,6 +42,9 @@ class GuidedOrderFlowTests(unittest.TestCase):
         )
         patcher.start()
         self.addCleanup(patcher.stop)
+        price_patcher = patch.object(pricing, "quote_build", side_effect=quote_with_test_prices)
+        price_patcher.start()
+        self.addCleanup(price_patcher.stop)
 
     def click(self, app, label):
         next(button for button in app.button if button.label == label).click().run()
@@ -72,6 +95,46 @@ class GuidedOrderFlowTests(unittest.TestCase):
         self.assertFalse(app.exception, [str(error) for error in app.exception])
         self.assertIn("Full name", {widget.label for widget in app.text_input})
         self.assertIn("Street address", {widget.label for widget in app.text_input})
+
+    def test_missing_prices_block_checkout_without_a_placeholder_total(self) -> None:
+        with patch.object(pricing, "quote_build", REAL_QUOTE_BUILD):
+            app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+            self.assertTrue(any("New build checkout is currently unavailable" in item.value for item in app.warning))
+            for label in (
+                "Continue to saddle & seatpost",
+                "Continue to rim & drivetrain",
+                "Review build",
+            ):
+                self.click(app, label)
+            self.assertTrue(any("Price unavailable" in item.value for item in app.warning))
+            self.assertFalse(app.metric)
+            self.assertTrue(next(
+                button for button in app.button
+                if button.label == "Confirm build and continue to billing & shipping"
+            ).disabled)
+
+    def test_color_charge_appears_in_review_invoice_and_saved_order(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        self.click(app, "Continue to saddle & seatpost")
+        next(widget for widget in app.selectbox if widget.label == "Cushion color").select("Red").run()
+        self.click(app, "Continue to rim & drivetrain")
+        self.click(app, "Review build")
+        self.assertEqual(next(metric for metric in app.metric if metric.label == "Build subtotal").value, "$474.00")
+        self.assertTrue(any("Cushion color: $24.00" in item.value for item in app.markdown))
+        self.click(app, "Confirm build and continue to billing & shipping")
+        self.assertIn("Cushion color: $24.00", app.code[0].value)
+        for key, value in {
+            "billing_name": "Test Rider", "billing_email": "rider@example.com",
+            "billing_address": "1 Test Street", "billing_city": "Test City",
+            "billing_state": "CA", "billing_zip": "90210",
+        }.items():
+            app.text_input(key=key).set_value(value)
+        next(checkbox for checkbox in app.checkbox if checkbox.label == "I have reviewed the order and want to submit it.").check()
+        self.click(app, "Submit order")
+        saved = order_storage.read_orders()[0]
+        self.assertEqual(saved["financials"]["subtotal"], 474.0)
+        self.assertEqual(saved["pricing_breakdown"]["Cushion color"], 2400)
+        self.assertIn("Cushion color: $24.00", app.code[0].value)
 
     def test_saddle_and_seatpost_follow_frame_diameter_and_mount(self) -> None:
         app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
@@ -215,6 +278,36 @@ class GuidedOrderFlowTests(unittest.TestCase):
         next(checkbox for checkbox in app.checkbox if checkbox.label == "Confirm deletion").check().run()
         self.click(app, "Delete selected order")
         self.assertEqual(order_storage.read_orders(), [])
+
+    def test_editing_shipping_preserves_saved_subtotal_and_tax(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30)
+        app.secrets["admin_password"] = "test-password"
+        app.run()
+        self.create_order(app)
+        saved = order_storage.read_orders()[0]
+        order_storage.update_order(saved["invoice_num"], {
+            "financials": {
+                "subtotal": 275.0, "tax_amount": 22.0,
+                "shipping_cost": 25.0, "total_cost": 322.0,
+            },
+        })
+        app.radio(key="app_page").set_value("Manage orders").run()
+        app.text_input(key="admin_password_input").set_value("test-password")
+        self.click(app, "Sign in")
+        self.click(app, "Edit selected order")
+        for label in (
+            "Continue to saddle & seatpost", "Continue to rim & drivetrain",
+            "Review build", "Confirm build and continue to billing & shipping",
+        ):
+            self.click(app, label)
+        app.selectbox(key="shipping_choice").select("2").run()
+        self.assertEqual(next(metric for metric in app.metric if metric.label == "Total with shipping").value, "$352.00")
+        next(checkbox for checkbox in app.checkbox if checkbox.label == "I have reviewed the order and want to save the changes.").check()
+        self.click(app, "Save order changes")
+        self.assertEqual(order_storage.read_orders()[0]["financials"], {
+            "subtotal": 275.0, "tax_amount": 22.0,
+            "shipping_cost": 55.0, "total_cost": 352.0,
+        })
 
     def test_missing_admin_password_disables_order_management(self) -> None:
         app = AppTest.from_file(str(APP_PATH), default_timeout=30)

@@ -84,6 +84,20 @@ class OrderStorageTests(unittest.TestCase):
         self.assertIn("TOTAL DUE:            $  511.00", invoice)
         self.assertLess(invoice.index("Invoice ID:"), invoice.index("FLAMMEN"))
 
+    def test_cli_refuses_to_reprice_web_priced_orders(self) -> None:
+        saved = order_storage.create_order({
+            "invoice_num": "INV-WEB", "pricing_version": 1,
+            "financials": {"subtotal": 720.0},
+        })
+        output = StringIO()
+        with (
+            patch.object(order_management, "_select_saved_order", return_value=saved),
+            redirect_stdout(output),
+        ):
+            order_management.update_saved_order()
+        self.assertIn("Edit it in the Streamlit app", output.getvalue())
+        self.assertEqual(order_storage.read_orders(), [saved])
+
     def test_submitted_invoice_is_displayed_and_persisted(self) -> None:
         order = {
             "selected_model": "KH24 Mountain",
