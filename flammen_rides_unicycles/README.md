@@ -15,6 +15,39 @@ Flammen Rides Unicycles is a learning-focused project designed to demonstrate:
 
 The project is built as a prototype and is intended to reflect best practices for maintainable, readable code and clear product-data organization.
 
+## Streamlit web app
+
+From the repository root, install the dependency and run the app:
+
+```bash
+python3 -m pip install -r flammen_rides_unicycles/requirements.txt
+python3 -m streamlit run flammen_rides_unicycles/streamlit_app.py
+```
+
+The guided build uses the same catalog and component compatibility rules as the
+command-line app. Customers confirm their build before entering billing and
+shipping details. Payment selections are recorded but no payment is processed.
+
+The **Manage orders** sidebar option allows an administrator to view, edit, and
+delete saved orders. To enable it locally, create `.streamlit/secrets.toml` in
+the repository root with a strong, unique password:
+
+```toml
+admin_password = "replace-with-a-strong-unique-password"
+```
+
+Keep this file out of Git; never commit a real password. In Streamlit Community
+Cloud, set the same `admin_password` key in the app's secrets settings instead.
+Without a valid secret, order management is disabled. The shared-password
+login is for this prototype and does not provide production-grade
+authentication, rate limiting, or individual administrator accounts.
+
+Orders remain in the local `orders.json` file. Community Cloud's local storage
+is not durable, and JSON file updates are not safe for concurrent writers.
+Use fictional customer information for demonstrations; use durable,
+appropriately protected storage and production authentication before handling
+real customer orders.
+
 ## Project Status
 
 This project is currently in an educational/prototype stage. It contains multiple iterative versions of the customization flow and archived backups, which is common in early-stage development. Some scripts are likely incomplete or transitional, and the codebase should be treated as a working learning project rather than a production e-commerce platform.
@@ -110,6 +143,8 @@ flammen_rides_unicycles/
 ├── order_storage.py           # Persistent order history and CRUD operations
 ├── pos_defaults.py            # POS constants
 ├── product_catalog.json       # Source-of-truth product catalog
+├── requirements.txt           # Streamlit dependency
+├── streamlit_app.py           # Web configurator and order management
 ├── orders.json                # Created when the first order is submitted
 ├── ui.py                      # Shared prompts and configuration display
 └── README.md                  # Project documentation

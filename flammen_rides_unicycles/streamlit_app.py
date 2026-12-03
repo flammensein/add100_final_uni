@@ -1,24 +1,26 @@
 """Streamlit web interface for the Flammen Rides unicycle configurator."""
 
+import hmac
+
 import streamlit as st
 
-from dictionaries import (
-    AVAILABLE_RIM_COLORS,
-    BRAKE_OPTIONS,
-    CLAMP_COLORS,
-    CLAMP_STYLES,
-    CRANK_OPTIONS,
-    PEDAL_OPTIONS,
-    RIM_OPTIONS,
-    SADDLE_CUSHION_COLORS,
-    SADDLE_LEATHER_COLORS,
-    SADDLE_OPTIONS,
-    SEAT_POST_OPTIONS,
-    TIRE_OPTIONS,
-    UNICYCLE_BRANDS,
+from configurator import (
+   _compatible_rims,
+   _compatible_saddles,
+   _compatible_seat_posts,
+   _compatible_tires,
+   _frame_seatpost_diameter,
 )
-from main import format_invoice
-from order_storage import create_order, generate_invoice_number
+from checkout import _calculate_financials, format_invoice
+from dictionaries import get_catalog
+from order_management import _edit_conflicts
+from order_storage import (
+   create_order,
+   delete_order,
+   generate_invoice_number,
+   read_orders,
+   update_order,
+)
 from pos_defaults import (
     BASE_PRICE,
     EMAIL_PATTERN,
@@ -28,6 +30,25 @@ from pos_defaults import (
 )
 
 st.set_page_config(page_title="Flammen Rides Unicycles", page_icon="🚲", layout="wide")
+
+try:
+    catalog = get_catalog()
+except RuntimeError as error:
+    st.error(str(error))
+    st.stop()
+
+UNICYCLE_BRANDS = catalog["UNICYCLE_BRANDS"]
+SADDLE_OPTIONS = catalog["SADDLE_OPTIONS"]
+SEAT_POST_OPTIONS = catalog["SEAT_POST_OPTIONS"]
+CLAMP_STYLES = catalog["CLAMP_STYLES"]
+RIM_OPTIONS = catalog["RIM_OPTIONS"]
+CRANK_OPTIONS = catalog["CRANK_OPTIONS"]
+PEDAL_OPTIONS = catalog["PEDAL_OPTIONS"]
+BRAKE_OPTIONS = catalog["BRAKE_OPTIONS"]
+AVAILABLE_RIM_COLORS = catalog["AVAILABLE_RIM_COLORS"]
+SADDLE_CUSHION_COLORS = catalog["SADDLE_CUSHION_COLORS"]
+SADDLE_LEATHER_COLORS = catalog["SADDLE_LEATHER_COLORS"]
+CLAMP_COLORS = catalog["CLAMP_COLORS"]
 
 
 def _option_index(options, value):
@@ -49,7 +70,22 @@ def _render_frame_step(draft):
     st.header("Choose your frame and tire")
     st.caption("Start with a frame. Tire choices will be limited to its wheel size.")
 
-    brands = list(UNICYCLE_BRANDS)
+    try:
+        available_models = {
+            brand: [
+                model
+                for model in models
+                if _compatible_saddles(_frame_seatpost_diameter(brand, model))
+            ]
+            for brand, models in UNICYCLE_BRANDS.items()
+        }
+    except (KeyError, ValueError) as error:
+        st.error(f"Cannot load frame compatibility: {error}")
+        st.stop()
+    brands = [brand for brand, models in available_models.items() if models]
+    if not brands:
+        st.error("No frames have a compatible saddle and seatpost.")
+        st.stop()
     frame_brand = st.selectbox(
         "Frame brand",
         brands,
@@ -57,7 +93,7 @@ def _render_frame_step(draft):
         key="frame_brand",
     )
     models = UNICYCLE_BRANDS[frame_brand]
-    model_names = list(models)
+    model_names = available_models[frame_brand]
     selected_model = st.selectbox(
         "Model",
         model_names,
@@ -69,22 +105,18 @@ def _render_frame_step(draft):
     )
     wheel_size = models[selected_model]["wheel_size"]
 
-    compatible_tires = {
-        brand: [
-            size
-            for size in sizes
-            if f'{size.split()[0]}"' == wheel_size
-        ]
-        for brand, sizes in TIRE_OPTIONS.items()
-    }
-    compatible_tires = {
-        brand: sizes for brand, sizes in compatible_tires.items() if sizes
-    }
+    compatible_tires = _compatible_tires(wheel_size)
     if not compatible_tires:
         st.error(f"No tires are available for wheel size {wheel_size}.")
         st.stop()
 
     saved_tire = draft.get("tire", "")
+    if saved_tire and not any(
+        saved_tire == f"{brand} {size}"
+        for brand, sizes in compatible_tires.items()
+        for size in sizes
+    ):
+        st.warning("The previous tire does not fit this wheel. Choose a replacement.")
     saved_tire_brand = next(
         (
             brand
@@ -132,11 +164,19 @@ def _render_saddle_step(draft):
         "Seatpost choices reflect frame and saddle compatibility."
     )
 
+    frame_diameter = _frame_seatpost_diameter(
+        draft["frame_brand"], draft["selected_model"]
+    )
     saved_saddle = draft.get("saddle", {})
     saved_post = draft.get("seat_post", {})
     col1, col2 = st.columns(2)
     with col1:
-        saddle_names = list(SADDLE_OPTIONS)
+        saddle_names = _compatible_saddles(frame_diameter)
+        if not saddle_names:
+            st.error("No saddles have a compatible seatpost for this frame.")
+            st.stop()
+        if saved_saddle and saved_saddle.get("saddle_name") not in saddle_names:
+            st.warning("The previous saddle is incompatible with this frame. Choose a replacement.")
         saddle_name = st.selectbox(
             "Saddle",
             saddle_names,
@@ -171,18 +211,16 @@ def _render_saddle_step(draft):
                     index=_option_index(SADDLE_LEATHER_COLORS, saved_leather),
                 )
 
-    compatible_posts = [
-        name
-        for name, specs in SEAT_POST_OPTIONS.items()
-        if draft["frame_brand"] in specs.get("compatible_brands", [])
-        or specs.get("type", "Standard")
-        == saddle_specs.get("mount_style", "Standard")
-    ]
+    compatible_posts = _compatible_seat_posts(
+        frame_diameter, saddle_specs.get("mount_style", "Standard")
+    )
     if not compatible_posts:
         st.error(f"No compatible seatposts are available for {draft['frame_brand']}.")
         st.stop()
 
     with col2:
+        if saved_post and saved_post.get("post_model") not in compatible_posts:
+            st.warning("The previous seatpost is incompatible. Choose a replacement.")
         post_name = st.selectbox(
             "Seatpost",
             compatible_posts,
@@ -236,17 +274,15 @@ def _render_drivetrain_step(draft):
     saved_pedals = draft.get("pedals", {})
     saved_brakes = draft.get("brakes", {})
 
-    compatible_rims = [
-        name
-        for name, specs in RIM_OPTIONS.items()
-        if draft["wheel_size"] in specs.get("compatible_wheel_sizes", [])
-    ]
+    compatible_rims = _compatible_rims(draft["wheel_size"])
     if not compatible_rims:
         st.error(f"No rims are available for wheel size {draft['wheel_size']}.")
         st.stop()
 
     col1, col2 = st.columns(2)
     with col1:
+        if saved_rim and saved_rim.get("rim_model") not in compatible_rims:
+            st.warning("The previous rim does not fit this wheel. Choose a replacement.")
         rim_name = st.selectbox(
             "Rim",
             compatible_rims,
@@ -309,6 +345,8 @@ def _render_drivetrain_step(draft):
             )
         else:
             st.info("This frame does not support disc brakes.")
+            if saved_brakes.get("brakes_installed"):
+                st.warning("The previous brakes cannot be installed on this frame.")
 
         if brakes_installed:
             brake_names = list(BRAKE_OPTIONS)
@@ -365,6 +403,18 @@ def _render_drivetrain_step(draft):
 def _render_build_review(order_data):
     st.header("Review your build")
     st.caption("Billing and shipping details come after you confirm this configuration.")
+    try:
+        conflicts = _edit_conflicts(order_data, order_data["brakes"]["brakes_installed"])
+    except (KeyError, ValueError) as error:
+        st.error(f"Cannot validate this build: {error}")
+        return
+    for section, reason in conflicts:
+        st.error(f"{section}: {reason}. Return to the relevant step to correct it.")
+    if order_data["brakes"]["brakes_installed"] and not UNICYCLE_BRANDS[
+        order_data["frame_brand"]
+    ][order_data["selected_model"]].get("disc_brakes_supported", True):
+        st.error("This frame does not support the selected brakes.")
+        conflicts.append(("Brakes", "unsupported frame"))
     st.markdown(
         f"**Frame:** {order_data['frame_brand']} — {order_data['selected_model']} "
         f"({order_data['wheel_size']})"
@@ -420,7 +470,11 @@ def _render_build_review(order_data):
             st.session_state["flow_step"] = step
             st.rerun()
 
-    if st.button("Confirm build and continue to billing & shipping", type="primary"):
+    if st.button(
+        "Confirm build and continue to billing & shipping",
+        type="primary",
+        disabled=bool(conflicts),
+    ):
         st.session_state["flow_step"] = "checkout"
         st.rerun()
 
@@ -580,9 +634,9 @@ def _render_checkout(order_data):
         "billing": billing,
         "shipping": shipping,
     }
-    shipping_cost = shipping_specs["cost"]
-    tax_amount = BASE_PRICE * 0.08
-    total_cost = BASE_PRICE + tax_amount + shipping_cost
+    financials = _calculate_financials(order_data)
+    tax_amount = financials["tax_amount"]
+    total_cost = financials["total_cost"]
 
     st.subheader("Final order review")
     price_col1, price_col2, price_col3 = st.columns(3)
@@ -594,12 +648,20 @@ def _render_checkout(order_data):
         language=None,
     )
 
-    confirmed = st.checkbox("I have reviewed the order and want to submit it.")
+    editing_invoice = st.session_state.get("editing_invoice")
+    confirmed = st.checkbox(
+        "I have reviewed the order and want to save the changes."
+        if editing_invoice
+        else "I have reviewed the order and want to submit it."
+    )
     edit_col, submit_col = st.columns(2)
     with edit_col:
         edit_build = st.button("Edit build")
     with submit_col:
-        submit_order = st.button("Submit order", type="primary")
+        submit_order = st.button(
+            "Save order changes" if editing_invoice else "Submit order",
+            type="primary",
+        )
 
     if edit_build:
         st.session_state["checkout_draft"] = {
@@ -623,17 +685,28 @@ def _render_checkout(order_data):
             st.warning("Review the invoice and confirm the order before submitting.")
         else:
             try:
-                invoice_num = generate_invoice_number()
-                saved_order = {"invoice_num": invoice_num}
-                saved_order.update(order_data)
-                saved_order["financials"] = {
-                    "subtotal": BASE_PRICE,
-                    "tax_amount": tax_amount,
-                    "shipping_cost": shipping_cost,
-                    "total_cost": total_cost,
-                }
-                create_order(saved_order)
-            except (OSError, ValueError) as error:
+                if editing_invoice:
+                    original_order = st.session_state["editing_original"]
+                    current_order = next(
+                        (order for order in read_orders()
+                         if order["invoice_num"] == editing_invoice),
+                        None,
+                    )
+                    if current_order != original_order:
+                        raise ValueError(
+                            "This order changed or was deleted since editing began. "
+                            "Cancel the edit and reload it before saving."
+                        )
+                    invoice_num = editing_invoice
+                    update_order(invoice_num, {**order_data, "financials": financials})
+                else:
+                    invoice_num = generate_invoice_number()
+                    create_order({
+                        "invoice_num": invoice_num,
+                        **order_data,
+                        "financials": financials,
+                    })
+            except (OSError, ValueError, KeyError) as error:
                 st.error(f"Could not save the order: {error}")
             else:
                 st.session_state["submitted_invoice"] = format_invoice(
@@ -644,7 +717,138 @@ def _render_checkout(order_data):
                     total_cost,
                 )
                 st.session_state["submitted_invoice_num"] = invoice_num
+                st.session_state["submission_message"] = (
+                    "updated" if editing_invoice else "submitted"
+                )
+                st.session_state.pop("editing_invoice", None)
+                st.session_state.pop("editing_original", None)
                 st.session_state["flow_step"] = "submitted"
+                st.rerun()
+
+
+def _clear_order_draft():
+    for key in (
+        "flow_step", "draft_order", "checkout_draft", "editing_invoice",
+        "editing_original", "submitted_invoice", "submitted_invoice_num",
+        "submission_message",
+    ):
+        st.session_state.pop(key, None)
+
+
+def _change_page():
+    _clear_order_draft()
+
+
+def _check_admin_password():
+    entered = st.session_state.pop("admin_password_input", "")
+    configured = st.secrets["admin_password"]
+    st.session_state["admin_authenticated"] = hmac.compare_digest(
+        entered.encode("utf-8"), configured.encode("utf-8")
+    )
+    st.session_state["admin_login_failed"] = not st.session_state["admin_authenticated"]
+
+
+def _render_order_management():
+    st.header("Manage saved orders")
+    try:
+        password = st.secrets["admin_password"]
+    except (FileNotFoundError, KeyError):
+        st.error("Order management is unavailable: configure the admin_password Streamlit secret.")
+        return
+    if not isinstance(password, str) or not password.strip():
+        st.error("Order management is unavailable: admin_password must be a non-empty string.")
+        return
+
+    if not st.session_state.get("admin_authenticated", False):
+        with st.form("admin_login", clear_on_submit=True):
+            st.text_input("Administrator password", type="password", key="admin_password_input")
+            st.form_submit_button("Sign in", on_click=_check_admin_password)
+        if st.session_state.get("admin_login_failed", False):
+            st.error("Incorrect administrator password.")
+        return
+
+    if st.sidebar.button("Sign out"):
+        st.session_state["admin_authenticated"] = False
+        st.session_state.pop("admin_login_failed", None)
+        _clear_order_draft()
+        st.rerun()
+
+    if st.session_state.get("editing_invoice") or st.session_state.get("flow_step") == "submitted":
+        if st.sidebar.button("Return to saved orders"):
+            _clear_order_draft()
+            st.rerun()
+        return True
+
+    message = st.session_state.pop("order_management_message", None)
+    if message:
+        st.success(message)
+    try:
+        orders = read_orders()
+    except (OSError, ValueError) as error:
+        st.error(f"Could not load saved orders: {error}")
+        return
+    if not orders:
+        st.info("There are no saved orders.")
+        return
+    order_ids = [order["invoice_num"] for order in orders]
+    invoice_num = st.selectbox("Select an order", order_ids)
+    order = next(item for item in orders if item["invoice_num"] == invoice_num)
+    financials = order.get("financials") or _calculate_financials(order)
+    st.code(
+        format_invoice(
+            order, invoice_num, financials["subtotal"],
+            financials["tax_amount"], financials["total_cost"],
+        ),
+        language=None,
+    )
+    with st.expander("Full order details"):
+        st.json(order)
+    edit_col, delete_col = st.columns(2)
+    if edit_col.button("Edit selected order"):
+        draft = {
+            key: value for key, value in order.items()
+            if key not in {"invoice_num", "financials"}
+        }
+        billing = draft.get("billing", {})
+        shipping = draft.get("shipping", {})
+        destination = shipping.get("destination", {})
+        address_fields = ("full_name", "address", "city", "state", "zip_code")
+        same_as_billing = all(
+            destination.get(key) == billing.get(key) for key in address_fields
+        )
+        shipping_choice = next(
+            (key for key, spec in SHIPPING_METHODS.items()
+             if spec["name"] == shipping.get("method_name")),
+            None,
+        )
+        if shipping_choice is None:
+            st.error("The order's shipping method is no longer available; it cannot be edited.")
+            return
+        st.session_state["draft_order"] = draft
+        st.session_state["editing_invoice"] = invoice_num
+        st.session_state["editing_original"] = order
+        st.session_state["checkout_draft"] = {
+            "billing": billing,
+            "destination": destination,
+            "same_as_billing": same_as_billing,
+            "payment_method": billing.get("payment_method"),
+            "shipping_choice": shipping_choice,
+        }
+        st.session_state["flow_step"] = "frame"
+        st.rerun()
+    with delete_col:
+        confirmed_delete = st.checkbox(
+            "Confirm deletion", key=f"delete_confirm_{invoice_num}"
+        )
+        if st.button("Delete selected order", disabled=not confirmed_delete):
+            try:
+                delete_order(invoice_num)
+            except (OSError, ValueError, KeyError) as error:
+                st.error(f"Could not delete the order: {error}")
+            else:
+                st.session_state["order_management_message"] = (
+                    f"Order {invoice_num} was deleted."
+                )
                 st.rerun()
 
 
@@ -654,23 +858,28 @@ st.caption(
     "only after you confirm the build."
 )
 
+page = st.sidebar.radio(
+    "Navigation",
+    ["Build a unicycle", "Manage orders"],
+    key="app_page",
+    on_change=_change_page,
+)
+if page == "Manage orders" and not _render_order_management():
+    st.stop()
+
 flow_step = st.session_state.setdefault("flow_step", "frame")
 if flow_step == "build":
     flow_step = "frame"
     st.session_state["flow_step"] = flow_step
 
 if flow_step == "submitted":
-    st.success(f"Order {st.session_state['submitted_invoice_num']} was submitted.")
+    st.success(
+        f"Order {st.session_state['submitted_invoice_num']} was "
+        f"{st.session_state.get('submission_message', 'submitted')}."
+    )
     st.code(st.session_state["submitted_invoice"], language=None)
-    if st.button("Start another order", type="primary"):
-        for key in (
-            "flow_step",
-            "draft_order",
-            "checkout_draft",
-            "submitted_invoice",
-            "submitted_invoice_num",
-        ):
-            st.session_state.pop(key, None)
+    if page == "Build a unicycle" and st.button("Start another order", type="primary"):
+        _clear_order_draft()
         st.rerun()
     st.stop()
 

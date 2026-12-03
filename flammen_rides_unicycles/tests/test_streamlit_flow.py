@@ -1,6 +1,8 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
@@ -8,8 +10,46 @@ PROJECT_DIRECTORY = Path(__file__).resolve().parents[1]
 APP_PATH = PROJECT_DIRECTORY / "streamlit_app.py"
 sys.path.insert(0, str(PROJECT_DIRECTORY))
 
+import order_storage
+
 
 class GuidedOrderFlowTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(temp_dir.cleanup)
+        patcher = patch.object(
+            order_storage, "ORDERS_FILE", Path(temp_dir.name) / "orders.json"
+        )
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def click(self, app, label):
+        next(button for button in app.button if button.label == label).click().run()
+        self.assertFalse(app.exception, [str(error) for error in app.exception])
+
+    def create_order(self, app):
+        for label in (
+            "Continue to saddle & seatpost",
+            "Continue to rim & drivetrain",
+            "Review build",
+            "Confirm build and continue to billing & shipping",
+        ):
+            self.click(app, label)
+        for key, value in {
+            "billing_name": "Test Rider",
+            "billing_email": "rider@example.com",
+            "billing_address": "1 Test Street",
+            "billing_city": "Test City",
+            "billing_state": "CA",
+            "billing_zip": "90210",
+        }.items():
+            app.text_input(key=key).set_value(value)
+        next(
+            checkbox for checkbox in app.checkbox
+            if checkbox.label == "I have reviewed the order and want to submit it."
+        ).check()
+        self.click(app, "Submit order")
+
     def test_billing_fields_are_shown_only_after_build_confirmation(self) -> None:
         app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
         self.assertFalse(app.exception, [str(error) for error in app.exception])
@@ -32,6 +72,117 @@ class GuidedOrderFlowTests(unittest.TestCase):
         self.assertFalse(app.exception, [str(error) for error in app.exception])
         self.assertIn("Full name", {widget.label for widget in app.text_input})
         self.assertIn("Street address", {widget.label for widget in app.text_input})
+
+    def test_saddle_and_seatpost_follow_frame_diameter_and_mount(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        app.selectbox(key="frame_brand").select("Qu-Ax Unicycles").run()
+        app.selectbox(key="model_Qu-Ax Unicycles").select('RGB 29" Cross/Muni').run()
+        self.click(app, "Continue to saddle & seatpost")
+        saddle = next(widget for widget in app.selectbox if widget.label == "Saddle")
+        self.assertEqual(saddle.options, ["Kris Holm Fusion One"])
+        post = next(widget for widget in app.selectbox if widget.label == "Seatpost")
+        self.assertEqual(post.options, ["QU-AX Pivotal Seatpost"])
+
+    def test_editing_frame_requires_review_of_compatible_components(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        for label in (
+            "Continue to saddle & seatpost",
+            "Continue to rim & drivetrain",
+            "Review build",
+            "Edit frame & tire",
+        ):
+            self.click(app, label)
+        app.selectbox(key="frame_brand").select("Qu-Ax Unicycles").run()
+        app.selectbox(key="model_Qu-Ax Unicycles").select('RGB 29" Cross/Muni').run()
+        self.assertTrue(any("previous tire" in item.value for item in app.warning))
+        self.click(app, "Continue to saddle & seatpost")
+        self.assertTrue(any("previous saddle" in item.value for item in app.warning))
+        self.assertTrue(any("previous seatpost" in item.value for item in app.warning))
+        self.click(app, "Continue to rim & drivetrain")
+        self.click(app, "Review build")
+        self.assertFalse(app.error, [item.value for item in app.error])
+        self.assertFalse(
+            next(
+                button for button in app.button
+                if button.label == "Confirm build and continue to billing & shipping"
+            ).disabled
+        )
+
+    def test_admin_login_edit_and_confirmed_delete(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30)
+        app.secrets["admin_password"] = "test-password"
+        app.run()
+        self.create_order(app)
+        self.assertEqual(len(order_storage.read_orders()), 1)
+
+        app.radio(key="app_page").set_value("Manage orders").run()
+        self.assertNotIn("Select an order", {item.label for item in app.selectbox})
+        app.text_input(key="admin_password_input").set_value("wrong")
+        self.click(app, "Sign in")
+        self.assertTrue(app.error)
+        self.assertNotIn("Select an order", {item.label for item in app.selectbox})
+        app.text_input(key="admin_password_input").set_value("test-password")
+        self.click(app, "Sign in")
+        self.assertIn("Select an order", {item.label for item in app.selectbox})
+        self.click(app, "Edit selected order")
+        for label in (
+            "Continue to saddle & seatpost",
+            "Continue to rim & drivetrain",
+            "Review build",
+            "Confirm build and continue to billing & shipping",
+        ):
+            self.click(app, label)
+        self.assertEqual(app.text_input(key="billing_name").value, "Test Rider")
+        app.text_input(key="billing_name").set_value("Updated Rider")
+        next(
+            checkbox for checkbox in app.checkbox
+            if checkbox.label == "I have reviewed the order and want to save the changes."
+        ).check()
+        self.click(app, "Save order changes")
+        self.assertEqual(order_storage.read_orders()[0]["billing"]["full_name"], "Updated Rider")
+        self.click(app, "Return to saved orders")
+        self.assertTrue(next(button for button in app.button if button.label == "Delete selected order").disabled)
+        next(checkbox for checkbox in app.checkbox if checkbox.label == "Confirm deletion").check().run()
+        self.click(app, "Delete selected order")
+        self.assertEqual(order_storage.read_orders(), [])
+
+    def test_missing_admin_password_disables_order_management(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30)
+        app.secrets["admin_password"] = ""
+        app.run()
+        app.radio(key="app_page").set_value("Manage orders").run()
+        self.assertFalse(app.exception, [str(error) for error in app.exception])
+        self.assertTrue(any("admin_password" in error.value for error in app.error))
+        self.assertNotIn("Select an order", {item.label for item in app.selectbox})
+
+    def test_edit_cannot_overwrite_changed_order(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30)
+        app.secrets["admin_password"] = "test-password"
+        app.run()
+        self.create_order(app)
+        invoice_num = order_storage.read_orders()[0]["invoice_num"]
+        app.radio(key="app_page").set_value("Manage orders").run()
+        app.text_input(key="admin_password_input").set_value("test-password")
+        self.click(app, "Sign in")
+        self.click(app, "Edit selected order")
+        order_storage.update_order(invoice_num, {"external_change": True})
+        for label in (
+            "Continue to saddle & seatpost",
+            "Continue to rim & drivetrain",
+            "Review build",
+            "Confirm build and continue to billing & shipping",
+        ):
+            self.click(app, label)
+        next(
+            checkbox for checkbox in app.checkbox
+            if checkbox.label == "I have reviewed the order and want to save the changes."
+        ).check()
+        self.click(app, "Save order changes")
+        self.assertTrue(any("changed or was deleted" in error.value for error in app.error))
+        self.assertTrue(order_storage.read_orders()[0]["external_change"])
+        self.click(app, "Sign out")
+        self.assertNotIn("Select an order", {item.label for item in app.selectbox})
+        self.assertIn("Administrator password", {item.label for item in app.text_input})
 
 
 if __name__ == "__main__":
