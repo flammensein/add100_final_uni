@@ -10,6 +10,7 @@ Entry point: main.py
 from __future__ import annotations
 
 import math
+from typing import Any
 
 if __package__:
     from .dictionaries import get_catalog
@@ -99,9 +100,11 @@ def model_opts() -> tuple[str, str, str, bool]:
     return selected_brand, selected_model, wheel_size, brakes_yn
 
 
-def _compatible_tires(frame_wheel_size: str) -> dict[str, list[str]]:
+def _compatible_tires(
+    frame_wheel_size: str, model_specs: dict[str, Any] | None = None
+) -> dict[str, list[str]]:
     TIRE_OPTIONS = get_catalog()["TIRE_OPTIONS"]
-    return {
+    compatible = {
         brand: matching
         for brand, sizes in TIRE_OPTIONS.items()
         if (
@@ -110,9 +113,16 @@ def _compatible_tires(frame_wheel_size: str) -> dict[str, list[str]]:
             ]
         )
     }
+    for brand, sizes in (model_specs or {}).get("additional_tires", {}).items():
+        for size in sizes:
+            if f'{size.split()[0]}"' == frame_wheel_size:
+                options = compatible.setdefault(brand, [])
+                if size not in options:
+                    options.append(size)
+    return compatible
 
 
-def tire_opts(frame_wheel_size: str) -> str:
+def tire_opts(frame_wheel_size: str, model_specs: dict[str, Any] | None = None) -> str:
     """Select a tire compatible with the frame's wheel size."""
     print(f"\n\n")
     print(f"\t{'=' * 35:^35}")
@@ -120,7 +130,7 @@ def tire_opts(frame_wheel_size: str) -> str:
     print(f"\t{'=' * 35:^35}")
 
     # Filtering visits B brands and T tires: O(B + T), assuming bounded label lengths.
-    compatible_sizes_by_brand = _compatible_tires(frame_wheel_size)
+    compatible_sizes_by_brand = _compatible_tires(frame_wheel_size, model_specs)
     if not compatible_sizes_by_brand:
         raise ValueError(f"No tires are available for wheel size {frame_wheel_size}.")
 
@@ -312,16 +322,24 @@ def seat_post_opts(
     }
 
 
-def _compatible_rims(wheel_size: str) -> list[str]:
+def _compatible_rims(
+    wheel_size: str, model_specs: dict[str, Any] | None = None
+) -> list[str]:
     RIM_OPTIONS = get_catalog()["RIM_OPTIONS"]
     return [
         rim_name
         for rim_name, specs in RIM_OPTIONS.items()
         if wheel_size in specs.get("compatible_wheel_sizes", [])
+        and (
+            not specs.get("model_specific", False)
+            or rim_name in (model_specs or {}).get("additional_rims", [])
+        )
     ]
 
 
-def rim_opts(wheel_size: str) -> dict[str, str | int | float]:
+def rim_opts(
+    wheel_size: str, model_specs: dict[str, Any] | None = None
+) -> dict[str, str | int | float]:
     """Configure a rim compatible with the selected wheel size."""
     catalog = get_catalog()
     RIM_OPTIONS = catalog["RIM_OPTIONS"]
@@ -334,7 +352,7 @@ def rim_opts(wheel_size: str) -> dict[str, str | int | float]:
 
     # For R rims and S total listed sizes, filtering is O(R + S),
     # assuming bounded wheel-size string lengths.
-    matching_rims = _compatible_rims(wheel_size)
+    matching_rims = _compatible_rims(wheel_size, model_specs)
 
     if not matching_rims:
         raise ValueError(f"No rims are available for wheel size {wheel_size}.")

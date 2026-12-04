@@ -4,7 +4,33 @@
       "Hatchet 27.5\" Mountain": {
         "wheel_size": "27.5\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "additional_tires": {
+          "Maxxis": [
+            "27.5 x 3.8\" Minion FBR 120 TPI"
+          ]
+        },
+        "default_tire": "Maxxis 27.5 x 3.8\" Minion FBR 120 TPI",
+        "additional_rims": [
+          "Nimbus Hatchet 27.5\" Rim"
+        ],
+        "default_rim": "Nimbus Hatchet 27.5\" Rim",
+        "default_saddle": {
+          "saddle_name": "Nimbus Stadium",
+          "width": "Medium",
+          "cushion_color": "Black"
+        },
+        "default_pedal": "Nimbus Removable-Pin",
+        "default_cranks": {
+          "crank_model": "Nimbus VCX Plus",
+          "length": "114/142/170mm triple hole",
+          "color": "Silver"
+        },
+        "default_brake": {
+          "brake_model": "Shimano Deore M6100",
+          "rotor_diameter_mm": 180,
+          "rotor_model": "Shimano SM-RT66 180mm"
+        }
       },
       "Oracle 24\" Mountain": {
         "wheel_size": "24\"",
@@ -282,6 +308,16 @@
     }
   },
   "RIM_OPTIONS": {
+    "Nimbus Hatchet 27.5\" Rim": {
+      "diameter_inches": 27.5,
+      "construction": "single skin with cutouts",
+      "width_mm": 80.0,
+      "spoke_holes": 32,
+      "model_specific": true,
+      "compatible_wheel_sizes": [
+        "27.5\""
+      ]
+    },
     "KH Trials Rim": {
       "diameter_inches": 19,
       "construction": "double-wall",
@@ -383,6 +419,16 @@
         "Red"
       ]
     },
+    "Nimbus VCX Plus": {
+      "brand": "Nimbus",
+      "interface": "ISIS",
+      "lengths": [
+        "114/142/170mm triple hole"
+      ],
+      "available_colors": [
+        "Silver"
+      ]
+    },
     "Qu-Ax Q-Axle": {
       "brand": "Qu-Ax",
       "interface": "Q-Axle 24mm Hollow-Axle",
@@ -433,6 +479,13 @@
       "available_colors": [
         "Black",
         "White"
+      ]
+    },
+    "Nimbus Removable-Pin": {
+      "material": "Plastic studded platform",
+      "pins": "Removable steel pins",
+      "available_colors": [
+        "Black"
       ]
     },
     "Kris Holm": {
@@ -577,5 +630,517 @@
     "Gold",
     "Green",
     "Orange"
-  ]
+  ],
+  "PRICING": {
+    "starters": {
+      "[\"Kris Holm Unicycles (KHU)\",\"KH20 Trials\"]": {
+        "price_cents": 70000,
+        "source": "https://www.unicycle.com/kris-holm-19-trials-unicycle/",
+        "included": {
+          "rim": {
+            "key": "[\"KH Trials Rim\",\"20\\\"\"]",
+            "source": "https://www.unicycle.com/kris-holm-19-trials-unicycle/"
+          }
+        },
+        "notes": "Requires a trials tire for a 19-inch rim; generic 20-inch catalog tires do not specify rim fit",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Kris Holm Unicycles (KHU)\",\"KH24 Mountain\"]": {
+        "price_cents": 93000,
+        "source": "https://www.unicycle.com/kris-holm-24-mountain-unicycle/",
+        "included": {
+          "rim": {
+            "key": "[\"KH24 stock Freeride rim ERD 468mm\",\"24\\\"\"]",
+            "source": "https://www.unicycle.com/kris-holm-24-mountain-unicycle/"
+          }
+        },
+        "notes": "Out of stock; stock 320mm pivotal post is not in catalog",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Kris Holm Unicycles (KHU)\",\"KH27.5 Mountain\"]": {
+        "price_cents": 95000,
+        "source": "https://www.unicycle.com/kris-holm-27-5-mountain-unicycle/",
+        "included": {},
+        "notes": "Out of stock; included 320 mm seatpost and 55 mm rim differ from catalog",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Kris Holm Unicycles (KHU)\",\"KH29 Mountain/Road\"]": {
+        "price_cents": 97000,
+        "source": "https://www.unicycle.com/kris-holm-29-mountain-unicycle/",
+        "included": {},
+        "notes": "Out of stock; confirm included parts",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Kris Holm Unicycles (KHU)\",\"KH36 Road/Touring\"]": {
+        "price_cents": 105000,
+        "source": "https://www.unicycle.com/kris-holm-36-road-unicycle/",
+        "included": {},
+        "notes": "Confirm included parts",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Club Unicycles\",\"Club 20\\\" Beginner\"]": {
+        "price_cents": 16000,
+        "source": "https://www.unicycle.com/club-20-freestyle-unicycle-black/",
+        "included": {
+          "cranks": {
+            "key": "[\"United Steel\",\"114mm\"]",
+            "price_cents": 2500,
+            "source": "https://www.unicycle.com/club-20-freestyle-unicycle-black/ ; https://www.unicycle.com/united-black-cotterless-cranks-114mm/",
+            "notes": "Stock manufacturer and length match Club 20 listing; not a selectable crank model",
+            "accepted_on": "2026-12-03"
+          },
+          "pedals": {
+            "price_cents": 1000,
+            "source": "https://www.unicycle.com/club-20-freestyle-unicycle-black/ ; https://www.unicycle.com/united-black-pedals/",
+            "notes": "Starter names United plastic pedals but does not confirm exact model; verify before assigning a replacement credit",
+            "accepted_on": "2026-12-03",
+            "key": "[\"United plastic 9/16\"]"
+          }
+        },
+        "notes": "Stock 20 x 1.95 tire Club rim Club steel post and United cranks are absent from catalog; credits missing",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Club Unicycles\",\"Club 24\\\"\"]": {
+        "price_cents": 17500,
+        "source": "https://www.unicycle.com/club-24-unicycle-black/",
+        "included": {
+          "cranks": {
+            "key": "[\"United Steel\",\"127mm\"]",
+            "price_cents": 2500,
+            "source": "https://www.unicycle.com/club-24-unicycle-black/ ; https://www.unicycle.com/united-black-cotterless-cranks-127mm/",
+            "notes": "Stock manufacturer and length match Club 24 listing; not a selectable crank model",
+            "accepted_on": "2026-12-03"
+          }
+        },
+        "notes": "Stock 24 x 2.0 tire Club rim Club steel post and United cranks are absent from catalog; credits missing",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Nimbus Unicycles\",\"Hatchet 27.5\\\" Mountain\"]": {
+        "price_cents": 80000,
+        "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/",
+        "included": {
+          "tire": {
+            "key": "[\"Maxxis 27.5 x 3.8\\\" Minion FBR 120 TPI\"]",
+            "price_cents": 12833,
+            "source": "https://www.bikeman.com/TR1444.html ; https://www.walmart.com/ip/Maxxis-Minion-FBR-27-5x3-80-Tire-120tpi-Dual-Compound-EXO-Casing-Tubeless/526652993 ; https://www.westendtrail.com/product/maxxis-minion-fbr-27.5-inch-393793-1.htm",
+            "notes": "User approved the $128.33 credit, averaging search-result prices $120, $132 and $133. Listings were unavailable or current prices could not be verified directly.",
+            "accepted_on": "2026-12-03"
+          },
+          "rim": {
+            "key": "[\"Nimbus Hatchet 27.5\\\" Rim\",\"27.5\\\"\"]",
+            "price_cents": 9000,
+            "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/unicycle-hardware/rims-and-wheels",
+            "notes": "User approved a provisional $90 credit using the search-result price of a different-size 26-inch Hatchet rim. Exact 27.5-inch rim price remains unverified.",
+            "accepted_on": "2026-12-03"
+          },
+          "saddle": {
+            "key": "[\"Nimbus Stadium\",\"Medium\"]",
+            "price_cents": 6500,
+            "source": "User confirmed stock model and Medium width; https://www.unicycle.com/nimbus-stadium-saddle-black/",
+            "notes": "User identified the black stock saddle as Nimbus Stadium Medium; credit uses the previously accepted standalone price.",
+            "accepted_on": "2026-12-03"
+          },
+          "seat_post": {
+            "key": "[\"Nimbus Standard Aluminum Seatpost\",300]",
+            "price_cents": 2500,
+            "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/"
+          },
+          "clamp": {
+            "key": "[\"Nimbus DoubleQuick 31.8mm\"]",
+            "price_cents": 2000,
+            "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/nimbus-doublequick-31-8mm-seatpost-clamp-red/",
+            "notes": "Stock manufacturer style size and color match Hatchet listing; not a selectable clamp model",
+            "accepted_on": "2026-12-03"
+          },
+          "pedals": {
+            "key": "[\"Nimbus Removable-Pin\"]",
+            "price_cents": 3000,
+            "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/nimbus-studded-plastic-pedals-black/",
+            "notes": "User approved treating the removable-pin pair as stock and using its previously accepted price as the credit; the starter listing does not specify a SKU.",
+            "accepted_on": "2026-12-03"
+          },
+          "cranks": {
+            "key": "[\"Nimbus VCX Plus\",\"114/142/170mm triple hole\"]",
+            "price_cents": 12000,
+            "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/nimbus-vcx-plus-170-cranks/",
+            "notes": "User approved the matching polished triple-hole pair's $120 price as the replacement credit.",
+            "accepted_on": "2026-12-03"
+          },
+          "brakes": {
+            "key": "[\"Shimano Deore M6100\",180]",
+            "price_cents": 12450,
+            "source": "User-approved $93 brake plus $31.50 rotor credit; https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt",
+            "notes": "App-assigned Shimano Deore M6100 and 180 mm SM-RT66 rotor are included by user decision; retailer does not identify its original brake model. The user-approved credit excludes the adapter; mounting fit remains unverified.",
+            "accepted_on": "2026-12-03"
+          }
+        },
+        "notes": "Stock Hatchet rim uses a provisional 26-inch reference credit; other included credits remain missing",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Nimbus Unicycles\",\"Oracle 24\\\" Mountain\"]": {
+        "price_cents": 60000,
+        "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/",
+        "included": {},
+        "notes": "Out of stock; stock Innova Podium 24 x 2.8 tire is absent from catalog; included credits missing",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Nimbus Unicycles\",\"Oracle 29\\\" Mountain\"]": {
+        "price_cents": 72000,
+        "source": "https://www.unicycle.com/nimbus-29-oracle-mountain-unicycle-u6k6/",
+        "included": {
+          "cranks": {
+            "key": "[\"Nimbus VCX\",\"150mm\"]",
+            "source": "https://www.unicycle.com/nimbus-29-oracle-mountain-unicycle-u6k6/"
+          }
+        },
+        "notes": "Confirm included parts and model version",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Nimbus Unicycles\",\"Oracle 36\\\"\"]": {
+        "price_cents": 87500,
+        "source": "https://www.unicycle.com/nimbus-36-oracle-unicycle/",
+        "included": {},
+        "notes": "Confirm included parts and model version",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Qu-Ax Unicycles\",\"Muni 24\\\" Q-Axle\"]": {
+        "price_cents": 47800,
+        "source": "https://www.goudurix.com/en/muni-24-q-axle-quax/",
+        "included": {},
+        "notes": "Stock Duro tire and ZeroQ cranks are not selectable; credits missing",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Qu-Ax Unicycles\",\"Muni 27.5\\\" Q-Axle\"]": {
+        "price_cents": 41034,
+        "source": "https://qu-ax.de/catalog/QU-AX-Muni-584-mm-275-black",
+        "source_amount": "379.00 EUR including VAT",
+        "exchange_rate": "1 EUR = 1.0827 USD",
+        "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+        "exchange_rate_date": "2026-12-03",
+        "included": {},
+        "notes": "Manufacturer SKU 1712; 379 EUR including VAT converted at ECB rate 1 EUR = 1.0827 USD; stock components need confirmation",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Qu-Ax Unicycles\",\"RGB 29\\\" Cross/Muni\"]": {
+        "price_cents": 94500,
+        "source": "https://www.goudurix.com/en/qx-rgb-disc-muni-622-mm-29/",
+        "included": {},
+        "notes": "Displayed USD; listing does not identify included components",
+        "accepted_on": "2026-12-03"
+      },
+      "[\"Mad4One\",\"URC 27.5\\\" Muni\"]": {
+        "included": {},
+        "price_cents": 22654,
+        "source": "https://www.mad4one.com/gb/road/665-275-urc-road-isis.html",
+        "notes": "EUR 209.24 for a URC 27.5 Road ISIS with 2.10-inch tire; not confirmed as the disc-capable Muni version",
+        "accepted_on": "2026-12-03",
+        "source_amount": "209.24 EUR",
+        "exchange_rate": "1 EUR = 1.0827 USD",
+        "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+        "exchange_rate_date": "2026-12-03"
+      },
+      "[\"Mad4One\",\"URC 29\\\" Road/Muni\"]": {
+        "included": {},
+        "price_cents": 23819,
+        "source": "https://www.mad4one.com/gb/road/667-29-urc-road-isis.html",
+        "notes": "URC Road ISIS is 220 EUR; uncertain whether it supports disc brakes required by catalog; exact version needs confirmation",
+        "accepted_on": "2026-12-03",
+        "source_amount": "220.00 EUR",
+        "exchange_rate": "1 EUR = 1.0827 USD",
+        "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+        "exchange_rate_date": "2026-12-03"
+      }
+    },
+    "parts": {
+      "seat_post": {
+        "[\"Nimbus Standard Aluminum Seatpost\",200]": {
+          "price_cents": 2500,
+          "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-200mm/",
+          "notes": "Black 25.4mm standard aluminum post",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Nimbus Standard Aluminum Seatpost\",300]": {
+          "price_cents": 2500,
+          "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/",
+          "notes": "Black 25.4mm standard aluminum post",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Nimbus Standard Aluminum Seatpost\",400]": {
+          "price_cents": 2500,
+          "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-400mm/",
+          "notes": "Black 25.4mm standard aluminum post",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"QU-AX Pivotal Seatpost\",500]": {
+          "price_cents": 2804,
+          "source": "https://qu-ax.de/catalog/QU-AX-Pivotal-Seatpost-aluminum-316-mm",
+          "source_amount": "25.90 EUR including VAT",
+          "exchange_rate": "1 EUR = 1.0827 USD",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+          "exchange_rate_date": "2026-12-03",
+          "notes": "EUR 25.90 including VAT converted at ECB rate 1 EUR = 1.0827 USD; shipping excluded",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Qu-Ax Gusseted Aluminum Seatpost\",350]": {
+          "price_cents": 2220,
+          "source": "https://qu-ax.de/catalog/Seatpost-254-mm-aluminum-gusset-black-350-mm",
+          "source_amount": "20.50 EUR including VAT",
+          "exchange_rate": "1 EUR = 1.0827 USD",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+          "exchange_rate_date": "2026-12-03",
+          "notes": "EUR 20.50 including VAT converted at ECB rate 1 EUR = 1.0827 USD; shipping excluded",
+          "accepted_on": "2026-12-03"
+        }
+      },
+      "saddle": {
+        "[\"Nimbus Air Saddle\",\"Medium\"]": {
+          "price_cents": 15000,
+          "source": "https://www.unicycle.com/nimbus-air-saddle/",
+          "notes": "Confirm selected width and customization",
+          "accepted_on": "2026-12-03",
+          "variant_note": "One listed price applied to all catalog widths."
+        },
+        "[\"Nimbus Air Saddle\",\"Wide\"]": {
+          "price_cents": 15000,
+          "source": "https://www.unicycle.com/nimbus-air-saddle/",
+          "notes": "Confirm selected width and customization",
+          "accepted_on": "2026-12-03",
+          "variant_note": "One listed price applied to all catalog widths."
+        },
+        "[\"Club Logo\",\"Medium\"]": {
+          "price_cents": 4000,
+          "source": "https://www.unicycle.com/club-saddle-logo/",
+          "notes": "Confirm selected width and customization",
+          "accepted_on": "2026-12-03",
+          "variant_note": "One listed price applied to all catalog widths."
+        },
+        "[\"Kris Holm Fusion One\",\"Slim\"]": {
+          "price_cents": 10000,
+          "source": "https://www.unicycle.com/kris-holm-fusion-one-saddle/",
+          "notes": "Out of stock; confirm selected width",
+          "accepted_on": "2026-12-03",
+          "variant_note": "One listed price applied to all catalog widths."
+        },
+        "[\"Kris Holm Fusion One\",\"Medium\"]": {
+          "price_cents": 10000,
+          "source": "https://www.unicycle.com/kris-holm-fusion-one-saddle/",
+          "notes": "Out of stock; confirm selected width",
+          "accepted_on": "2026-12-03",
+          "variant_note": "One listed price applied to all catalog widths."
+        },
+        "[\"Nimbus Stadium\",\"Medium\"]": {
+          "price_cents": 6500,
+          "source": "https://www.unicycle.com/nimbus-stadium-saddle-black/",
+          "notes": "Black version; confirm selected width",
+          "accepted_on": "2026-12-03",
+          "variant_note": "One listed price applied to all catalog widths."
+        },
+        "[\"Impact Naomi\",\"Slim\"]": {
+          "price_cents": 6500,
+          "source": "https://www.unicycle.com/impact-naomi-saddle-black/",
+          "notes": "Black version; confirm selected width",
+          "accepted_on": "2026-12-03",
+          "variant_note": "One listed price applied to all catalog widths."
+        },
+        "[\"Kris Holm Fusion Freeride\",\"Medium\"]": {
+          "price_cents": 7743,
+          "source": "https://www.unicycle.com/kris-holm-freeride-saddle/ ; https://qu-ax.de/catalog/Kris-Holm-saddle-Fusion-Freeride",
+          "notes": "Average of USD 90.00 and USD 64.85 (EUR 59.90 including VAT); width not specified.",
+          "accepted_on": "2026-12-03",
+          "variant_note": "The same average is applied to both catalog widths."
+        },
+        "[\"Kris Holm Fusion Freeride\",\"Wide\"]": {
+          "price_cents": 7743,
+          "source": "https://www.unicycle.com/kris-holm-freeride-saddle/ ; https://qu-ax.de/catalog/Kris-Holm-saddle-Fusion-Freeride",
+          "notes": "Average of USD 90.00 and USD 64.85 (EUR 59.90 including VAT); width not specified.",
+          "accepted_on": "2026-12-03",
+          "variant_note": "The same average is applied to both catalog widths."
+        },
+        "[\"Qu-Ax QX Eleven\",\"Slim\"]": {
+          "price_cents": 6793,
+          "source": "https://www.goudurix.com/en/saddle-qx-series-eleven/ ; https://qu-ax.de/catalog/QX-Eleven-Saddle",
+          "notes": "Average of USD 71.00 and USD 64.85 (EUR 59.90 including VAT); width not specified.",
+          "accepted_on": "2026-12-03",
+          "variant_note": "The same average is applied to both catalog widths."
+        },
+        "[\"Qu-Ax QX Eleven\",\"Medium\"]": {
+          "price_cents": 6793,
+          "source": "https://www.goudurix.com/en/saddle-qx-series-eleven/ ; https://qu-ax.de/catalog/QX-Eleven-Saddle",
+          "notes": "Average of USD 71.00 and USD 64.85 (EUR 59.90 including VAT); width not specified.",
+          "accepted_on": "2026-12-03",
+          "variant_note": "The same average is applied to both catalog widths."
+        }
+      },
+      "cranks": {
+        "[\"KH Boundary\",\"117/137mm dual hole\"]": {
+          "price_cents": 13283,
+          "source": "https://www.unicycle.com/kris-holm-boundary-cranks-117mm-137mm-splined/ ; https://qu-ax.de/catalog/Kris-Holm-Boundary-Q-Axle-Double-Hole-Disc-Cranks-117/137-mm ; https://www.municycle.com.au/catalogue/UP-CR-KH117137-BNDY_item.html?ref_cat_id=CranksSPL",
+          "notes": "Average of USD 130.00, USD 139.67 (EUR 129.00 including VAT), and user-supplied USD 128.81 (AUD 195.00 including GST in search result). Australian price was not exposed by the fetched page. The USD 130.00 listing is silver.",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"KH Boundary\",\"127/150mm dual hole\"]": {
+          "price_cents": 13484,
+          "source": "https://www.unicycle.com/kris-holm-boundary-cranks-127mm-150mm-splined/ ; https://qu-ax.de/catalog/Kris-Holm-Boundary-Q-Axle-Double-Hole-Disc-Cranks-127/150-mm",
+          "notes": "Average of USD 130.00 and USD 139.67 (EUR 129.00 including VAT); confirm finish.",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Nimbus VCX\",\"125mm\"]": {
+          "price_cents": 8000,
+          "source": "https://www.unicycle.com/nimbus-vcx-isis-cranks-125mm/",
+          "notes": "Listed finish is grey; black base price is not verified",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Nimbus VCX Plus\",\"114/142/170mm triple hole\"]": {
+          "price_cents": 12000,
+          "source": "https://www.unicycle.com/nimbus-vcx-plus-170-cranks/",
+          "notes": "User approved $120 for the polished triple-hole pair; the catalog applies the non-black color surcharge separately.",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Qu-Ax Q-Axle\",\"125mm\"]": {
+          "price_cents": 7243,
+          "source": "https://qu-ax.de/catalog/Q-Axle-Cranks-125-mm",
+          "notes": "EUR 66.90 including VAT; pair SKU 6109; confirm black finish and exact model",
+          "accepted_on": "2026-12-03",
+          "source_amount": "66.90 EUR",
+          "exchange_rate": "1 EUR = 1.0827 USD",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+          "exchange_rate_date": "2026-12-03"
+        },
+        "[\"Mad4One Agile\",\"125mm\"]": {
+          "price_cents": 14102,
+          "source": "https://www.mad4one.com/gb/cranks/460-cranks-mad4one-agile-125.html",
+          "notes": "EUR 130.25 displayed for black Agile Race 125 ISIS; confirm price applies to pair and catalog model",
+          "accepted_on": "2026-12-03",
+          "source_amount": "130.25 EUR",
+          "exchange_rate": "1 EUR = 1.0827 USD",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+          "exchange_rate_date": "2026-12-03"
+        }
+      },
+      "clamp": {
+        "[\"Double Bolt Clamp\"]": {
+          "price_cents": 1000,
+          "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/",
+          "notes": "Catalog does not specify manufacturer or frame outer diameter",
+          "accepted_on": "2026-12-03"
+        }
+      },
+      "tire": {
+        "[\"Maxxis 27.5 x 3.8\\\" Minion FBR 120 TPI\"]": {
+          "price_cents": 12833,
+          "source": "https://www.bikeman.com/TR1444.html ; https://www.walmart.com/ip/Maxxis-Minion-FBR-27-5x3-80-Tire-120tpi-Dual-Compound-EXO-Casing-Tubeless/526652993 ; https://www.westendtrail.com/product/maxxis-minion-fbr-27.5-inch-393793-1.htm",
+          "notes": "User approved the $128.33 selling price, averaging search-result prices $120, $132 and $133. Listings were unavailable or current prices could not be verified directly.",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Duro 24 x 3.0\\\"\"]": {
+          "price_cents": 5621,
+          "source": "https://www.unicycle.co.uk/product/duro-wildlife-leopard-24-x-3-tyre/",
+          "notes": "GBP 43.30; black Wildlife Leopard ISO 507; matches KH24 stock tire name and size but catalog does not specify tire model",
+          "accepted_on": "2026-12-03",
+          "source_amount": "43.30 GBP",
+          "exchange_rate": "1 EUR = 1.0827 USD; 1 EUR = 0.83400 GBP",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html ; https://www.ecb.europa.eu/rss/fxref-gbp.html",
+          "exchange_rate_date": "2026-12-03"
+        },
+        "[\"Nimbus 36 x 2.25\\\"\"]": {
+          "price_cents": 13291,
+          "source": "https://www.unicycle.com/nimbus-nightrider-36-lite-tire/ ; https://www.einradladen.com/36-x-225-Inch-60-787-Nimbus-Nightrider-Tire-Lite",
+          "notes": "Average of USD 136.00 and USD 129.82 (EUR 119.90 in search result). The EUR listing's product page was not verified. Catalog does not specify tire model.",
+          "accepted_on": "2026-12-03"
+        }
+      },
+      "rim": {
+        "[\"Nimbus Hatchet 27.5\\\" Rim\",\"27.5\\\"\"]": {
+          "price_cents": 9000,
+          "source": "https://www.unicycle.com/unicycle-hardware/rims-and-wheels",
+          "notes": "User approved a provisional $90 selling price using the search-result price of a different-size 26-inch Hatchet rim. Exact 27.5-inch rim price remains unverified.",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Nimbus Dominator 24\\\" Rim\",\"24\\\"\"]": {
+          "price_cents": 9360,
+          "source": "https://www.unicycle.co.uk/product/24-nimbus-dominator2-rim-black-42mm/",
+          "notes": "GBP 72.10; black 42mm Dominator2; Oracle 24 stock listing describes same name and size but says ERD 492mm versus 482.5mm here; verify version before credit",
+          "accepted_on": "2026-12-03",
+          "source_amount": "72.10 GBP",
+          "exchange_rate": "1 EUR = 1.0827 USD; 1 EUR = 0.83400 GBP",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html ; https://www.ecb.europa.eu/rss/fxref-gbp.html",
+          "exchange_rate_date": "2026-12-03"
+        },
+        "[\"KH Freeride 24\\\" Rim\",\"24\\\"\"]": {
+          "price_cents": 11372,
+          "source": "https://www.unicycle.co.uk/product/24-kris-holm-freeride-rim-36-holes-47mm/",
+          "notes": "GBP 87.60; out of stock; black 47mm; KH24 listing says ERD 468mm versus 486mm here; verify version before credit",
+          "accepted_on": "2026-12-03",
+          "source_amount": "87.60 GBP",
+          "exchange_rate": "1 EUR = 1.0827 USD; 1 EUR = 0.83400 GBP",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html ; https://www.ecb.europa.eu/rss/fxref-gbp.html",
+          "exchange_rate_date": "2026-12-03"
+        },
+        "[\"KH Trials Rim\",\"20\\\"\"]": {
+          "price_cents": 8109,
+          "source": "https://www.einradladen.com/Rim-387mm-19-Inch-Trials-Kris-Holm",
+          "notes": "Search result shows EUR 74.90 for 19-inch 47mm KH trials rim; product page blocked automated access; verify price and 47.2mm catalog match",
+          "accepted_on": "2026-12-03",
+          "source_amount": "74.90 EUR",
+          "exchange_rate": "1 EUR = 1.0827 USD",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+          "exchange_rate_date": "2026-12-03"
+        },
+        "[\"KH Trials Rim\",\"19\\\"\"]": {
+          "price_cents": 8109,
+          "source": "https://www.einradladen.com/Rim-387mm-19-Inch-Trials-Kris-Holm",
+          "notes": "Search result shows EUR 74.90 for 19-inch 47mm KH trials rim; product page blocked automated access; verify price and 47.2mm catalog match",
+          "accepted_on": "2026-12-03",
+          "source_amount": "74.90 EUR",
+          "exchange_rate": "1 EUR = 1.0827 USD",
+          "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+          "exchange_rate_date": "2026-12-03"
+        }
+      },
+      "pedals": {
+        "[\"Nimbus\"]": {
+          "price_cents": 3000,
+          "source": "https://www.unicycle.com/nimbus-studded-plastic-pedals-black/",
+          "notes": "Black plastic pair has removable steel pins rather than catalog molded studs; useful reference but not an exact match",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Nimbus Removable-Pin\"]": {
+          "price_cents": 3000,
+          "source": "https://www.unicycle.com/nimbus-studded-plastic-pedals-black/",
+          "notes": "Previously accepted price for the black plastic pair with removable steel pins; user approved treating it as Hatchet stock, whose listing does not specify a SKU.",
+          "accepted_on": "2026-12-03"
+        }
+      }
+    },
+    "partial_parts": {
+      "brakes": {
+        "[\"Shimano Deore M6100\"]": {
+          "price_cents": 9300,
+          "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake",
+          "notes": "Search result shows USD 93.00 for brake; direct page returned 429; verify current price and whether rotor or mounting hardware is included",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Shimano SLX M7100\"]": {
+          "price_cents": 16500,
+          "source": "https://www.rei.com/product/C10238/shimano-slx-bl-m7100br-m7100-disc-brake-and-lever-set",
+          "notes": "Search result shows USD 165.00 for one lever and caliper; rotor not established as included; direct page returned 403",
+          "accepted_on": "2026-12-03"
+        },
+        "[\"Magura MT5 (4-Piston)\"]": {
+          "price_cents": 18400,
+          "source": "https://www.magurausa-shop.com/product.htm?pid=117504",
+          "notes": "Search result shows USD 184.00 for one black 4-piston brake; fetched page did not expose a price; rotor and mounting hardware require separate verification",
+          "accepted_on": "2026-12-03"
+        }
+      },
+      "rotor": {
+        "[\"Shimano SM-RT66 180mm\"]": {
+          "price_cents": 3150,
+          "source": "https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt",
+          "notes": "Search result shows USD 31.50 sale price for 6-bolt rotor; direct page returned 403; compatibility depends on hub and brake",
+          "accepted_on": "2026-12-03"
+        }
+      }
+    }
+  }
 }

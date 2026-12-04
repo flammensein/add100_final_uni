@@ -113,13 +113,98 @@ class GuidedOrderFlowTests(unittest.TestCase):
                 if button.label == "Confirm build and continue to billing & shipping"
             ).disabled)
 
+    def test_hatchet_brake_default_and_changed_selection(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        self.click(app, "Continue to saddle & seatpost")
+        self.click(app, "Continue to rim & drivetrain")
+        brake = next(widget for widget in app.selectbox if widget.label == "Brake system")
+        rotor = next(widget for widget in app.selectbox if widget.label == "Rotor size (mm)")
+        self.assertEqual(brake.value, "Shimano Deore M6100")
+        self.assertEqual(rotor.value, 180)
+        self.assertTrue(any("Shimano SM-RT66 180mm" in caption.value for caption in app.caption))
+
+        brake.select("Shimano SLX M7100").run()
+        next(widget for widget in app.selectbox if widget.label == "Rotor size (mm)").select(160).run()
+        self.click(app, "Review build")
+        self.click(app, "Edit rim & drivetrain")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Brake system").value, "Shimano SLX M7100")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Rotor size (mm)").value, 160)
+
+    def test_hatchet_saddle_default_and_changed_selection(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        self.click(app, "Continue to saddle & seatpost")
+        saddle = next(widget for widget in app.selectbox if widget.label == "Saddle")
+        self.assertEqual(saddle.value, "Nimbus Stadium")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Cushion width").value, "Medium")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Cushion color").value, "Black")
+
+        saddle.select("Nimbus Air Saddle").run()
+        self.click(app, "Continue to rim & drivetrain")
+        self.click(app, "Review build")
+        self.click(app, "Edit saddle & seatpost")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Saddle").value, "Nimbus Air Saddle")
+
+    def test_removable_pin_pedals_are_separately_selectable(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        self.click(app, "Continue to saddle & seatpost")
+        self.click(app, "Continue to rim & drivetrain")
+        pedals = next(widget for widget in app.selectbox if widget.label == "Pedal brand")
+        self.assertIn("Nimbus", pedals.options)
+        self.assertIn("Nimbus Removable-Pin", pedals.options)
+        self.assertEqual(pedals.value, "Nimbus Removable-Pin")
+        pedals.select("Nimbus").run()
+        self.click(app, "Review build")
+        self.click(app, "Edit rim & drivetrain")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Pedal brand").value, "Nimbus")
+
+    def test_hatchet_cranks_default_and_changed_selection(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        self.click(app, "Continue to saddle & seatpost")
+        self.click(app, "Continue to rim & drivetrain")
+        cranks = next(widget for widget in app.selectbox if widget.label == "Crank model")
+        self.assertEqual(cranks.value, "Nimbus VCX Plus")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Crank length").value, "114/142/170mm triple hole")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Crank color").value, "Silver")
+        cranks.select("Nimbus VCX").run()
+        self.click(app, "Review build")
+        self.click(app, "Edit rim & drivetrain")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Crank model").value, "Nimbus VCX")
+
+    def test_hatchet_stock_tire_is_not_offered_for_other_frames(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        tire_size = next(widget for widget in app.selectbox if widget.label == "Tire size")
+        self.assertEqual(tire_size.value, '27.5 x 3.8" Minion FBR 120 TPI')
+        for label in (
+            "Continue to saddle & seatpost",
+            "Continue to rim & drivetrain",
+            "Review build",
+            "Edit frame & tire",
+        ):
+            self.click(app, label)
+        app.selectbox(key="frame_brand").select("Kris Holm Unicycles (KHU)").run()
+        app.selectbox(key="model_Kris Holm Unicycles (KHU)").select("KH27.5 Mountain").run()
+        tire_size = next(widget for widget in app.selectbox if widget.label == "Tire size")
+        self.assertNotIn('27.5 x 3.8" Minion FBR 120 TPI', tire_size.options)
+        self.assertTrue(any("previous tire" in warning.value for warning in app.warning))
+
+    def test_hatchet_rim_default_and_changed_selection(self) -> None:
+        app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
+        self.click(app, "Continue to saddle & seatpost")
+        self.click(app, "Continue to rim & drivetrain")
+        rim = next(widget for widget in app.selectbox if widget.label == "Rim")
+        self.assertEqual(rim.value, 'Nimbus Hatchet 27.5" Rim')
+        rim.select('KH Freeride 27.5" Rim').run()
+        self.click(app, "Review build")
+        self.click(app, "Edit rim & drivetrain")
+        self.assertEqual(next(widget for widget in app.selectbox if widget.label == "Rim").value, 'KH Freeride 27.5" Rim')
+
     def test_color_charge_appears_in_review_invoice_and_saved_order(self) -> None:
         app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
         self.click(app, "Continue to saddle & seatpost")
         next(widget for widget in app.selectbox if widget.label == "Cushion color").select("Red").run()
         self.click(app, "Continue to rim & drivetrain")
         self.click(app, "Review build")
-        self.assertEqual(next(metric for metric in app.metric if metric.label == "Build subtotal").value, "$474.00")
+        self.assertEqual(next(metric for metric in app.metric if metric.label == "Build subtotal").value, "$498.00")
         self.assertTrue(any("Cushion color: $24.00" in item.value for item in app.markdown))
         self.click(app, "Confirm build and continue to billing & shipping")
         self.assertIn("Cushion color: $24.00", app.code[0].value)
@@ -132,7 +217,7 @@ class GuidedOrderFlowTests(unittest.TestCase):
         next(checkbox for checkbox in app.checkbox if checkbox.label == "I have reviewed the order and want to submit it.").check()
         self.click(app, "Submit order")
         saved = order_storage.read_orders()[0]
-        self.assertEqual(saved["financials"]["subtotal"], 474.0)
+        self.assertEqual(saved["financials"]["subtotal"], 498.0)
         self.assertEqual(saved["pricing_breakdown"]["Cushion color"], 2400)
         self.assertIn("Cushion color: $24.00", app.code[0].value)
 

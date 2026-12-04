@@ -1,10 +1,10 @@
-"""Verified starter and replacement pricing for the Streamlit configurator."""
+"""Starter and replacement pricing for the Streamlit configurator."""
 
 import json
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
-PRICING_FILE = Path(__file__).with_name("pricing_catalog.json")
+PRICING_FILE = Path(__file__).with_name("product_catalog.json")
 COLOR_PRICE_CENTS = 2400
 COMPONENT_CATEGORIES = (
     "tire", "saddle", "seat_post", "clamp", "rim", "cranks", "pedals",
@@ -17,21 +17,22 @@ BUILD_FIELDS = (
 
 
 class PricingUnavailable(ValueError):
-    """A complete, verified quote cannot be calculated."""
+    """A complete quote cannot be calculated."""
 
 
 def load_prices():
     try:
         with PRICING_FILE.open(encoding="utf-8") as file:
-            data = json.load(file)
+            catalog = json.load(file)
     except (OSError, ValueError) as error:
         raise PricingUnavailable(f"Cannot load pricing data: {error}") from error
+    data = catalog.get("PRICING") if isinstance(catalog, dict) else None
     if (
         not isinstance(data, dict)
         or not isinstance(data.get("starters"), dict)
         or not isinstance(data.get("parts"), dict)
     ):
-        raise PricingUnavailable("Pricing data must contain starter and part dictionaries.")
+        raise PricingUnavailable("Product catalog pricing must contain starter and part dictionaries.")
     return data
 
 
@@ -64,11 +65,11 @@ def has_complete_starter(prices):
 
 def _priced_record(record, description):
     if not isinstance(record, dict):
-        raise PricingUnavailable(f"Missing verified price for {description}.")
+        raise PricingUnavailable(f"Missing approved price for {description}.")
     amount = record.get("price_cents")
     source = record.get("source")
     if type(amount) is not int or amount < 0 or not isinstance(source, str) or not source.strip():
-        raise PricingUnavailable(f"Missing verified price or source for {description}.")
+        raise PricingUnavailable(f"Missing approved price or source for {description}.")
     return amount
 
 
@@ -181,7 +182,7 @@ def financials_for(order, quote=None, original=None):
         subtotal = Decimal(quote["subtotal_cents"]) / 100
         tax = (subtotal * Decimal("0.08")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     else:
-        raise PricingUnavailable("A verified build price is required.")
+        raise PricingUnavailable("An approved build price is required.")
     return {
         "subtotal": float(subtotal),
         "tax_amount": float(tax),

@@ -60,12 +60,38 @@ class OrderEditingTests(unittest.TestCase):
         self.assertEqual(order_data["brakes"], {"brakes_installed": False})
         self.assertEqual(order_data["cranks"], {"crank_model": "KH Spirit"})
         self.assertFalse(updated_brakes_enabled)
-        tire.assert_called_once_with('29"')
+        tire.assert_called_once_with(
+            '29"',
+            configurator.get_catalog()["UNICYCLE_BRANDS"]["Nimbus Unicycles"]['Oracle 29" Mountain'],
+        )
         seat_post.assert_called_once_with(
             frame_seatpost_diameter_mm=25.4, saddle_mount_style="Standard"
         )
         rim.assert_not_called()
         brakes.assert_not_called()
+
+    def test_hatchet_tire_is_available_only_for_its_frame(self) -> None:
+        catalog = configurator.get_catalog()["UNICYCLE_BRANDS"]
+        hatchet = catalog["Nimbus Unicycles"]['Hatchet 27.5" Mountain']
+        other = catalog["Kris Holm Unicycles (KHU)"]["KH27.5 Mountain"]
+        tire = '27.5 x 3.8" Minion FBR 120 TPI'
+        self.assertIn(tire, configurator._compatible_tires('27.5"', hatchet)["Maxxis"])
+        self.assertNotIn(tire, configurator._compatible_tires('27.5"', other)["Maxxis"])
+        with patch.object(configurator, "get_menu_choice", side_effect=["Maxxis", tire]):
+            self.assertEqual(configurator.tire_opts('27.5"', hatchet), f"Maxxis {tire}")
+
+    def test_hatchet_rim_is_available_only_for_its_frame(self) -> None:
+        catalog = configurator.get_catalog()["UNICYCLE_BRANDS"]
+        hatchet = catalog["Nimbus Unicycles"]['Hatchet 27.5" Mountain']
+        other = catalog["Kris Holm Unicycles (KHU)"]["KH27.5 Mountain"]
+        rim = 'Nimbus Hatchet 27.5" Rim'
+        self.assertIn(rim, configurator._compatible_rims('27.5"', hatchet))
+        self.assertNotIn(rim, configurator._compatible_rims('27.5"', other))
+        with (
+            patch.object(configurator, "get_menu_choice", return_value=rim),
+            patch.object(configurator, "get_text_choice", return_value="Black"),
+        ):
+            self.assertEqual(configurator.rim_opts('27.5"', hatchet)["rim_model"], rim)
 
     def test_saddle_edit_changes_incompatible_seatpost_only_with_consent(self) -> None:
         order_data = self.order_data

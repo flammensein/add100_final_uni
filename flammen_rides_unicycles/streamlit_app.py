@@ -121,13 +121,14 @@ def _render_frame_step(draft):
         on_change=_mark_draft_started,
     )
     wheel_size = models[selected_model]["wheel_size"]
-
-    compatible_tires = _compatible_tires(wheel_size)
+    model_specs = models[selected_model]
+    compatible_tires = _compatible_tires(wheel_size, model_specs)
     if not compatible_tires:
         st.error(f"No tires are available for wheel size {wheel_size}.")
         st.stop()
 
     saved_tire = draft.get("tire", "")
+    selected_tire = saved_tire or model_specs.get("default_tire", "")
     if saved_tire and not any(
         saved_tire == f"{brand} {size}"
         for brand, sizes in compatible_tires.items()
@@ -135,11 +136,11 @@ def _render_frame_step(draft):
     ):
         st.warning("The previous tire does not fit this wheel. Choose a replacement.")
     saved_tire_brand = next(
-        (brand for brand in compatible_tires if saved_tire.startswith(f"{brand} ")),
+        (brand for brand in compatible_tires if selected_tire.startswith(f"{brand} ")),
         None,
     )
     saved_tire_size = (
-        saved_tire[len(saved_tire_brand) + 1 :]
+        selected_tire[len(saved_tire_brand) + 1 :]
         if saved_tire_brand is not None
         else None
     )
@@ -182,6 +183,9 @@ def _render_saddle_step(draft):
     frame_diameter = _frame_seatpost_diameter(
         draft["frame_brand"], draft["selected_model"]
     )
+    assigned_saddle = UNICYCLE_BRANDS[draft["frame_brand"]][
+        draft["selected_model"]
+    ].get("default_saddle", {})
     saved_saddle = draft.get("saddle", {})
     saved_post = draft.get("seat_post", {})
     col1, col2 = st.columns(2)
@@ -197,21 +201,37 @@ def _render_saddle_step(draft):
         saddle_name = st.selectbox(
             "Saddle",
             saddle_names,
-            index=_option_index(saddle_names, saved_saddle.get("saddle_name")),
+            index=_option_index(
+                saddle_names,
+                saved_saddle.get("saddle_name", assigned_saddle.get("saddle_name")),
+            ),
         )
         saddle_specs = SADDLE_OPTIONS[saddle_name]
         cushion_widths = saddle_specs["cushion_widths"]
         saddle_width = st.selectbox(
             "Cushion width",
             cushion_widths,
-            index=_option_index(cushion_widths, saved_saddle.get("width")),
+            index=_option_index(
+                cushion_widths,
+                saved_saddle.get(
+                    "width",
+                    assigned_saddle.get("width")
+                    if saddle_name == assigned_saddle.get("saddle_name")
+                    else None,
+                ),
+            ),
         )
         cushion_color = st.selectbox(
             "Cushion color",
             SADDLE_CUSHION_COLORS,
             index=_option_index(
                 SADDLE_CUSHION_COLORS,
-                saved_saddle.get("cushion_color"),
+                saved_saddle.get(
+                    "cushion_color",
+                    assigned_saddle.get("cushion_color")
+                    if saddle_name == assigned_saddle.get("saddle_name")
+                    else None,
+                ),
             ),
         )
         leather_color = "N/A"
@@ -290,8 +310,9 @@ def _render_drivetrain_step(draft):
     saved_cranks = draft.get("cranks", {})
     saved_pedals = draft.get("pedals", {})
     saved_brakes = draft.get("brakes", {})
+    model_specs = UNICYCLE_BRANDS[draft["frame_brand"]][draft["selected_model"]]
 
-    compatible_rims = _compatible_rims(draft["wheel_size"])
+    compatible_rims = _compatible_rims(draft["wheel_size"], model_specs)
     if not compatible_rims:
         st.error(f"No rims are available for wheel size {draft['wheel_size']}.")
         st.stop()
@@ -305,7 +326,10 @@ def _render_drivetrain_step(draft):
         rim_name = st.selectbox(
             "Rim",
             compatible_rims,
-            index=_option_index(compatible_rims, saved_rim.get("rim_model")),
+            index=_option_index(
+                compatible_rims,
+                saved_rim.get("rim_model", model_specs.get("default_rim")),
+            ),
         )
         rim_color = st.selectbox(
             "Rim color",
@@ -315,23 +339,43 @@ def _render_drivetrain_step(draft):
         rim_specs = RIM_OPTIONS[rim_name]
 
         crank_names = list(CRANK_OPTIONS)
+        assigned_cranks = model_specs.get("default_cranks", {})
         crank_name = st.selectbox(
             "Crank model",
             crank_names,
-            index=_option_index(crank_names, saved_cranks.get("crank_model")),
+            index=_option_index(
+                crank_names,
+                saved_cranks.get("crank_model", assigned_cranks.get("crank_model")),
+            ),
         )
         crank_specs = CRANK_OPTIONS[crank_name]
         crank_lengths = crank_specs.get("lengths", ["125mm"])
         crank_length = st.selectbox(
             "Crank length",
             crank_lengths,
-            index=_option_index(crank_lengths, saved_cranks.get("length")),
+            index=_option_index(
+                crank_lengths,
+                saved_cranks.get(
+                    "length",
+                    assigned_cranks.get("length")
+                    if crank_name == assigned_cranks.get("crank_model")
+                    else None,
+                ),
+            ),
         )
         crank_colors = crank_specs.get("available_colors", ["Black"])
         crank_color = st.selectbox(
             "Crank color",
             crank_colors,
-            index=_option_index(crank_colors, saved_cranks.get("color")),
+            index=_option_index(
+                crank_colors,
+                saved_cranks.get(
+                    "color",
+                    assigned_cranks.get("color")
+                    if crank_name == assigned_cranks.get("crank_model")
+                    else None,
+                ),
+            ),
         )
 
     with col2:
@@ -339,7 +383,10 @@ def _render_drivetrain_step(draft):
         pedal_brand = st.selectbox(
             "Pedal brand",
             pedal_brands,
-            index=_option_index(pedal_brands, saved_pedals.get("pedal_brand")),
+            index=_option_index(
+                pedal_brands,
+                saved_pedals.get("pedal_brand", model_specs.get("default_pedal")),
+            ),
         )
         pedal_specs = PEDAL_OPTIONS[pedal_brand]
         pedal_colors = pedal_specs.get("available_colors", ["Black"])
@@ -355,7 +402,6 @@ def _render_drivetrain_step(draft):
             "type": "N/A",
             "rotor_diameter_mm": "N/A",
         }
-        model_specs = UNICYCLE_BRANDS[draft["frame_brand"]][draft["selected_model"]]
         brakes_installed = False
         if model_specs.get("disc_brakes_supported", True):
             brakes_installed = st.checkbox(
@@ -369,10 +415,14 @@ def _render_drivetrain_step(draft):
 
         if brakes_installed:
             brake_names = list(BRAKE_OPTIONS)
+            assigned_brake = model_specs.get("default_brake", {})
             brake_name = st.selectbox(
                 "Brake system",
                 brake_names,
-                index=_option_index(brake_names, saved_brakes.get("brake_model")),
+                index=_option_index(
+                    brake_names,
+                    saved_brakes.get("brake_model", assigned_brake.get("brake_model")),
+                ),
             )
             brake_specs = BRAKE_OPTIONS[brake_name]
             supported_rotors = brake_specs.get("supported_rotors_mm", [])
@@ -380,7 +430,9 @@ def _render_drivetrain_step(draft):
             if supported_rotors:
                 default_rotor = saved_brakes.get(
                     "rotor_diameter_mm",
-                    brake_specs.get("default_rotor_mm"),
+                    assigned_brake.get("rotor_diameter_mm")
+                    if brake_name == assigned_brake.get("brake_model")
+                    else brake_specs.get("default_rotor_mm"),
                 )
                 if default_rotor not in supported_rotors:
                     default_rotor = brake_specs.get("default_rotor_mm")
@@ -389,6 +441,14 @@ def _render_drivetrain_step(draft):
                     supported_rotors,
                     index=_option_index(supported_rotors, default_rotor),
                 )
+                if (
+                    brake_name == assigned_brake.get("brake_model")
+                    and rotor_size == assigned_brake.get("rotor_diameter_mm")
+                ):
+                    st.caption(
+                        f"Assigned default rotor: {assigned_brake['rotor_model']}. "
+                        "Verify hub and mounting adapter fit before installation."
+                    )
             brake_data = {
                 "brakes_installed": True,
                 "brake_model": brake_name,
@@ -508,7 +568,7 @@ def _render_build_review(order_data):
                 for label, amount in quote["lines"].items():
                     st.write(f"{label}: ${amount / 100:.2f}")
             if st.session_state.get("editing_original"):
-                st.warning("Changing the build reprices it at current verified prices.")
+                st.warning("Changing the build reprices it at current approved reference prices.")
         st.caption("Shipping is selected during checkout and added to the final invoice.")
 
     edit_cols = st.columns(3)

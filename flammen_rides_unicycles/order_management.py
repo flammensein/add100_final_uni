@@ -135,7 +135,8 @@ def _edit_conflicts(
     frame_diameter = _frame_seatpost_diameter(frame_brand, order_data["selected_model"])
     wheel_size = order_data["wheel_size"]
     mount_style = order_data["saddle"].get("mount_style", "Standard")
-    compatible_tires = _compatible_tires(wheel_size)
+    model_specs = get_catalog()["UNICYCLE_BRANDS"][frame_brand][order_data["selected_model"]]
+    compatible_tires = _compatible_tires(wheel_size, model_specs)
     conflicts = []
 
     if not any(
@@ -144,7 +145,7 @@ def _edit_conflicts(
         for size in sizes
     ):
         conflicts.append(("Tire", f"the tire does not fit the {wheel_size} wheel"))
-    if order_data["rim"]["rim_model"] not in _compatible_rims(wheel_size):
+    if order_data["rim"]["rim_model"] not in _compatible_rims(wheel_size, model_specs):
         conflicts.append(("Rim", f"the rim does not fit the {wheel_size} wheel"))
 
     compatible_posts = _compatible_seat_posts(frame_diameter, mount_style)
@@ -201,7 +202,10 @@ def _edit_order_section(order_data: OrderData, brakes_enabled: bool) -> bool:
             }
         )
     elif section == "Tire":
-        proposed["tire"] = tire_opts(proposed["wheel_size"])
+        proposed["tire"] = tire_opts(
+            proposed["wheel_size"],
+            UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
+        )
     elif section == "Saddle":
         proposed["saddle"] = saddle_opts(
             frame_seatpost_diameter_mm=_frame_seatpost_diameter(
@@ -216,7 +220,10 @@ def _edit_order_section(order_data: OrderData, brakes_enabled: bool) -> bool:
             saddle_mount_style=proposed["saddle"].get("mount_style", "Standard"),
         )
     elif section == "Rim":
-        proposed["rim"] = rim_opts(proposed["wheel_size"])
+        proposed["rim"] = rim_opts(
+            proposed["wheel_size"],
+            UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
+        )
     elif section == "Cranks":
         proposed["cranks"] = crank_opts()
     elif section == "Pedals":
@@ -252,8 +259,20 @@ def _edit_order_section(order_data: OrderData, brakes_enabled: bool) -> bool:
             print(f"\t- {affected}: {reason}.")
 
         no_options = (
-            ("Tire", not _compatible_tires(proposed["wheel_size"])),
-            ("Rim", not _compatible_rims(proposed["wheel_size"])),
+            (
+                "Tire",
+                not _compatible_tires(
+                    proposed["wheel_size"],
+                    UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
+                ),
+            ),
+            (
+                "Rim",
+                not _compatible_rims(
+                    proposed["wheel_size"],
+                    UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
+                ),
+            ),
             (
                 "Saddle",
                 not _compatible_saddles(
@@ -288,9 +307,15 @@ def _edit_order_section(order_data: OrderData, brakes_enabled: bool) -> bool:
             print("\n\tProposed configuration (not yet applied):")
             _show_configuration(proposed, proposed_brakes_enabled)
             if affected == "Tire":
-                proposed["tire"] = tire_opts(proposed["wheel_size"])
+                proposed["tire"] = tire_opts(
+                    proposed["wheel_size"],
+                    UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
+                )
             elif affected == "Rim":
-                proposed["rim"] = rim_opts(proposed["wheel_size"])
+                proposed["rim"] = rim_opts(
+                    proposed["wheel_size"],
+                    UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
+                )
             elif affected == "Saddle":
                 proposed["saddle"] = saddle_opts(
                     frame_seatpost_diameter_mm=_frame_seatpost_diameter(
@@ -379,7 +404,9 @@ def build_new_order() -> None:
 
     # 🧠 STEP 2: Select tire filtered by frame wheel_size
     _show_configuration(order_data, brakes_enabled)
-    order_data["tire"] = tire_opts(wheel_size)
+    order_data["tire"] = tire_opts(
+        wheel_size, get_catalog()["UNICYCLE_BRANDS"][frame_brand][selected_model]
+    )
 
     # 🧠 STEP 3: Match the seatpost to the frame diameter and saddle mount
     _show_configuration(order_data, brakes_enabled)
@@ -394,7 +421,9 @@ def build_new_order() -> None:
 
     # 🧠 STEP 4: Select rim filtered by frame wheel_size
     _show_configuration(order_data, brakes_enabled)
-    order_data["rim"] = rim_opts(wheel_size)
+    order_data["rim"] = rim_opts(
+        wheel_size, get_catalog()["UNICYCLE_BRANDS"][frame_brand][selected_model]
+    )
 
     # 🧠 STEP 5: Configure drivetrain (cranks and pedals)
     _show_configuration(order_data, brakes_enabled)

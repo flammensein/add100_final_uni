@@ -53,23 +53,53 @@ real customer orders.
 
 ### Streamlit pricing
 
-The web app uses `pricing_catalog.json`, not the command-line app's $450
-placeholder. This price catalog contains fourteen sourced starter prices and five
-seatpost prices, but no complete verified bills of materials: new checkout and
-build-changing edits are blocked until the missing data are verified.
-`pricing-research.csv` contains additional candidate listings, not approved
-replacement prices. Some catalog entries do not identify a purchasable SKU.
+The web app uses the `PRICING` section of `product_catalog.json`, not the
+command-line app's $450 placeholder. The user-approved reference prices include
+16 starters and some component choices, but no complete bills of materials:
+new checkout and build-changing edits remain blocked until the missing data are
+available. `pricing-research.csv` lists missing option prices and
+stock-component credits. Some catalog entries
+do not identify a purchasable SKU.
 The KH20 trials rim requires a tire for a 19-inch rim: some tires called
 "20-inch trials" fit it, but a regular 20-inch tire does not. The generic tire
 catalog does not identify which 20-inch tires fit.
 Confirm model versions, specifications, fit and included parts before quoting.
-One starter and two seatpost prices are converted from EUR VAT-inclusive listings using the
-[ECB rate](https://www.ecb.europa.eu/rss/fxref-usd.html) on 2026-12-03;
-these are reference prices, not U.S. retailer quotes, and exclude shipping.
+Prices converted from EUR or GBP use the ECB's 2026-12-03
+[USD](https://www.ecb.europa.eu/rss/fxref-usd.html) and
+[GBP](https://www.ecb.europa.eu/rss/fxref-gbp.html) reference rates. Foreign
+listings may include VAT; these reference prices exclude shipping and are not
+U.S. retailer quotes. Source notes retain any product or availability caveats.
+One price is applied to every listed saddle width when the source has only one
+price. Brake-only and rotor reference prices are stored separately and do not
+stand in for a complete brake-and-rotor price.
+The Hatchet 27.5 app defaults to the user-identified black Nimbus Stadium
+Medium saddle. Its app-assigned brake is a
+Shimano Deore M6100 with a 180 mm
+SM-RT66 rotor, assigned by user decision rather than verified as stock.
+The user treats this brake and rotor as included in the $800 starter price;
+the approved replacement credit is $124.50 and excludes the adapter.
+Confirm the hub's rotor interface and the required IS-to-post mounting adapter
+before installation; the app records rotor diameter rather than rotor model.
+Nimbus removable-pin plastic pedals are selectable separately from the
+molded-stud option. The user approved using them as the Hatchet stock default
+and their $30 reference price as its credit; the starter listing gives no SKU.
+The Hatchet's polished VCX Plus cranks are selectable with a $120 credit. The
+current policy applies the $24 non-black surcharge to their silver finish.
+Its stock Maxxis Minion FBR 27.5 × 3.8 tire is selectable for the Hatchet
+only; its $128.33 selling price and credit average three user-approved search-result prices
+whose current values could not be verified directly. Other tire compatibility
+checks still use wheel size and do not establish frame clearance.
+The stock Hatchet 27.5 rim is selectable for that model; its $90 selling price
+and replacement credit are user-approved provisional references from a 26-inch rim, not a
+verified price for the 27.5-inch rim.
+For the five previously listed price choices, the catalog uses the arithmetic
+mean of the supplied USD prices, rounded half up to cents. The catalog retains
+the individual prices and sources; one USD value was supplied by the user
+without a recorded exchange rate.
 
 The web quote adds the starter price and the difference between each selected
 replacement and its original included component, avoiding double charging.
-Cheaper replacements receive a credit for the verified price difference.
+Cheaper replacements receive a credit for the approved price difference.
 Each
 selected non-black cushion, handle leather, clamp, rim, crank or pedal color
 adds $24; frame colors are excluded. Tax is calculated at 8%, rounded to cents;
@@ -78,7 +108,7 @@ subtotal and tax when shipping changes. Changed builds are repriced and must
 be confirmed. Orders with web pricing must be edited in Streamlit, not the
 command-line app.
 
-Prices are in integer cents. In `pricing_catalog.json`, `starters` maps the
+Prices are in integer cents. Within `PRICING`, `starters` maps the
 compact JSON array key `[brand, model]` to `price_cents`, `source`, and an
 `included` dictionary. That dictionary must contain `tire`, `saddle`,
 `seat_post`, `clamp`, `rim`, `cranks`, `pedals`, `brakes`, and
@@ -93,10 +123,11 @@ credit. `parts` maps each category to compact JSON array keys with
 - Handle leather: `part_key("Custom handle leather")` or `part_key("None")`.
 
 An unselected option can have a zero original credit with an explanatory
-source. Include a verified black/base price for selected custom handle leather;
-the color surcharge is separate. Only enter prices and included parts after
-verifying the exact specifications and source. Existing orders without a
-financial snapshot cannot be repriced silently.
+source. Include a black/base price for selected custom handle leather; the
+color surcharge is separate. Before quoting, verify product specifications,
+fit, and stock-component identities, particularly where a reference listing
+differs from the catalog. Existing orders without a financial snapshot cannot
+be repriced silently.
 
 ## Project Status
 
