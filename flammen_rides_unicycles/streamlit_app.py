@@ -1136,11 +1136,54 @@ def _render_order_management():
                 st.rerun()
 
 
-st.title("Flammen Rides Unicycles")
-st.caption(
-    "Customize your build step by step. Billing and shipping are requested "
-    "only after you confirm the build."
+st.markdown(
+    """
+    <style>
+    .st-key-brand_header {
+        background: linear-gradient(120deg, #1d3031, #314543);
+        border-radius: 16px;
+        padding: 1.5rem 2rem;
+        border-left: 6px solid #e29b5d;
+    }
+    .st-key-brand_header h1 {
+        color: #fffaf1;
+        padding-top: 0;
+    }
+    .st-key-brand_header [data-testid="stCaptionContainer"] {
+        color: #e2e8de;
+        opacity: 1;
+    }
+    .st-key-brand_header .brand-kicker {
+        color: #ffcd9b;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+    }
+    [data-testid="stMetric"] {
+        background: #fffdf9;
+        color: #202d2e;
+        border: 1px solid #ded9ce;
+        border-radius: 12px;
+        padding: 1rem;
+    }
+    @media (max-width: 640px) {
+        .st-key-brand_header { padding: 1.25rem; }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
+with st.container(key="brand_header"):
+    st.markdown(
+        '<div class="brand-kicker">The custom unicycle workshop</div>',
+        unsafe_allow_html=True,
+    )
+    st.title("Flammen Rides Unicycles")
+    st.caption(
+        "Customize your build step by step. Billing and shipping are requested "
+        "only after you confirm the build."
+    )
 
 st.session_state.setdefault("current_page", "Build a unicycle")
 page = st.sidebar.radio(
@@ -1187,8 +1230,8 @@ if flow_step not in steps:
     st.error(f"Unknown order-flow step: {flow_step}")
     st.stop()
 step_label, step_number = steps[flow_step]
-st.progress(step_number / 5)
 st.caption(f"Step {step_label}")
+st.progress(step_number / 5)
 
 draft = st.session_state.get("draft_order", {})
 if flow_step == "frame":

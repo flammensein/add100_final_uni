@@ -24,6 +24,9 @@ python3 -m pip install -r flammen_rides_unicycles/requirements.txt
 python3 -m streamlit run flammen_rides_unicycles/streamlit_app.py
 ```
 
+The app's light workshop theme is configured in `.streamlit/config.toml`.
+Run it from the repository root so Streamlit loads that configuration.
+
 The guided build uses the same catalog and component compatibility rules as the
 command-line app. Customers confirm their build before entering billing and
 shipping details. Payment selections are recorded but no payment is processed.
