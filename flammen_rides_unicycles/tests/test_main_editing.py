@@ -65,7 +65,8 @@ class OrderEditingTests(unittest.TestCase):
             configurator.get_catalog()["UNICYCLE_BRANDS"]["Nimbus Unicycles"]['Oracle 29" Mountain'],
         )
         seat_post.assert_called_once_with(
-            frame_seatpost_diameter_mm=25.4, saddle_mount_style="Standard"
+            frame_seatpost_diameter_mm=25.4, saddle_mount_style="Standard",
+            model_specs=configurator.get_catalog()["UNICYCLE_BRANDS"]["Nimbus Unicycles"]['Oracle 29" Mountain'],
         )
         rim.assert_not_called()
         brakes.assert_not_called()
@@ -93,6 +94,39 @@ class OrderEditingTests(unittest.TestCase):
         ):
             self.assertEqual(configurator.rim_opts('27.5"', hatchet)["rim_model"], rim)
 
+    def test_doublequick_clamp_is_available_for_listed_frames(self) -> None:
+        catalog = configurator.get_catalog()["UNICYCLE_BRANDS"]["Nimbus Unicycles"]
+        clamp = "Nimbus DoubleQuick 31.8mm"
+        self.assertIn(clamp, configurator._compatible_clamps(catalog['Hatchet 27.5" Mountain']))
+        self.assertIn(clamp, configurator._compatible_clamps(catalog['Oracle 24" Mountain']))
+        self.assertIn(clamp, configurator._compatible_clamps(catalog['Oracle 29" Mountain']))
+        club = configurator.get_catalog()["UNICYCLE_BRANDS"]["Club Unicycles"]['Club 24"']
+        self.assertNotIn(clamp, configurator._compatible_clamps(club))
+        self.order_data["seat_post"]["clamp_style"] = clamp
+        self.assertIn(
+            "Seatpost", [section for section, _ in order_management._edit_conflicts(self.order_data, False)]
+        )
+
+    def test_oracle_tire_and_stock_rim_are_distinct_model_options(self) -> None:
+        catalog = configurator.get_catalog()["UNICYCLE_BRANDS"]["Nimbus Unicycles"]
+        oracle = catalog['Oracle 24" Mountain']
+        other = catalog['Oracle 29" Mountain']
+        tire = '24 x 2.8" Podium'
+        rim = 'Nimbus Dominator 2 24" Rim (492mm ERD)'
+        self.assertIn(tire, configurator._compatible_tires('24"', oracle)["Innova"])
+        self.assertNotIn("Innova", configurator._compatible_tires('24"', other))
+        self.assertIn(rim, configurator._compatible_rims('24"', oracle))
+        self.assertNotIn(rim, configurator._compatible_rims('24"', other))
+        self.assertIn('Nimbus Dominator 24" Rim', configurator._compatible_rims('24"', oracle))
+
+    def test_trials_wheel_uses_19_inch_tires_and_its_own_rim(self) -> None:
+        catalog = configurator.get_catalog()["UNICYCLE_BRANDS"]
+        trials = catalog["Kris Holm Unicycles (KHU)"]["KH20 Trials"]
+        club = catalog["Club Unicycles"]['Club 20" Beginner']
+        self.assertEqual(configurator._compatible_tires('20"', trials), {"Maxxis": ['19 x 2.5" Creepy Crawler']})
+        self.assertEqual(configurator._compatible_rims('20"', trials), ["KH Trials Rim"])
+        self.assertEqual(configurator._compatible_rims('20"', club), ['Club 20" Rim'])
+
     def test_saddle_edit_changes_incompatible_seatpost_only_with_consent(self) -> None:
         order_data = self.order_data
         with (
@@ -119,7 +153,8 @@ class OrderEditingTests(unittest.TestCase):
             order_data["seat_post"], {"post_model": "KH Forged Fixed Pivotal Seatpost"}
         )
         seat_post.assert_called_once_with(
-            frame_seatpost_diameter_mm=27.2, saddle_mount_style="Pivotal"
+            frame_seatpost_diameter_mm=27.2, saddle_mount_style="Pivotal",
+            model_specs=configurator.get_catalog()["UNICYCLE_BRANDS"]["Kris Holm Unicycles (KHU)"]["KH24 Mountain"],
         )
 
     def test_compatible_saddle_edit_keeps_seatpost(self) -> None:
@@ -185,7 +220,7 @@ class OrderEditingTests(unittest.TestCase):
         ):
             saddle = configurator.saddle_opts(diameter)
 
-        self.assertEqual(saddle_menu.call_args.args[1], ["Kris Holm Fusion One"])
+        self.assertIn("Kris Holm Fusion One", saddle_menu.call_args.args[1])
         self.assertEqual(saddle["mount_style"], "Pivotal")
         with patch.object(
             configurator,
@@ -197,7 +232,7 @@ class OrderEditingTests(unittest.TestCase):
         self.assertEqual(menu.call_args_list[0].args[1], ["QU-AX Pivotal Seatpost"])
         self.assertEqual(seatpost["diameter_mm"], 31.6)
         self.assertEqual(seatpost["length_mm"], 500)
-        self.assertNotIn("Nimbus Air Saddle", configurator._compatible_saddles(diameter))
+        self.assertIn("Nimbus Air Saddle", configurator._compatible_saddles(diameter))
         self.assertIn("Kris Holm Fusion One", configurator._compatible_saddles(diameter))
 
     def test_post_matching_ignores_brand_and_rejects_wrong_diameter(self) -> None:
@@ -297,19 +332,17 @@ class OrderEditingTests(unittest.TestCase):
             ),
             patch.object(order_management, "tire_opts", return_value='Maxxis 29 x 2.5"'),
             patch.object(
-                order_management, "saddle_opts", return_value={"mount_style": "Pivotal"}
-            ),
-            patch.object(
                 order_management,
                 "seat_post_opts",
-                return_value={"post_model": "QU-AX Pivotal Seatpost"},
+                return_value={"post_model": "QX RGB Standard Seatpost"},
             ) as seat_post,
         ):
             order_management._edit_order_section(order_data, False)
 
-        self.assertEqual(order_data["seat_post"]["post_model"], "QU-AX Pivotal Seatpost")
+        self.assertEqual(order_data["seat_post"]["post_model"], "QX RGB Standard Seatpost")
         seat_post.assert_called_once_with(
-            frame_seatpost_diameter_mm=31.6, saddle_mount_style="Pivotal"
+            frame_seatpost_diameter_mm=31.6, saddle_mount_style="Standard",
+            model_specs=configurator.get_catalog()["UNICYCLE_BRANDS"]["Qu-Ax Unicycles"]['RGB 29" Cross/Muni'],
         )
 
     def test_initial_saddle_choices_exclude_unavailable_frame_mounts(self) -> None:

@@ -20,6 +20,15 @@
           "width": "Medium",
           "cushion_color": "Black"
         },
+        "default_seat_post": {
+          "post_model": "Nimbus Standard Aluminum Seatpost",
+          "length_mm": 300,
+          "clamp_style": "Nimbus DoubleQuick 31.8mm",
+          "clamp_color": "Red"
+        },
+        "additional_clamps": [
+          "Nimbus DoubleQuick 31.8mm"
+        ],
         "default_pedal": "Nimbus Removable-Pin",
         "default_cranks": {
           "crank_model": "Nimbus VCX Plus",
@@ -35,90 +44,264 @@
       "Oracle 24\" Mountain": {
         "wheel_size": "24\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "additional_tires": {
+          "Innova": [
+            "24 x 2.8\" Podium"
+          ]
+        },
+        "default_tire": "Innova 24 x 2.8\" Podium",
+        "additional_rims": [
+          "Nimbus Dominator 2 24\" Rim (492mm ERD)"
+        ],
+        "default_rim": "Nimbus Dominator 2 24\" Rim (492mm ERD)",
+        "default_saddle": {
+          "saddle_name": "Nimbus Stadium",
+          "width": "Medium",
+          "cushion_color": "Orange"
+        },
+        "default_seat_post": {
+          "post_model": "Nimbus Standard Aluminum Seatpost",
+          "length_mm": 300,
+          "clamp_style": "Nimbus DoubleQuick 31.8mm",
+          "clamp_color": "Orange"
+        },
+        "additional_clamps": [
+          "Nimbus DoubleQuick 31.8mm"
+        ],
+        "default_pedal": "Nimbus Removable-Pin",
+        "default_cranks": {
+          "crank_model": "Nimbus VCX",
+          "length": "150mm",
+          "color": "Gray"
+        },
+        "default_brake": {
+          "brake_model": "Shimano Deore M6100",
+          "rotor_diameter_mm": 180,
+          "rotor_model": "Shimano SM-RT66 180mm"
+        }
       },
       "Oracle 29\" Mountain": {
         "wheel_size": "29\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "additional_tires": {"Duro": ["29 x 3.25\" Crux"]},
+        "default_tire": "Duro 29 x 3.25\" Crux",
+        "additional_rims": ["Nimbus Dominator 2 29\" Rim"],
+        "default_rim": "Nimbus Dominator 2 29\" Rim",
+        "default_saddle": {"saddle_name": "Nimbus Stadium", "width": "Medium", "cushion_color": "Blue"},
+        "default_seat_post": {"post_model": "Nimbus Standard Aluminum Seatpost", "length_mm": 300, "clamp_style": "Nimbus DoubleQuick 31.8mm", "clamp_color": "Blue"},
+        "additional_clamps": ["Nimbus DoubleQuick 31.8mm"],
+        "default_pedal": "Nimbus Removable-Pin",
+        "default_cranks": {"crank_model": "Nimbus VCX", "length": "150mm", "color": "Black"},
+        "default_brake": {"brake_model": "Shimano Deore M6100", "rotor_diameter_mm": 180, "rotor_model": "Shimano SM-RT66 180mm"}
       },
       "Oracle 36\"": {
         "wheel_size": "36\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "default_tire": "Nimbus 36 x 2.25\"",
+        "additional_rims": ["Nimbus Stealth2 36\" Rim"],
+        "default_rim": "Nimbus Stealth2 36\" Rim",
+        "default_rim_color": "Green",
+        "default_saddle": {"saddle_name": "Nimbus Stadium", "width": "Medium", "cushion_color": "Green"},
+        "default_seat_post": {"post_model": "Nimbus Standard Aluminum Seatpost", "length_mm": 300, "clamp_style": "Nimbus DoubleQuick 31.8mm", "clamp_color": "Green"},
+        "additional_clamps": ["Nimbus DoubleQuick 31.8mm"],
+        "default_pedal": "Nimbus Removable-Pin",
+        "default_cranks": {"crank_model": "Nimbus VCX", "length": "125mm", "color": "Silver"},
+        "default_brake": {"brake_model": "Shimano Deore M6100", "rotor_diameter_mm": 180, "rotor_model": "Shimano SM-RT66 180mm"}
       }
     },
     "Kris Holm Unicycles (KHU)": {
       "KH20 Trials": {
         "wheel_size": "20\"",
         "seatpost_diameter_mm": 27.2,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "tire_wheel_size": "19\"",
+        "additional_tires": {"Maxxis": ["19 x 2.5\" Creepy Crawler"]},
+        "default_tire": "Maxxis 19 x 2.5\" Creepy Crawler",
+        "additional_rims": ["KH Trials Rim"],
+        "default_rim": "KH Trials Rim",
+        "default_saddle": {"saddle_name": "Kris Holm Slim", "width": "Slim", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "KH OnePiece Standard Seatpost", "length_mm": 350, "clamp_style": "Double Bolt Clamp", "clamp_color": "Standard Black"},
+        "default_pedal": "Wellgo Plastic",
+        "default_pedal_color": "Clear",
+        "default_cranks": {"crank_model": "KH Boundary", "length": "117/137mm dual hole", "color": "Silver"},
+        "default_brakes_installed": false
       },
       "KH24 Mountain": {
         "wheel_size": "24\"",
         "seatpost_diameter_mm": 27.2,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "default_tire": "Duro 24 x 3.0\"",
+        "additional_rims": ["KH24 stock Freeride rim ERD 468mm"],
+        "default_rim": "KH24 stock Freeride rim ERD 468mm",
+        "default_saddle": {"saddle_name": "Kris Holm Fusion One", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "KH Forged Fixed Pivotal Seatpost", "length_mm": 320, "clamp_style": "Double Bolt Clamp", "clamp_color": "Standard Black"},
+        "default_pedal": "Wellgo Plastic",
+        "default_pedal_color": "Clear",
+        "default_cranks": {"crank_model": "KH Boundary", "length": "117/137mm dual hole", "color": "Silver"},
+        "default_brake": {"brake_model": "Shimano Deore M6100", "rotor_diameter_mm": 180, "rotor_model": "Shimano SM-RT66 180mm"}
       },
       "KH27.5 Mountain": {
         "wheel_size": "27.5\"",
         "seatpost_diameter_mm": 27.2,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "default_tire": "Duro 27.5 x 3.25\"",
+        "additional_rims": ["KH Freeride 27.5\" Rim (55mm)"],
+        "default_rim": "KH Freeride 27.5\" Rim (55mm)",
+        "default_saddle": {"saddle_name": "Kris Holm Fusion One", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "KH Forged Fixed Pivotal Seatpost", "length_mm": 320, "clamp_style": "Double Bolt Clamp", "clamp_color": "Standard Black"},
+        "default_pedal": "Wellgo Plastic",
+        "default_pedal_color": "Clear",
+        "default_cranks": {"crank_model": "KH Boundary", "length": "117/137mm dual hole", "color": "Silver"},
+        "default_brake": {"brake_model": "Shimano Deore M6100", "rotor_diameter_mm": 203, "rotor_model": "Shimano SM-RT66 203mm"}
       },
       "KH29 Mountain/Road": {
         "wheel_size": "29\"",
         "seatpost_diameter_mm": 27.2,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "additional_tires": {"Duro": ["29 x 3.25\" Crux"]},
+        "default_tire": "Duro 29 x 3.25\" Crux",
+        "additional_rims": ["KH Freeride 29\" Rim (55mm)"],
+        "default_rim": "KH Freeride 29\" Rim (55mm)",
+        "default_saddle": {"saddle_name": "Kris Holm Fusion One", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "KH Forged Fixed Pivotal Seatpost", "length_mm": 320, "clamp_style": "Double Bolt Clamp", "clamp_color": "Standard Black"},
+        "default_pedal": "Wellgo Plastic",
+        "default_pedal_color": "Clear",
+        "default_cranks": {"crank_model": "KH Boundary", "length": "127/150mm dual hole", "color": "Silver"},
+        "default_brake": {"brake_model": "Shimano Deore M6100", "rotor_diameter_mm": 203, "rotor_model": "Shimano SM-RT66 203mm"}
       },
       "KH36 Road/Touring": {
         "wheel_size": "36\"",
         "seatpost_diameter_mm": 27.2,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "default_tire": "Nimbus 36 x 2.25\"",
+        "additional_rims": ["Nimbus Stealth2 36\" Rim"],
+        "default_rim": "Nimbus Stealth2 36\" Rim",
+        "default_saddle": {"saddle_name": "Kris Holm Fusion One", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "KH Forged Fixed Pivotal Seatpost", "length_mm": 320, "clamp_style": "Double Bolt Clamp", "clamp_color": "Standard Black"},
+        "default_pedal": "Wellgo Plastic",
+        "default_pedal_color": "Clear",
+        "default_cranks": {"crank_model": "KH Boundary", "length": "127/150mm dual hole", "color": "Silver"},
+        "default_brake": {"brake_model": "Shimano Deore M6100", "rotor_diameter_mm": 203, "rotor_model": "Shimano SM-RT66 203mm"}
       }
     },
     "Qu-Ax Unicycles": {
       "Muni 24\" Q-Axle": {
         "wheel_size": "24\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "default_tire": "Duro 24 x 3.0\"",
+        "default_saddle": {"saddle_name": "Qu-Ax Muni", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "Qu-Ax Gusseted Aluminum Seatpost", "length_mm": 350, "clamp_style": "Double Bolt Clamp"},
+        "additional_rims": ["Qu-Ax BX45 24\" Rim"],
+        "default_rim": "Qu-Ax BX45 24\" Rim",
+        "default_cranks": {"crank_model": "Qu-Ax Zero Q-Axle", "length": "145mm", "color": "Black"},
+        "default_pedal": "Qu-Ax Cross Aluminum",
+        "default_brakes_installed": false
       },
       "Muni 27.5\" Q-Axle": {
         "wheel_size": "27.5\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "default_tire": "Maxxis 27.5 x 3.0\"",
+        "default_saddle": {"saddle_name": "Qu-Ax Muni", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "Qu-Ax Gusseted Aluminum Seatpost", "length_mm": 350, "clamp_style": "Double Bolt Clamp"},
+        "default_rim": "Qu-Ax DB-X Muni Rim",
+        "default_cranks": {"crank_model": "Qu-Ax Q-Axle", "length": "145mm", "color": "Gray"},
+        "default_pedal": "Qu-Ax Cross Aluminum",
+        "default_brakes_installed": false
       },
       "RGB 29\" Cross/Muni": {
         "wheel_size": "29\"",
         "seatpost_diameter_mm": 31.6,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "additional_tires": {"WTB": ["29 x 3.0\" Ranger TCS"]},
+        "default_tire": "WTB 29 x 3.0\" Ranger TCS",
+        "additional_rims": ["QX RGB 29\" Rim"],
+        "default_rim": "QX RGB 29\" Rim",
+        "additional_clamps": ["QX RGB 34.9mm"],
+        "default_saddle": {"saddle_name": "Qu-Ax QX Eleven", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "QX RGB Standard Seatpost", "length_mm": 350, "clamp_style": "QX RGB 34.9mm", "clamp_color": "Black"},
+        "default_cranks": {"crank_model": "Qu-Ax Q-Axle", "length": "125/145mm dual hole", "color": "Black"},
+        "default_pedal": "Qu-Ax Cross Plastic",
+        "default_brake": {"brake_model": "Shimano Deore M6100", "rotor_diameter_mm": 160, "rotor_model": "Shimano SM-RT66 160mm"}
       }
     },
     "Mad4One": {
       "URC 24\" Muni": {
         "wheel_size": "24\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "configuration_note": "Starter price and defaults use a 24-inch Fat model without disc brakes as a provisional reference. Frame and 4-inch tire clearance and disc-brake mounting are unverified.",
+        "additional_tires": {"Chaoyang": ["24 x 4.0\" Big Daddy"]},
+        "default_tire": "Chaoyang 24 x 4.0\" Big Daddy",
+        "additional_rims": ["Mad4One URC 24\" Fat Rim"],
+        "default_rim": "Mad4One URC 24\" Fat Rim",
+        "default_saddle": {"saddle_name": "Mad4One Super Comfy", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "Mad4One URC Standard Seatpost", "length_mm": 200, "clamp_style": "Double Bolt Clamp"},
+        "default_cranks": {"crank_model": "Mad4One Blue Line", "length": "140mm", "color": "Black"},
+        "default_pedal": "Penta BX",
+        "default_brakes_installed": false
       },
       "URC 27.5\" Muni": {
         "wheel_size": "27.5\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "configuration_note": "Starter price and defaults use a road-model reference, not a verified match for this Muni. Tire, frame and brake fit remain unverified.",
+        "additional_tires": {"Mitas": ["27.5 x 2.10\" Walrus"]},
+        "default_tire": "Mitas 27.5 x 2.10\" Walrus",
+        "additional_rims": ["Mad4One MAD-Round-32 27.5\" Rim"],
+        "default_rim": "Mad4One MAD-Round-32 27.5\" Rim",
+        "default_saddle": {"saddle_name": "Mad4One Super Comfy", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "Mad4One URC Standard Seatpost", "length_mm": 200, "clamp_style": "Double Bolt Clamp"},
+        "default_cranks": {"crank_model": "Mad4One Blue Line", "length": "125mm", "color": "Black"},
+        "default_pedal": "Penta BX",
+        "default_brakes_installed": false
       },
       "URC 29\" Road/Muni": {
         "wheel_size": "29\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": true
+        "disc_brakes_supported": true,
+        "configuration_note": "Starter price and defaults use a road-model reference; exact version and brake fit remain unverified.",
+        "additional_tires": {"Mitas": ["29 x 2.00\" Cityhopper (28-inch ISO 622)"]},
+        "default_tire": "Mitas 29 x 2.00\" Cityhopper (28-inch ISO 622)",
+        "additional_rims": ["Mad4One MAD-Round-32 29\" Rim"],
+        "default_rim": "Mad4One MAD-Round-32 29\" Rim",
+        "default_saddle": {"saddle_name": "Mad4One Super Comfy", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "Mad4One URC Standard Seatpost", "length_mm": 200, "clamp_style": "Double Bolt Clamp"},
+        "default_cranks": {"crank_model": "Mad4One Blue Line", "length": "125mm", "color": "Black"},
+        "default_pedal": "Penta BX",
+        "default_brakes_installed": false
       }
     },
     "Club Unicycles": {
       "Club 20\" Beginner": {
         "wheel_size": "20\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": false
+        "disc_brakes_supported": false,
+        "additional_tires": {"Club": ["20 x 1.95\""]},
+        "default_tire": "Club 20 x 1.95\"",
+        "additional_rims": ["Club 20\" Rim"],
+        "default_rim": "Club 20\" Rim",
+        "default_saddle": {"saddle_name": "Club Logo", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "Club Steel Seatpost", "length_mm": 300, "clamp_style": "Quick Release Clamp", "clamp_color": "Black"},
+        "default_cranks": {"crank_model": "United Steel", "length": "114mm", "color": "Black"},
+        "default_pedal": "United plastic 9/16"
       },
       "Club 24\"": {
         "wheel_size": "24\"",
         "seatpost_diameter_mm": 25.4,
-        "disc_brakes_supported": false
+        "disc_brakes_supported": false,
+        "additional_tires": {"Club": ["24 x 2.0\""]},
+        "default_tire": "Club 24 x 2.0\"",
+        "additional_rims": ["Club 24\" Rim"],
+        "default_rim": "Club 24\" Rim",
+        "default_saddle": {"saddle_name": "Club Logo", "width": "Medium", "cushion_color": "Black"},
+        "default_seat_post": {"post_model": "Club Steel Seatpost", "length_mm": 300, "clamp_style": "Quick Release Clamp", "clamp_color": "Black"},
+        "default_cranks": {"crank_model": "United Steel", "length": "127mm", "color": "Black"},
+        "default_pedal": "United plastic 9/16"
       }
     }
   },
@@ -150,6 +333,20 @@
     ]
   },
   "SADDLE_OPTIONS": {
+    "Mad4One Super Comfy": {
+      "brand": "Mad4One", "mount_style": "Standard",
+      "cushion_widths": ["Medium"], "handle_leather_option": false
+    },
+    "Qu-Ax Muni": {
+      "brand": "Qu-Ax", "mount_style": "Standard",
+      "cushion_widths": ["Medium"], "handle_leather_option": false
+    },
+    "Kris Holm Slim": {
+      "brand": "Kris Holm",
+      "mount_style": "Standard",
+      "cushion_widths": ["Slim"],
+      "handle_leather_option": false
+    },
     "Kris Holm Fusion One": {
       "brand": "Kris Holm",
       "mount_style": "Pivotal",
@@ -222,6 +419,12 @@
     }
   },
   "SEAT_POST_OPTIONS": {
+    "KH OnePiece Standard Seatpost": {
+      "brand": "Kris Holm",
+      "type": "Standard",
+      "diameter_mm": 27.2,
+      "lengths_mm": [350]
+    },
     "QU-AX Pivotal Seatpost": {
       "brand": "Qu-Ax",
       "type": "Pivotal",
@@ -230,11 +433,28 @@
         500
       ]
     },
+    "QX RGB Standard Seatpost": {
+      "brand": "Qu-Ax",
+      "type": "Standard",
+      "diameter_mm": 31.6,
+      "lengths_mm": [350]
+    },
+    "Club Steel Seatpost": {
+      "brand": "Club",
+      "type": "Standard",
+      "diameter_mm": 25.4,
+      "lengths_mm": [300]
+    },
+    "Mad4One URC Standard Seatpost": {
+      "brand": "Mad4One", "type": "Standard", "diameter_mm": 25.4,
+      "lengths_mm": [200]
+    },
     "KH Forged Fixed Pivotal Seatpost": {
       "brand": "Kris Holm",
       "type": "Pivotal",
       "diameter_mm": 27.2,
       "lengths_mm": [
+        320,
         350
       ],
       "compatible_brands": [
@@ -297,8 +517,13 @@
     }
   },
   "CLAMP_STYLES": {
+    "QX RGB 34.9mm": {"color_customizable": true, "model_specific": true},
     "Double Bolt Clamp": {
       "color_customizable": false
+    },
+    "Nimbus DoubleQuick 31.8mm": {
+      "color_customizable": true,
+      "model_specific": true
     },
     "Quick Release Clamp": {
       "color_customizable": true
@@ -308,6 +533,26 @@
     }
   },
   "RIM_OPTIONS": {
+    "Mad4One URC 24\" Fat Rim": {
+      "diameter_inches": 24, "construction": "with cutouts",
+      "model_specific": true, "compatible_wheel_sizes": ["24\""]
+    },
+    "Mad4One MAD-Round-32 27.5\" Rim": {
+      "diameter_inches": 27.5, "width_mm": 32, "model_specific": true,
+      "compatible_wheel_sizes": ["27.5\""]
+    },
+    "Mad4One MAD-Round-32 29\" Rim": {
+      "diameter_inches": 29, "width_mm": 32, "model_specific": true,
+      "compatible_wheel_sizes": ["29\""]
+    },
+    "Qu-Ax BX45 24\" Rim": {
+      "diameter_inches": 24, "construction": "double-wall", "width_mm": 45.0,
+      "spoke_holes": 36, "model_specific": true, "compatible_wheel_sizes": ["24\""]
+    },
+    "QX RGB 29\" Rim": {
+      "diameter_inches": 29, "construction": "double-wall", "width_mm": 45.0,
+      "spoke_holes": 36, "model_specific": true, "compatible_wheel_sizes": ["29\""]
+    },
     "Nimbus Hatchet 27.5\" Rim": {
       "diameter_inches": 27.5,
       "construction": "single skin with cutouts",
@@ -322,10 +567,23 @@
       "diameter_inches": 19,
       "construction": "double-wall",
       "width_mm": 47.2,
+      "model_specific": true,
       "compatible_wheel_sizes": [
         "20\"",
         "19\""
       ]
+    },
+    "Club 20\" Rim": {
+      "diameter_inches": 20,
+      "construction": "single-wall",
+      "width_mm": 37.0,
+      "spoke_holes": 36,
+      "model_specific": true,
+      "compatible_wheel_sizes": ["20\""]
+    },
+    "Club 24\" Rim": {
+      "diameter_inches": 24, "construction": "single-wall", "width_mm": 37.0,
+      "spoke_holes": 36, "model_specific": true, "compatible_wheel_sizes": ["24\""]
     },
     "KH Freeride 24\" Rim": {
       "diameter_inches": 24,
@@ -334,6 +592,18 @@
       "compatible_wheel_sizes": [
         "24\""
       ]
+    },
+    "KH24 stock Freeride rim ERD 468mm": {
+      "diameter_inches": 24, "construction": "double-wall", "width_mm": 47.0,
+      "spoke_holes": 36, "model_specific": true, "compatible_wheel_sizes": ["24\""]
+    },
+    "KH Freeride 27.5\" Rim (55mm)": {
+      "diameter_inches": 27.5, "construction": "double-wall", "width_mm": 55.0,
+      "spoke_holes": 36, "model_specific": true, "compatible_wheel_sizes": ["27.5\""]
+    },
+    "KH Freeride 29\" Rim (55mm)": {
+      "diameter_inches": 29, "construction": "double-wall", "width_mm": 55.0,
+      "spoke_holes": 36, "model_specific": true, "compatible_wheel_sizes": ["29\""]
     },
     "KH Freeride 27.5\" Rim": {
       "diameter_inches": 27.5,
@@ -351,6 +621,16 @@
         "24\""
       ]
     },
+    "Nimbus Dominator 2 24\" Rim (492mm ERD)": {
+      "diameter_inches": 24,
+      "construction": "double-wall",
+      "width_mm": 42.0,
+      "spoke_holes": 36,
+      "model_specific": true,
+      "compatible_wheel_sizes": [
+        "24\""
+      ]
+    },
     "Nimbus Dominator Rim": {
       "diameter_inches": 29,
       "construction": "double-wall",
@@ -359,6 +639,22 @@
         "29\"",
         "27.5\""
       ]
+    },
+    "Nimbus Dominator 2 29\" Rim": {
+      "diameter_inches": 29,
+      "construction": "double-wall",
+      "width_mm": 42.0,
+      "spoke_holes": 36,
+      "model_specific": true,
+      "compatible_wheel_sizes": ["29\""]
+    },
+    "Nimbus Stealth2 36\" Rim": {
+      "diameter_inches": 36,
+      "construction": "double-wall",
+      "width_mm": 42.0,
+      "spoke_holes": 36,
+      "model_specific": true,
+      "compatible_wheel_sizes": ["36\""]
     },
     "Nimbus Nightrider Rim": {
       "diameter_inches": 36,
@@ -380,6 +676,14 @@
     }
   },
   "CRANK_OPTIONS": {
+    "Mad4One Blue Line": {
+      "brand": "Mad4One", "interface": "ISIS Splined",
+      "lengths": ["125mm", "140mm"], "available_colors": ["Black"]
+    },
+    "Qu-Ax Zero Q-Axle": {
+      "brand": "Qu-Ax", "interface": "Q-Axle 24mm Hollow-Axle",
+      "lengths": ["145mm"], "available_colors": ["Black"]
+    },
     "KH Boundary": {
       "brand": "Kris Holm",
       "interface": "Q-Axle micro spline",
@@ -416,6 +720,7 @@
       "available_colors": [
         "Black",
         "Silver",
+        "Gray",
         "Red"
       ]
     },
@@ -436,13 +741,15 @@
         "125mm",
         "137mm",
         "145mm",
-        "160mm"
+        "160mm",
+        "125/145mm dual hole"
       ],
       "available_colors": [
         "Black",
         "Red",
         "Blue",
-        "Gold"
+        "Gold",
+        "Gray"
       ]
     },
     "Mad4One Agile": {
@@ -460,6 +767,12 @@
         "Orange"
       ]
     },
+    "United Steel": {
+      "brand": "United",
+      "interface": "Cotterless, square-tapered",
+      "lengths": ["114mm", "127mm"],
+      "available_colors": ["Black"]
+    },
     "Club Steel": {
       "brand": "Club",
       "interface": "Cotterless, square-tapered",
@@ -473,6 +786,25 @@
     }
   },
   "PEDAL_OPTIONS": {
+    "Penta BX": {
+      "material": "Plastic platform", "pins": "Molded studs", "available_colors": ["Black"]
+    },
+    "Qu-Ax Cross Aluminum": {
+      "material": "Aluminum platform", "pins": "Metal pins", "available_colors": ["Black"]
+    },
+    "Qu-Ax Cross Plastic": {
+      "material": "Plastic platform", "pins": "Molded studs", "available_colors": ["Black"]
+    },
+    "United plastic 9/16": {
+      "material": "Plastic platform",
+      "pins": "Molded studs",
+      "available_colors": ["Black"]
+    },
+    "Wellgo Plastic": {
+      "material": "Plastic platform",
+      "pins": "Studded",
+      "available_colors": ["Clear"]
+    },
     "Nimbus": {
       "material": "Plastic studded platform",
       "pins": "Molded studs",
@@ -614,7 +946,8 @@
     "Brown",
     "Red",
     "Blue",
-    "Green"
+    "Green",
+    "Orange"
   ],
   "SADDLE_LEATHER_COLORS": [
     "Black",
@@ -637,56 +970,113 @@
         "price_cents": 70000,
         "source": "https://www.unicycle.com/kris-holm-19-trials-unicycle/",
         "included": {
+          "tire": {"key": "[\"Maxxis 19 x 2.5\\\" Creepy Crawler\"]", "price_cents": 4877, "source": "https://www.goudurix.com/en/tire-19x250-maxxis-creepy-crawler/ ; https://www.unicycle.co.uk/product/maxxis-creepy-crawler-tyre-19-x-2-5/", "notes": "Average of $36.00 and $61.53 (GBP 47.40 converted at 1 EUR = 1.0827 USD and 1 EUR = 0.83400 GBP)."},
+          "saddle": {"key": "[\"Kris Holm Slim\",\"Slim\"]", "price_cents": 8438, "source": "https://www.unicycle.co.uk/product/kris-holm-slim-unicycle-saddle-black/", "notes": "GBP 65.00 converted at the 2026-12-03 ECB rates."},
+          "seat_post": {"key": "[\"KH OnePiece Standard Seatpost\",350]", "price_cents": 2947, "source": "https://www.unicycle.co.uk/product/kris-holm-onepiece-seatpost-27-2/", "notes": "GBP 22.70 converted at the 2026-12-03 ECB rates."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Provisional price proxy from a different clamp and diameter."},
           "rim": {
             "key": "[\"KH Trials Rim\",\"20\\\"\"]",
-            "source": "https://www.unicycle.com/kris-holm-19-trials-unicycle/"
-          }
+            "price_cents": 8109,
+            "source": "https://www.einradladen.com/Rim-387mm-19-Inch-Trials-Kris-Holm",
+            "notes": "Search-result reference; exact ERD not verified."
+          },
+          "cranks": {"key": "[\"KH Boundary\",\"117/137mm dual hole\"]", "price_cents": 13283, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-117mm-137mm-splined/ ; https://qu-ax.de/catalog/Kris-Holm-Boundary-Q-Axle-Double-Hole-Disc-Cranks-117/137-mm ; https://www.municycle.com.au/catalogue/UP-CR-KH117137-BNDY_item.html?ref_cat_id=CranksSPL", "notes": "Existing user-approved reference average."},
+          "pedals": {"key": "[\"Wellgo Plastic\"]", "price_cents": 1697, "source": "https://www.ebay.com/itm/151000878558", "notes": "Search-result US equivalent for a Wellgo B107P pair; exact factory SKU unspecified."},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no brakes; starter listing does not list a brake"},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
         },
-        "notes": "Requires a trials tire for a 19-inch rim; generic 20-inch catalog tires do not specify rim fit",
+        "notes": "Uses a 19-inch trials tire and rim despite 20-inch model label. Clamp and pedal credits are provisional proxies; factory brake omission is an app default.",
         "accepted_on": "2026-12-03"
       },
       "[\"Kris Holm Unicycles (KHU)\",\"KH24 Mountain\"]": {
         "price_cents": 93000,
         "source": "https://www.unicycle.com/kris-holm-24-mountain-unicycle/",
         "included": {
+          "tire": {"key": "[\"Duro 24 x 3.0\\\"\"]", "price_cents": 5621, "source": "https://www.unicycle.co.uk/product/duro-wildlife-leopard-24-x-3-tyre/"},
+          "saddle": {"key": "[\"Kris Holm Fusion One\",\"Medium\"]", "price_cents": 10000, "source": "https://www.unicycle.com/kris-holm-fusion-one-saddle/", "notes": "App-assigned Medium width."},
+          "seat_post": {"key": "[\"KH Forged Fixed Pivotal Seatpost\",320]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/seat-posts-and-components/seat-posts-bicycle-rail-type", "notes": "Search-result reference; exact 320mm length not confirmed."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp and diameter used as provisional price proxy."},
           "rim": {
             "key": "[\"KH24 stock Freeride rim ERD 468mm\",\"24\\\"\"]",
-            "source": "https://www.unicycle.com/kris-holm-24-mountain-unicycle/"
-          }
+            "price_cents": 11372,
+            "source": "https://www.unicycle.co.uk/product/24-kris-holm-freeride-rim-36-holes-47mm/",
+            "notes": "Provisional price proxy from 486mm ERD version, not 468mm."
+          },
+          "cranks": {"key": "[\"KH Boundary\",\"117/137mm dual hole\"]", "price_cents": 13283, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-117mm-137mm-splined/", "notes": "Previously approved reference average."},
+          "pedals": {"key": "[\"Wellgo Plastic\"]", "price_cents": 1697, "source": "https://www.ebay.com/itm/151000878558", "notes": "App-assigned clear Wellgo; factory SKU unspecified."},
+          "brakes": {"key": "[\"Shimano Deore M6100\",180]", "price_cents": 12450, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "App-assigned system; factory model and mounting fit unverified. Credit excludes adapter."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
         },
-        "notes": "Out of stock; stock 320mm pivotal post is not in catalog",
+        "notes": "App assigns saddle width, pedal color and brake model. Stock rim uses different ERD proxy; mounting fit unverified.",
         "accepted_on": "2026-12-03"
       },
       "[\"Kris Holm Unicycles (KHU)\",\"KH27.5 Mountain\"]": {
         "price_cents": 95000,
         "source": "https://www.unicycle.com/kris-holm-27-5-mountain-unicycle/",
-        "included": {},
-        "notes": "Out of stock; included 320 mm seatpost and 55 mm rim differ from catalog",
+        "included": {
+          "tire": {"key": "[\"Duro 27.5 x 3.25\\\"\"]", "price_cents": 6000, "source": "https://www.unicycle.com/duro-crux-27-5-x-3-25-tire/"},
+          "saddle": {"key": "[\"Kris Holm Fusion One\",\"Medium\"]", "price_cents": 10000, "source": "https://www.unicycle.com/kris-holm-fusion-one-saddle/", "notes": "App-assigned Medium width."},
+          "seat_post": {"key": "[\"KH Forged Fixed Pivotal Seatpost\",320]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/seat-posts-and-components/seat-posts-bicycle-rail-type", "notes": "Search-result reference; exact 320mm length not confirmed."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp and diameter used as provisional price proxy."},
+          "rim": {"key": "[\"KH Freeride 27.5\\\" Rim (55mm)\",\"27.5\\\"\"]", "price_cents": 15643, "source": "https://www.unicycle.co.uk/product/27-5-kris-holm-freeride-rim-36-holes-55mm/", "notes": "GBP 120.50 converted at the 2026-12-03 ECB rates; starter ERD not specified."},
+          "cranks": {"key": "[\"KH Boundary\",\"117/137mm dual hole\"]", "price_cents": 13283, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-117mm-137mm-splined/", "notes": "Previously approved reference average."},
+          "pedals": {"key": "[\"Wellgo Plastic\"]", "price_cents": 1697, "source": "https://www.ebay.com/itm/151000878558", "notes": "App-assigned clear Wellgo; factory SKU unspecified."},
+          "brakes": {"key": "[\"Shimano Deore M6100\",203]", "price_cents": 14200, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "App-assigned system; factory model and mounting fit unverified. $93 brake plus $49 rotor; adapter excluded."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
+        "notes": "App assigns saddle width, pedal color and brake model; stock rim ERD and brake mounting fit unverified.",
         "accepted_on": "2026-12-03"
       },
       "[\"Kris Holm Unicycles (KHU)\",\"KH29 Mountain/Road\"]": {
         "price_cents": 97000,
         "source": "https://www.unicycle.com/kris-holm-29-mountain-unicycle/",
-        "included": {},
-        "notes": "Out of stock; confirm included parts",
+        "included": {
+          "tire": {"key": "[\"Duro 29 x 3.25\\\" Crux\"]", "price_cents": 6000, "source": "https://www.unicycle.com/duro-crux-29-x-3-25-tire/"},
+          "saddle": {"key": "[\"Kris Holm Fusion One\",\"Medium\"]", "price_cents": 10000, "source": "https://www.unicycle.com/kris-holm-fusion-one-saddle/", "notes": "App-assigned Medium width."},
+          "seat_post": {"key": "[\"KH Forged Fixed Pivotal Seatpost\",320]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/seat-posts-and-components/seat-posts-bicycle-rail-type", "notes": "Search-result reference; exact 320mm length not confirmed."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp and diameter used as provisional price proxy."},
+          "rim": {"key": "[\"KH Freeride 29\\\" Rim (55mm)\",\"29\\\"\"]", "price_cents": 16318, "source": "https://www.unicycle.co.uk/product/29-kris-holm-freeride-rim-36-holes-55mm/", "notes": "GBP 125.70 converted at the 2026-12-03 ECB rates; 595.6mm ERD matches starter."},
+          "cranks": {"key": "[\"KH Boundary\",\"127/150mm dual hole\"]", "price_cents": 13484, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-127mm-150mm-splined/", "notes": "Previously approved reference average."},
+          "pedals": {"key": "[\"Wellgo Plastic\"]", "price_cents": 1697, "source": "https://www.ebay.com/itm/151000878558", "notes": "App-assigned clear Wellgo; factory SKU unspecified."},
+          "brakes": {"key": "[\"Shimano Deore M6100\",203]", "price_cents": 14200, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "App-assigned system; factory model and mounting fit unverified. $93 brake plus $49 rotor; adapter excluded."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
+        "notes": "App assigns saddle width, pedal color and brake model; brake mounting fit unverified.",
         "accepted_on": "2026-12-03"
       },
       "[\"Kris Holm Unicycles (KHU)\",\"KH36 Road/Touring\"]": {
         "price_cents": 105000,
         "source": "https://www.unicycle.com/kris-holm-36-road-unicycle/",
-        "included": {},
-        "notes": "Confirm included parts",
+        "included": {
+          "tire": {"key": "[\"Nimbus 36 x 2.25\\\"\"]", "price_cents": 13291, "source": "https://www.unicycle.com/nimbus-nightrider-36-lite-tire/", "notes": "App assigns Lite; starter listing does not identify Lite version."},
+          "saddle": {"key": "[\"Kris Holm Fusion One\",\"Medium\"]", "price_cents": 10000, "source": "https://www.unicycle.com/kris-holm-fusion-one-saddle/", "notes": "App-assigned Medium width."},
+          "seat_post": {"key": "[\"KH Forged Fixed Pivotal Seatpost\",320]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/seat-posts-and-components/seat-posts-bicycle-rail-type", "notes": "Search-result reference; exact 320mm length not confirmed."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp and diameter used as provisional price proxy."},
+          "rim": {"key": "[\"Nimbus Stealth2 36\\\" Rim\",\"36\\\"\"]", "price_cents": 15147, "source": "https://www.einradladen.com/Rim-787mm-36-Inch-Nimbus-Stealth2", "notes": "Provisional EUR search-result proxy; direct page blocked."},
+          "cranks": {"key": "[\"KH Boundary\",\"127/150mm dual hole\"]", "price_cents": 13484, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-127mm-150mm-splined/", "notes": "Previously approved reference average."},
+          "pedals": {"key": "[\"Wellgo Plastic\"]", "price_cents": 1697, "source": "https://www.ebay.com/itm/151000878558", "notes": "App-assigned clear Wellgo; factory SKU unspecified."},
+          "brakes": {"key": "[\"Shimano Deore M6100\",203]", "price_cents": 14200, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "App-assigned system; factory model and mounting fit unverified. $93 brake plus $49 rotor; adapter excluded."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
+        "notes": "App assigns saddle width, tire version, pedal color and brake model. Rim proxy and brake mounting fit unverified.",
         "accepted_on": "2026-12-03"
       },
       "[\"Club Unicycles\",\"Club 20\\\" Beginner\"]": {
         "price_cents": 16000,
         "source": "https://www.unicycle.com/club-20-freestyle-unicycle-black/",
         "included": {
+          "tire": {"key": "[\"Club 20 x 1.95\\\"\"]", "price_cents": 2200, "source": "https://www.unicycle.com/sun-contact-20-tire-black/", "notes": "Provisional price proxy for unspecified stock tire."},
+          "saddle": {"key": "[\"Club Logo\",\"Medium\"]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/saddles-and-accessories/saddles", "notes": "Club Logo and Medium width assigned; exact stock saddle not confirmed."},
+          "seat_post": {"key": "[\"Club Steel Seatpost\",300]", "price_cents": 1800, "source": "https://www.unicycle.com/club-seat-post-25-4mm-x-300mm-black/"},
+          "clamp": {"key": "[\"Quick Release Clamp\"]", "price_cents": 600, "source": "https://www.unicycle.com/unicycle-hardware", "notes": "Nimbus 28.6 mm quick release reference."},
+          "rim": {"key": "[\"Club 20\\\" Rim\",\"20\\\"\"]", "price_cents": 4665, "source": "https://365cycles.com/products/weinmann-rim-tube-only-rims1840-bicycle-rims-for-custom-wheels", "notes": "Provisional proxy: different 31 mm-wide single-wall rim."},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "App-assigned no-brake default; listing does not specify a brake."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"},
           "cranks": {
             "key": "[\"United Steel\",\"114mm\"]",
             "price_cents": 2500,
             "source": "https://www.unicycle.com/club-20-freestyle-unicycle-black/ ; https://www.unicycle.com/united-black-cotterless-cranks-114mm/",
-            "notes": "Stock manufacturer and length match Club 20 listing; not a selectable crank model",
+            "notes": "Stock manufacturer and length match Club 20 listing.",
             "accepted_on": "2026-12-03"
           },
           "pedals": {
@@ -697,22 +1087,30 @@
             "key": "[\"United plastic 9/16\"]"
           }
         },
-        "notes": "Stock 20 x 1.95 tire Club rim Club steel post and United cranks are absent from catalog; credits missing",
+        "notes": "Tire and rim prices are provisional proxies; saddle and no-brake defaults are assigned.",
         "accepted_on": "2026-12-03"
       },
       "[\"Club Unicycles\",\"Club 24\\\"\"]": {
         "price_cents": 17500,
         "source": "https://www.unicycle.com/club-24-unicycle-black/",
         "included": {
+          "tire": {"key": "[\"Club 24 x 2.0\\\"\"]", "price_cents": 2250, "source": "https://www.ebay.com/itm/276778071758", "notes": "Provisional proxy: half the price of a two-tire bundle with tubes and strips."},
+          "saddle": {"key": "[\"Club Logo\",\"Medium\"]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/saddles-and-accessories/saddles", "notes": "Club Logo and Medium width assigned; exact stock saddle not confirmed."},
+          "seat_post": {"key": "[\"Club Steel Seatpost\",300]", "price_cents": 1800, "source": "https://www.unicycle.com/club-seat-post-25-4mm-x-300mm-black/"},
+          "clamp": {"key": "[\"Quick Release Clamp\"]", "price_cents": 600, "source": "https://www.unicycle.com/unicycle-hardware", "notes": "Nimbus 28.6 mm quick release reference."},
+          "rim": {"key": "[\"Club 24\\\" Rim\",\"24\\\"\"]", "price_cents": 1662, "source": "https://www.huskybicycles.com/mm5/merchant.mvc?Store_Code=hb&Screen=PROD&Product_Code=536-127", "notes": "Provisional proxy: different 30 mm-wide single-wall rim."},
+          "pedals": {"key": "[\"United plastic 9/16\"]", "price_cents": 1000, "source": "https://www.unicycle.com/united-black-pedals/", "notes": "Stock listing names United plastic pedals but does not confirm exact model."},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "App-assigned no-brake default; listing does not specify a brake."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"},
           "cranks": {
             "key": "[\"United Steel\",\"127mm\"]",
             "price_cents": 2500,
             "source": "https://www.unicycle.com/club-24-unicycle-black/ ; https://www.unicycle.com/united-black-cotterless-cranks-127mm/",
-            "notes": "Stock manufacturer and length match Club 24 listing; not a selectable crank model",
+            "notes": "Stock manufacturer and length match Club 24 listing.",
             "accepted_on": "2026-12-03"
           }
         },
-        "notes": "Stock 24 x 2.0 tire Club rim Club steel post and United cranks are absent from catalog; credits missing",
+        "notes": "Tire and rim prices are provisional proxies; saddle and no-brake defaults are assigned.",
         "accepted_on": "2026-12-03"
       },
       "[\"Nimbus Unicycles\",\"Hatchet 27.5\\\" Mountain\"]": {
@@ -749,7 +1147,7 @@
             "key": "[\"Nimbus DoubleQuick 31.8mm\"]",
             "price_cents": 2000,
             "source": "https://www.unicycle.com/nimbus-hatchet-27-5-mountain-unicycle/ ; https://www.unicycle.com/nimbus-doublequick-31-8mm-seatpost-clamp-red/",
-            "notes": "Stock manufacturer style size and color match Hatchet listing; not a selectable clamp model",
+            "notes": "Stock manufacturer style size and color match Hatchet listing.",
             "accepted_on": "2026-12-03"
           },
           "pedals": {
@@ -772,42 +1170,131 @@
             "source": "User-approved $93 brake plus $31.50 rotor credit; https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt",
             "notes": "App-assigned Shimano Deore M6100 and 180 mm SM-RT66 rotor are included by user decision; retailer does not identify its original brake model. The user-approved credit excludes the adapter; mounting fit remains unverified.",
             "accepted_on": "2026-12-03"
+          },
+          "handle_leather": {
+            "key": "[\"None\"]",
+            "price_cents": 0,
+            "source": "User-assigned default: no custom handle leather",
+            "notes": "App customization default, not a claim about the factory handle material."
           }
         },
-        "notes": "Stock Hatchet rim uses a provisional 26-inch reference credit; other included credits remain missing",
+        "notes": "Stock Hatchet rim uses a provisional 26-inch reference credit; assigned brake mounting fit remains unverified.",
         "accepted_on": "2026-12-03"
       },
       "[\"Nimbus Unicycles\",\"Oracle 24\\\" Mountain\"]": {
         "price_cents": 60000,
         "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/",
-        "included": {},
-        "notes": "Out of stock; stock Innova Podium 24 x 2.8 tire is absent from catalog; included credits missing",
+        "included": {
+          "tire": {
+            "key": "[\"Innova 24 x 2.8\\\" Podium\"]",
+            "price_cents": 5621,
+            "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/ ; https://www.unicycle.co.uk/product/duro-wildlife-leopard-24-x-3-tyre/",
+            "notes": "Provisional $56.21 credit uses a different 24-inch Duro tire as a proxy; no exact Podium price verified."
+          },
+          "saddle": {
+            "key": "[\"Nimbus Stadium\",\"Medium\"]",
+            "price_cents": 6500,
+            "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/ ; https://www.unicycle.co.uk/product/24-nimbus-oracle-muni-unicycle-orange/ ; https://www.unicycle.com/nimbus-stadium-saddle-black/",
+            "notes": "App-assigned Stadium Medium based on a different Oracle 24 listing; US listing specifies Nimbus orange but not model or width."
+          },
+          "seat_post": {
+            "key": "[\"Nimbus Standard Aluminum Seatpost\",300]",
+            "price_cents": 2500,
+            "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/ ; https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/",
+            "notes": "App assigns aluminum; US listing allows steel or aluminum."
+          },
+          "clamp": {
+            "key": "[\"Nimbus DoubleQuick 31.8mm\"]",
+            "price_cents": 2000,
+            "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/ ; https://store.compulsioncycles.com/product/nimbus-doublequick-qr-clamp-31-8mm-orange/"
+          },
+          "rim": {
+            "key": "[\"Nimbus Dominator 2 24\\\" Rim (492mm ERD)\",\"24\\\"\"]",
+            "price_cents": 9360,
+            "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/ ; https://www.unicycle.co.uk/product/24-nimbus-dominator2-rim-black-42mm/",
+            "notes": "Provisional credit uses the separately listed 482.5mm ERD version as a price proxy; stock listing specifies 492mm ERD."
+          },
+          "cranks": {
+            "key": "[\"Nimbus VCX\",\"150mm\"]",
+            "price_cents": 8000,
+            "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/ ; https://www.unicycle.com/copy-of-nimbus-vcx-isis-cranks-150mm/"
+          },
+          "pedals": {
+            "key": "[\"Nimbus Removable-Pin\"]",
+            "price_cents": 3000,
+            "source": "https://www.unicycle.com/nimbus-24-oracle-mountain-unicycle/ ; https://www.unicycle.com/nimbus-studded-plastic-pedals-black/",
+            "notes": "App assigns removable-pin pedals; starter listing specifies metal pins but not an exact SKU."
+          },
+          "brakes": {
+            "key": "[\"Shimano Deore M6100\",180]",
+            "price_cents": 12450,
+            "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt",
+            "notes": "App-assigned brake and rotor with previously accepted reference prices; US starter listing does not specify the factory brake model. Credit excludes adapter; mounting fit unverified."
+          },
+          "handle_leather": {
+            "key": "[\"None\"]",
+            "price_cents": 0,
+            "source": "App default: no custom handle leather",
+            "notes": "Customization default, not a claim about factory handle material."
+          }
+        },
+        "notes": "App assigns unspecified components and provisional tire/rim credits; source availability does not limit project inventory.",
         "accepted_on": "2026-12-03"
       },
       "[\"Nimbus Unicycles\",\"Oracle 29\\\" Mountain\"]": {
         "price_cents": 72000,
         "source": "https://www.unicycle.com/nimbus-29-oracle-mountain-unicycle-u6k6/",
         "included": {
+          "tire": {"key": "[\"Duro 29 x 3.25\\\" Crux\"]", "price_cents": 6000, "source": "https://www.unicycle.com/duro-crux-29-x-3-25-tire/"},
+          "saddle": {"key": "[\"Nimbus Stadium\",\"Medium\"]", "price_cents": 6500, "source": "https://www.unicycle.co.uk/product/29-nimbus-oracle-muni-unicycle-blue/ ; https://www.unicycle.com/nimbus-stadium-saddle-black/", "notes": "App-assigned Stadium Medium based on a different listing; US listing does not specify model or width."},
+          "seat_post": {"key": "[\"Nimbus Standard Aluminum Seatpost\",300]", "price_cents": 2500, "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/"},
+          "clamp": {"key": "[\"Nimbus DoubleQuick 31.8mm\"]", "price_cents": 2000, "source": "https://www.unicycle.com/nimbus-doublequick-31-8mm-seatpost-clamp-red/", "notes": "Reference price for a different color."},
+          "rim": {"key": "[\"Nimbus Dominator 2 29\\\" Rim\",\"29\\\"\"]", "price_cents": 6500, "source": "https://www.unicycle.com/nimbus-29-dominator2-rim/", "notes": "Same model and size; standalone listing does not specify ERD, so exact match remains unverified."},
           "cranks": {
             "key": "[\"Nimbus VCX\",\"150mm\"]",
-            "source": "https://www.unicycle.com/nimbus-29-oracle-mountain-unicycle-u6k6/"
-          }
+            "price_cents": 8000,
+            "source": "https://www.unicycle.com/copy-of-nimbus-vcx-isis-cranks-150mm/",
+            "notes": "Gray standalone version is used as reference for stock black pair."
+          },
+          "pedals": {"key": "[\"Nimbus Removable-Pin\"]", "price_cents": 3000, "source": "https://www.unicycle.com/nimbus-studded-plastic-pedals-black/", "notes": "App-assigned; factory pedal SKU unspecified."},
+          "brakes": {"key": "[\"Shimano Deore M6100\",180]", "price_cents": 12450, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "App-assigned system; factory model and mounting fit unverified. Credit excludes adapter."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
         },
-        "notes": "Confirm included parts and model version",
+        "notes": "Saddle, pedal and brake models assigned by app; rim ERD and brake mounting fit remain unverified.",
         "accepted_on": "2026-12-03"
       },
       "[\"Nimbus Unicycles\",\"Oracle 36\\\"\"]": {
         "price_cents": 87500,
         "source": "https://www.unicycle.com/nimbus-36-oracle-unicycle/",
-        "included": {},
-        "notes": "Confirm included parts and model version",
+        "included": {
+          "tire": {"key": "[\"Nimbus 36 x 2.25\\\"\"]", "price_cents": 13291, "source": "https://www.unicycle.com/nimbus-nightrider-36-lite-tire/ ; https://www.einradladen.com/36-x-225-Inch-60-787-Nimbus-Nightrider-Tire-Lite", "notes": "Existing user-approved Nightrider Lite reference average."},
+          "saddle": {"key": "[\"Nimbus Stadium\",\"Medium\"]", "price_cents": 6500, "source": "https://www.unicycle.co.uk/product/36-nimbus-oracle-road-unicycle-green/ ; https://www.unicycle.com/nimbus-stadium-saddle-black/", "notes": "App-assigned Stadium Medium based on a different listing; US listing does not specify model or width."},
+          "seat_post": {"key": "[\"Nimbus Standard Aluminum Seatpost\",300]", "price_cents": 2500, "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-300mm/"},
+          "clamp": {"key": "[\"Nimbus DoubleQuick 31.8mm\"]", "price_cents": 2000, "source": "https://www.unicycle.com/nimbus-doublequick-31-8mm-seatpost-clamp-red/", "notes": "Reference price for a different color."},
+          "rim": {"key": "[\"Nimbus Stealth2 36\\\" Rim\",\"36\\\"\"]", "price_cents": 15147, "source": "https://www.einradladen.com/Rim-787mm-36-Inch-Nimbus-Stealth2", "notes": "Provisional EUR 139.90 search result converted at 1 EUR = 1.0827 USD; black braking-surface version is a proxy, direct page blocked."},
+          "cranks": {"key": "[\"Nimbus VCX\",\"125mm\"]", "price_cents": 8000, "source": "https://www.unicycle.com/nimbus-vcx-isis-cranks-125mm/", "notes": "Gray standalone version is used as reference for stock silver pair."},
+          "pedals": {"key": "[\"Nimbus Removable-Pin\"]", "price_cents": 3000, "source": "https://www.unicycle.com/nimbus-studded-plastic-pedals-black/", "notes": "App-assigned; factory pedal SKU unspecified."},
+          "brakes": {"key": "[\"Shimano Deore M6100\",180]", "price_cents": 12450, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "App-assigned system; factory model and mounting fit unverified. Credit excludes adapter."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
+        "notes": "Saddle, pedal and brake models assigned by app; Stealth2 rim price is provisional and brake mounting fit remains unverified.",
         "accepted_on": "2026-12-03"
       },
       "[\"Qu-Ax Unicycles\",\"Muni 24\\\" Q-Axle\"]": {
         "price_cents": 47800,
         "source": "https://www.goudurix.com/en/muni-24-q-axle-quax/",
-        "included": {},
-        "notes": "Stock Duro tire and ZeroQ cranks are not selectable; credits missing",
+        "included": {
+          "tire": {"key": "[\"Duro 24 x 3.0\\\"\"]", "price_cents": 5621, "source": "https://www.unicycle.co.uk/product/duro-wildlife-leopard-24-x-3-tyre/"},
+          "saddle": {"key": "[\"Qu-Ax Muni\",\"Medium\"]", "price_cents": 4400, "source": "https://www.goudurix.com/en/saddle-muni-quax/", "notes": "Medium width assigned."},
+          "seat_post": {"key": "[\"Qu-Ax Gusseted Aluminum Seatpost\",350]", "price_cents": 2220, "source": "https://qu-ax.de/catalog/Seatpost-254-mm-aluminum-gusset-black-350-mm", "notes": "350 mm length assigned."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp proxy."},
+          "rim": {"key": "[\"Qu-Ax BX45 24\\\" Rim\",\"24\\\"\"]", "price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "Provisional different-model and size rim proxy."},
+          "cranks": {"key": "[\"Qu-Ax Zero Q-Axle\",\"145mm\"]", "price_cents": 8326, "source": "https://qu-ax.de/catalog/ZeroQ-Axle-Kurbeln-145-mm"},
+          "pedals": {"key": "[\"Qu-Ax Cross Aluminum\"]", "price_cents": 1938, "source": "https://qu-ax.de/catalog/QU-AX-Cross-Pedals-aluminum-black", "notes": "Model assigned; stock listing says BMX alloy."},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "App-assigned no-brake default; listing does not specify a brake."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
+        "notes": "Rim and clamp prices are provisional; saddle width, post length, pedal model and no-brake default are assigned.",
         "accepted_on": "2026-12-03"
       },
       "[\"Qu-Ax Unicycles\",\"Muni 27.5\\\" Q-Axle\"]": {
@@ -817,19 +1304,69 @@
         "exchange_rate": "1 EUR = 1.0827 USD",
         "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
         "exchange_rate_date": "2026-12-03",
-        "included": {},
-        "notes": "Manufacturer SKU 1712; 379 EUR including VAT converted at ECB rate 1 EUR = 1.0827 USD; stock components need confirmation",
+        "included": {
+          "tire": {"key": "[\"Maxxis 27.5 x 3.0\\\"\"]", "price_cents": 10816, "source": "https://qu-ax.de/catalog/Maxxis_1", "notes": "High Roller II price; generic catalog name does not specify tread."},
+          "saddle": {"key": "[\"Qu-Ax Muni\",\"Medium\"]", "price_cents": 4400, "source": "https://www.goudurix.com/en/saddle-muni-quax/", "notes": "Medium width assigned."},
+          "seat_post": {"key": "[\"Qu-Ax Gusseted Aluminum Seatpost\",350]", "price_cents": 2220, "source": "https://qu-ax.de/catalog/Seatpost-254-mm-aluminum-gusset-black-350-mm", "notes": "Gusset and 350 mm length assigned; listing says aluminum."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp proxy."},
+          "rim": {"key": "[\"Qu-Ax DB-X Muni Rim\",\"27.5\\\"\"]", "price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "Provisional different-model and size rim proxy."},
+          "cranks": {"key": "[\"Qu-Ax Q-Axle\",\"145mm\"]", "price_cents": 7244, "source": "https://qu-ax.de/catalog/Q-Axle_1"},
+          "pedals": {"key": "[\"Qu-Ax Cross Aluminum\"]", "price_cents": 1938, "source": "https://qu-ax.de/catalog/QU-AX-Cross-Pedals-aluminum-black", "notes": "Model assigned; stock listing says BMX alloy."},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "App-assigned no-brake default; listing does not specify a brake."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
+        "notes": "Indexed manufacturer SKU 1712; older seller specification differs. Rim and clamp prices are proxies; some components assigned.",
         "accepted_on": "2026-12-03"
       },
       "[\"Qu-Ax Unicycles\",\"RGB 29\\\" Cross/Muni\"]": {
         "price_cents": 94500,
         "source": "https://www.goudurix.com/en/qx-rgb-disc-muni-622-mm-29/",
-        "included": {},
-        "notes": "Displayed USD; listing does not identify included components",
+        "included": {
+          "tire": {"key": "[\"WTB 29 x 3.0\\\" Ranger TCS\"]", "price_cents": 8095, "source": "https://www.wtb.com/products/ranger-3-0", "notes": "Exact casing of stock tire not specified."},
+          "saddle": {"key": "[\"Qu-Ax QX Eleven\",\"Medium\"]", "price_cents": 6793, "source": "https://qu-ax.de/catalog/Unicycle-saddles", "notes": "Previously approved average; Medium width assigned."},
+          "seat_post": {"key": "[\"QX RGB Standard Seatpost\",350]", "price_cents": 5403, "source": "https://qu-ax.de/catalog/QX-rgb-seatpost-316-mm-blue", "notes": "Blue listing used as price reference."},
+          "clamp": {"key": "[\"QX RGB 34.9mm\"]", "price_cents": 2696, "source": "https://qu-ax.de/catalog/Seatclamp-QX-rgb-349-mm-black"},
+          "rim": {"key": "[\"QX RGB 29\\\" Rim\",\"29\\\"\"]", "price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "App-assigned RGB rim; indexed starter listing does not identify model."},
+          "cranks": {"key": "[\"Qu-Ax Q-Axle\",\"125/145mm dual hole\"]", "price_cents": 8326, "source": "https://qu-ax.de/catalog/Q-Axle-Cranks-125/145-mm"},
+          "pedals": {"key": "[\"Qu-Ax Cross Plastic\"]", "price_cents": 2371, "source": "https://qu-ax.de/catalog/QU-AX-Cross-Pedal-Plastic-black"},
+          "brakes": {"key": "[\"Shimano Deore M6100\",160]", "price_cents": 12900, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.rei.com/product/C10259/shimano-sm-rt66-6-bolt-disc-brake-rotor", "notes": "App-assigned; factory brake model and fit unverified. Adapter excluded."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
+        "notes": "Indexed reference may differ from priced RGB listing; rim and brake are app-assigned and brake fit is unverified.",
         "accepted_on": "2026-12-03"
       },
+      "[\"Mad4One\",\"URC 24\\\" Muni\"]": {
+        "price_cents": 24252,
+        "source": "https://www.mad4one.com/gb/muni/433-24-urc-mountain-unicycle-fat.html",
+        "source_amount": "224.00 EUR",
+        "exchange_rate": "1 EUR = 1.0827 USD",
+        "exchange_rate_source": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+        "exchange_rate_date": "2026-12-03",
+        "notes": "Provisional price from a Fat model without disc brakes; match to catalog frame and tire clearance unverified.",
+        "included": {
+          "tire": {"key": "[\"Chaoyang 24 x 4.0\\\" Big Daddy\"]", "price_cents": 2649, "source": "https://www.tradeinn.com/bikeinn/en/chaoyang-big-daddy-24-x-4.00-rigid-mtb-tyre/140486805/p"},
+          "saddle": {"key": "[\"Mad4One Super Comfy\",\"Medium\"]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/saddles-and-accessories/saddles", "notes": "Different Club saddle used as provisional price proxy; width assigned."},
+          "seat_post": {"key": "[\"Mad4One URC Standard Seatpost\",200]", "price_cents": 1800, "source": "https://www.unicycle.com/club-seat-post-25-4mm-x-300mm-black/", "notes": "Different 300 mm post used as provisional price proxy; stock post model unspecified."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp proxy."},
+          "rim": {"key": "[\"Mad4One URC 24\\\" Fat Rim\",\"24\\\"\"]", "price_cents": 11372, "source": "https://www.unicycle.co.uk/product/24-kris-holm-freeride-rim-36-holes-47mm/", "notes": "Different rim used as provisional proxy; exact stock model unspecified."},
+          "cranks": {"key": "[\"Mad4One Blue Line\",\"140mm\"]", "price_cents": 5305, "source": "https://www.mad4one.com/gb/29-cranks", "notes": "From EUR 49; exact length price not verified."},
+          "pedals": {"key": "[\"Penta BX\"]", "price_cents": 1408, "source": "https://www.mad4one.com/gb/pedals/483-pedals-penta-bx.html"},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "https://www.mad4one.com/gb/muni/433-24-urc-mountain-unicycle-fat.html", "notes": "Reference is a non-disc model; catalog frame differs."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        }
+      },
       "[\"Mad4One\",\"URC 27.5\\\" Muni\"]": {
-        "included": {},
+        "included": {
+          "tire": {"key": "[\"Mitas 27.5 x 2.10\\\" Walrus\"]", "price_cents": 1505, "source": "https://www.1bike.co.uk/mitas-walrus-rigid-tyre-650x52b-27-5x2-10-v41-etrto-54-584.html"},
+          "saddle": {"key": "[\"Mad4One Super Comfy\",\"Medium\"]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/saddles-and-accessories/saddles", "notes": "Different Club saddle used as provisional price proxy; width assigned."},
+          "seat_post": {"key": "[\"Mad4One URC Standard Seatpost\",200]", "price_cents": 1800, "source": "https://www.unicycle.com/club-seat-post-25-4mm-x-300mm-black/", "notes": "Different 300 mm post used as provisional price proxy; stock post model unspecified."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp proxy."},
+          "rim": {"key": "[\"Mad4One MAD-Round-32 27.5\\\" Rim\",\"27.5\\\"\"]", "price_cents": 7188, "source": "https://www.mad4one.com/gb/rims/623-275-competition-rim-mad4one-584mm.html", "notes": "Different 32 mm rim used as provisional price proxy."},
+          "cranks": {"key": "[\"Mad4One Blue Line\",\"125mm\"]", "price_cents": 5305, "source": "https://www.mad4one.com/gb/29-cranks", "notes": "From EUR 49; exact length price not verified."},
+          "pedals": {"key": "[\"Penta BX\"]", "price_cents": 1408, "source": "https://www.mad4one.com/gb/pedals/483-pedals-penta-bx.html", "notes": "App-assigned; road listing does not specify pedals."},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "App-assigned no-brake default; road listing does not specify a brake."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
         "price_cents": 22654,
         "source": "https://www.mad4one.com/gb/road/665-275-urc-road-isis.html",
         "notes": "EUR 209.24 for a URC 27.5 Road ISIS with 2.10-inch tire; not confirmed as the disc-capable Muni version",
@@ -840,7 +1377,17 @@
         "exchange_rate_date": "2026-12-03"
       },
       "[\"Mad4One\",\"URC 29\\\" Road/Muni\"]": {
-        "included": {},
+        "included": {
+          "tire": {"key": "[\"Mitas 29 x 2.00\\\" Cityhopper (28-inch ISO 622)\"]", "price_cents": 1199, "source": "https://www.tradeinn.com/bikeinn/en/mitas-cityhopper-v99-28-x-2.00-rigid-urban-tyre/139286982/p", "notes": "Beige reference; original tire color unspecified."},
+          "saddle": {"key": "[\"Mad4One Super Comfy\",\"Medium\"]", "price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/saddles-and-accessories/saddles", "notes": "Different Club saddle used as provisional price proxy; width assigned."},
+          "seat_post": {"key": "[\"Mad4One URC Standard Seatpost\",200]", "price_cents": 1800, "source": "https://www.unicycle.com/club-seat-post-25-4mm-x-300mm-black/", "notes": "Different 300 mm post used as provisional price proxy; stock post model unspecified."},
+          "clamp": {"key": "[\"Double Bolt Clamp\"]", "price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Different clamp proxy."},
+          "rim": {"key": "[\"Mad4One MAD-Round-32 29\\\" Rim\",\"29\\\"\"]", "price_cents": 7188, "source": "https://www.mad4one.com/gb/rims/623-275-competition-rim-mad4one-584mm.html", "notes": "Different size and model rim used as provisional price proxy."},
+          "cranks": {"key": "[\"Mad4One Blue Line\",\"125mm\"]", "price_cents": 5305, "source": "https://www.mad4one.com/gb/29-cranks", "notes": "From EUR 49; exact length price not verified."},
+          "pedals": {"key": "[\"Penta BX\"]", "price_cents": 1408, "source": "https://www.mad4one.com/gb/pedals/483-pedals-penta-bx.html", "notes": "App-assigned; road listing does not specify pedals."},
+          "brakes": {"key": "[\"None\"]", "price_cents": 0, "source": "App-assigned no-brake default; road listing does not specify a brake."},
+          "handle_leather": {"key": "[\"None\"]", "price_cents": 0, "source": "App default: no custom handle leather"}
+        },
         "price_cents": 23819,
         "source": "https://www.mad4one.com/gb/road/667-29-urc-road-isis.html",
         "notes": "URC Road ISIS is 220 EUR; uncertain whether it supports disc brakes required by catalog; exact version needs confirmation",
@@ -853,6 +1400,17 @@
     },
     "parts": {
       "seat_post": {
+        "[\"KH Forged Fixed Pivotal Seatpost\",350]": {"price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/seat-posts-and-components/seat-posts-bicycle-rail-type", "notes": "Provisional proxy: the existing 320 mm reference; exact 350 mm price unverified."},
+        "[\"KH Adjustable Standard Seatpost\",300]": {"price_cents": 2947, "source": "https://www.unicycle.co.uk/product/kris-holm-onepiece-seatpost-27-2/", "notes": "Provisional proxy: a fixed 350 mm OnePiece post, not the adjustable 300 mm post."},
+        "[\"KH Adjustable Standard Seatpost\",400]": {"price_cents": 2947, "source": "https://www.unicycle.co.uk/product/kris-holm-onepiece-seatpost-27-2/", "notes": "Provisional proxy: a fixed 350 mm OnePiece post, not the adjustable 400 mm post."},
+        "[\"Qu-Ax Gusseted Aluminum Seatpost\",400]": {"price_cents": 2220, "source": "https://qu-ax.de/catalog/Seatpost-254-mm-aluminum-gusset-black-350-mm", "notes": "Provisional proxy: the 350 mm version, not 400 mm."},
+        "[\"Mad4One Reinforced Seatpost\",300]": {"price_cents": 4550, "source": "https://www.mad4one.com/gb/seatposts/180-seatpost-mad4one-xxl-254.html", "notes": "Provisional proxy: 25.4 mm x 400 mm XXL post, not the catalog's 27.2 mm x 300 mm post; EUR 42.02 converted at 1.0827 USD/EUR."},
+        "[\"Mad4One Reinforced Seatpost\",400]": {"price_cents": 4550, "source": "https://www.mad4one.com/gb/seatposts/180-seatpost-mad4one-xxl-254.html", "notes": "Provisional proxy: 25.4 mm XXL post, not the catalog's 27.2 mm post; EUR 42.02 converted at 1.0827 USD/EUR."},
+        "[\"Club Steel Seatpost\",300]": {"price_cents": 1800, "source": "https://www.unicycle.com/club-seat-post-25-4mm-x-300mm-black/"},
+        "[\"Mad4One URC Standard Seatpost\",200]": {"price_cents": 1800, "source": "https://www.unicycle.com/club-seat-post-25-4mm-x-300mm-black/", "notes": "Provisional different post and length proxy."},
+        "[\"QX RGB Standard Seatpost\",350]": {"price_cents": 5403, "source": "https://qu-ax.de/catalog/QX-rgb-seatpost-316-mm-blue", "notes": "EUR 49.90 converted at the 2026-12-03 ECB rate; blue finish used as a price reference."},
+        "[\"KH Forged Fixed Pivotal Seatpost\",320]": {"price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/seat-posts-and-components/seat-posts-bicycle-rail-type", "notes": "Search-result reference; exact 320mm length not confirmed."},
+        "[\"KH OnePiece Standard Seatpost\",350]": {"price_cents": 2947, "source": "https://www.unicycle.co.uk/product/kris-holm-onepiece-seatpost-27-2/", "notes": "GBP 22.70 converted at the 2026-12-03 ECB rates."},
         "[\"Nimbus Standard Aluminum Seatpost\",200]": {
           "price_cents": 2500,
           "source": "https://www.unicycle.com/nimbus-alloy-seat-post-25-4-x-200mm/",
@@ -893,6 +1451,12 @@
         }
       },
       "saddle": {
+        "[\"Kris Holm Slim\",\"Slim\"]": {"price_cents": 8438, "source": "https://www.unicycle.co.uk/product/kris-holm-slim-unicycle-saddle-black/", "notes": "GBP 65.00 converted at the 2026-12-03 ECB rates."},
+        "[\"Mad4One Handle Saddle\",\"Slim\"]": {"price_cents": 12374, "source": "https://www.mad4one.com/gb/saddles/572-mad4one-handle-saddle-s-muni-wide-cushion-handle-with-leather-strip.html", "notes": "Provisional proxy: S handle saddle with wide cushion and leather strip; catalog width and finish are unspecified. EUR 114.29 converted at 1.0827 USD/EUR."},
+        "[\"Mad4One Handle Saddle\",\"Medium\"]": {"price_cents": 12374, "source": "https://www.mad4one.com/gb/saddles/572-mad4one-handle-saddle-s-muni-wide-cushion-handle-with-leather-strip.html", "notes": "Provisional proxy: S handle saddle with wide cushion and leather strip; catalog width and finish are unspecified. EUR 114.29 converted at 1.0827 USD/EUR."},
+        "[\"Mad4One Handle Saddle\",\"Wide\"]": {"price_cents": 12374, "source": "https://www.mad4one.com/gb/saddles/572-mad4one-handle-saddle-s-muni-wide-cushion-handle-with-leather-strip.html", "notes": "Provisional reference for S handle saddle with wide cushion and leather strip; exact catalog finish unspecified. EUR 114.29 converted at 1.0827 USD/EUR."},
+        "[\"Mad4One Super Comfy\",\"Medium\"]": {"price_cents": 4000, "source": "https://www.unicycle.com/unicycle-hardware/saddles-and-accessories/saddles", "notes": "Provisional different Club saddle proxy; width assigned."},
+        "[\"Qu-Ax Muni\",\"Medium\"]": {"price_cents": 4400, "source": "https://www.goudurix.com/en/saddle-muni-quax/", "notes": "Medium width assigned."},
         "[\"Nimbus Air Saddle\",\"Medium\"]": {
           "price_cents": 15000,
           "source": "https://www.unicycle.com/nimbus-air-saddle/",
@@ -972,6 +1536,24 @@
         }
       },
       "cranks": {
+        "[\"United Steel\",\"114mm\"]": {"price_cents": 2500, "source": "https://www.unicycle.com/united-black-cotterless-cranks-114mm/"},
+        "[\"KH Spirit\",\"110/137mm dual hole\"]": {"price_cents": 13283, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-117mm-137mm-splined/", "notes": "Provisional proxy: KH Boundary cranks, different interface and lengths."},
+        "[\"KH Spirit\",\"127/150mm dual hole\"]": {"price_cents": 13484, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-127mm-150mm-splined/", "notes": "Provisional proxy: KH Boundary cranks, different interface."},
+        "[\"KH Spirit\",\"137/165mm dual hole\"]": {"price_cents": 13484, "source": "https://www.unicycle.com/kris-holm-boundary-cranks-127mm-150mm-splined/", "notes": "Provisional proxy: KH Boundary cranks, different interface and lengths."},
+        "[\"Nimbus VCX\",\"100mm\"]": {"price_cents": 8000, "source": "https://www.unicycle.com/parts/crank-arms-parts/isis-cranks/", "notes": "Provisional price from the 102 mm VCX pair, not 100 mm."},
+        "[\"Nimbus VCX\",\"165mm\"]": {"price_cents": 8000, "source": "https://www.unicycle.com/parts/crank-arms-parts/isis-cranks/", "notes": "Provisional price from the 150 mm VCX pair, not 165 mm."},
+        "[\"Qu-Ax Q-Axle\",\"137mm\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/Q-Axle_1", "notes": "Provisional price from 145 mm Q-Axle pair, not 137 mm."},
+        "[\"Qu-Ax Q-Axle\",\"160mm\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/Q-Axle_1", "notes": "Provisional price from 145 mm Q-Axle pair, not 160 mm."},
+        "[\"Mad4One Agile\",\"140mm\"]": {"price_cents": 14102, "source": "https://www.mad4one.com/gb/cranks/460-cranks-mad4one-agile-125.html", "notes": "Provisional price from 125 mm Agile cranks, not 140 mm."},
+        "[\"Mad4One Agile\",\"150mm\"]": {"price_cents": 14102, "source": "https://www.mad4one.com/gb/cranks/460-cranks-mad4one-agile-125.html", "notes": "Provisional price from 125 mm Agile cranks, not 150 mm."},
+        "[\"Club Steel\",\"114mm\"]": {"price_cents": 2500, "source": "https://www.unicycle.com/united-black-cotterless-cranks-114mm/", "notes": "Provisional proxy: United cotterless 114 mm pair, not Club."},
+        "[\"Club Steel\",\"125mm\"]": {"price_cents": 2500, "source": "https://www.unicycle.com/united-black-cotterless-cranks-127mm/", "notes": "Provisional proxy: United cotterless 127 mm pair, not Club 125 mm."},
+        "[\"Mad4One Blue Line\",\"125mm\"]": {"price_cents": 5305, "source": "https://www.mad4one.com/gb/29-cranks", "notes": "From EUR 49; exact length price unverified."},
+        "[\"Mad4One Blue Line\",\"140mm\"]": {"price_cents": 5305, "source": "https://www.mad4one.com/gb/29-cranks", "notes": "From EUR 49; exact length price unverified."},
+        "[\"Qu-Ax Zero Q-Axle\",\"145mm\"]": {"price_cents": 8326, "source": "https://qu-ax.de/catalog/ZeroQ-Axle-Kurbeln-145-mm", "notes": "EUR 76.90 converted at 1.0827 USD/EUR."},
+        "[\"Qu-Ax Q-Axle\",\"145mm\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/Q-Axle_1", "notes": "EUR 66.90 converted at 1.0827 USD/EUR."},
+        "[\"Qu-Ax Q-Axle\",\"125/145mm dual hole\"]": {"price_cents": 8326, "source": "https://qu-ax.de/catalog/Q-Axle-Cranks-125/145-mm", "notes": "EUR 76.90 converted at 1.0827 USD/EUR."},
+        "[\"United Steel\",\"127mm\"]": {"price_cents": 2500, "source": "https://www.unicycle.com/united-black-cotterless-cranks-127mm/"},
         "[\"KH Boundary\",\"117/137mm dual hole\"]": {
           "price_cents": 13283,
           "source": "https://www.unicycle.com/kris-holm-boundary-cranks-117mm-137mm-splined/ ; https://qu-ax.de/catalog/Kris-Holm-Boundary-Q-Axle-Double-Hole-Disc-Cranks-117/137-mm ; https://www.municycle.com.au/catalogue/UP-CR-KH117137-BNDY_item.html?ref_cat_id=CranksSPL",
@@ -989,6 +1571,11 @@
           "source": "https://www.unicycle.com/nimbus-vcx-isis-cranks-125mm/",
           "notes": "Listed finish is grey; black base price is not verified",
           "accepted_on": "2026-12-03"
+        },
+        "[\"Nimbus VCX\",\"150mm\"]": {
+          "price_cents": 8000,
+          "source": "https://www.unicycle.com/copy-of-nimbus-vcx-isis-cranks-150mm/",
+          "notes": "Listed gray pair; non-black color surcharge applies separately."
         },
         "[\"Nimbus VCX Plus\",\"114/142/170mm triple hole\"]": {
           "price_cents": 12000,
@@ -1018,6 +1605,14 @@
         }
       },
       "clamp": {
+        "[\"Quick Release Clamp\"]": {"price_cents": 600, "source": "https://www.unicycle.com/unicycle-hardware", "notes": "28.6 mm Nimbus quick-release reference; confirm clamp diameter."},
+        "[\"Triple Bolt Muni Clamp\"]": {"price_cents": 1000, "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/", "notes": "Provisional proxy: a double-bolt clamp, not the triple-bolt clamp; exact frame diameter unspecified."},
+        "[\"QX RGB 34.9mm\"]": {"price_cents": 2696, "source": "https://qu-ax.de/catalog/Seatclamp-QX-rgb-349-mm-black", "notes": "EUR 24.90 converted at 1.0827 USD/EUR."},
+        "[\"Nimbus DoubleQuick 31.8mm\"]": {
+          "price_cents": 2000,
+          "source": "https://www.unicycle.com/nimbus-doublequick-31-8mm-seatpost-clamp-red/",
+          "notes": "Reference price for the Hatchet stock clamp; non-black color surcharge applies separately."
+        },
         "[\"Double Bolt Clamp\"]": {
           "price_cents": 1000,
           "source": "https://www.unicycle.com/nimbus-double-bolt-25-4mm-seatpost-clamp-black/",
@@ -1026,6 +1621,32 @@
         }
       },
       "tire": {
+        "[\"Maxxis 20 x 2.5\\\"\"]": {"price_cents": 4877, "source": "https://www.goudurix.com/en/tire-19x250-maxxis-creepy-crawler/ ; https://www.unicycle.co.uk/product/maxxis-creepy-crawler-tyre-19-x-2-5/", "notes": "Provisional proxy: average price for a 19-inch ISO 387 trials tire, not a regular 20-inch ISO 406 tire. The products are not interchangeable."},
+        "[\"Maxxis 24 x 2.4\\\"\"]": {"price_cents": 10816, "source": "https://qu-ax.de/catalog/Maxxis_1", "notes": "Provisional proxy: a 27.5 x 3.0 High Roller II, not the 24 x 2.4 tire."},
+        "[\"Maxxis 29 x 2.5\\\"\"]": {"price_cents": 10816, "source": "https://qu-ax.de/catalog/Maxxis_1", "notes": "Provisional proxy: a 27.5 x 3.0 High Roller II, not the 29 x 2.5 tire."},
+        "[\"Nimbus 24 x 3.0\\\"\"]": {"price_cents": 5621, "source": "https://www.unicycle.co.uk/product/duro-wildlife-leopard-24-x-3-tyre/", "notes": "Provisional proxy: Duro tire, not Nimbus."},
+        "[\"Nimbus 29 x 3.0\\\"\"]": {"price_cents": 6000, "source": "https://www.unicycle.com/duro-crux-29-x-3-25-tire/", "notes": "Provisional proxy: Duro 29 x 3.25 tire, not Nimbus 29 x 3.0."},
+        "[\"Qu-Ax 24 x 3.0\\\"\"]": {"price_cents": 5621, "source": "https://www.unicycle.co.uk/product/duro-wildlife-leopard-24-x-3-tyre/", "notes": "Provisional proxy: Duro tire, not Qu-Ax."},
+        "[\"Qu-Ax 27.5 x 2.6\\\"\"]": {"price_cents": 6000, "source": "https://www.unicycle.com/duro-crux-27-5-x-3-25-tire/", "notes": "Provisional proxy: Duro 27.5 x 3.25 tire, not Qu-Ax 27.5 x 2.6."},
+        "[\"Qu-Ax 36 x 2.25\\\"\"]": {"price_cents": 13263, "source": "https://qu-ax.de/catalog/tyres-and-tubes-for-unicycles", "notes": "King George 36-inch reference; exact width unspecified. EUR 122.50 converted at 1.0827 USD/EUR."},
+        "[\"Schwalbe 24 x 2.6\\\"\"]": {"price_cents": 5487, "source": "https://www.jensonusa.com/dirt-tires?brand=Schwalbe", "notes": "Provisional proxy: 24-inch Rocket Ron; width and exact catalog tire model unspecified."},
+        "[\"Schwalbe 27.5 x 2.8\\\"\"]": {"price_cents": 6900, "source": "https://www.jensonusa.com/dirt-tires?brand=Schwalbe", "notes": "Provisional proxy: 27.5-inch Magic Mary Performance; width and exact catalog tire model unspecified."},
+        "[\"Schwalbe 29 x 2.6\\\"\"]": {"price_cents": 6400, "source": "https://www.competitivecyclist.com/brand/schwalbe/cat/mountain-bike-tires", "notes": "Provisional proxy: 29-inch Nobby Nic Performance; width and exact catalog tire model unspecified."},
+        "[\"Chaoyang 24 x 4.0\\\" Big Daddy\"]": {"price_cents": 2649, "source": "https://www.tradeinn.com/bikeinn/en/chaoyang-big-daddy-24-x-4.00-rigid-mtb-tyre/140486805/p"},
+        "[\"Mitas 27.5 x 2.10\\\" Walrus\"]": {"price_cents": 1505, "source": "https://www.1bike.co.uk/mitas-walrus-rigid-tyre-650x52b-27-5x2-10-v41-etrto-54-584.html", "notes": "EUR 13.90 converted at 1.0827 USD/EUR."},
+        "[\"Mitas 29 x 2.00\\\" Cityhopper (28-inch ISO 622)\"]": {"price_cents": 1199, "source": "https://www.tradeinn.com/bikeinn/en/mitas-cityhopper-v99-28-x-2.00-rigid-urban-tyre/139286982/p", "notes": "Beige reference; original tire color unspecified."},
+        "[\"WTB 29 x 3.0\\\" Ranger TCS\"]": {"price_cents": 8095, "source": "https://www.wtb.com/products/ranger-3-0", "notes": "Exact stock tire casing unspecified."},
+        "[\"Maxxis 27.5 x 3.0\\\"\"]": {"price_cents": 10816, "source": "https://qu-ax.de/catalog/Maxxis_1", "notes": "High Roller II reference; generic catalog name does not specify tread. EUR 99.90 converted at 1.0827 USD/EUR."},
+        "[\"Club 20 x 1.95\\\"\"]": {"price_cents": 2200, "source": "https://www.unicycle.com/sun-contact-20-tire-black/", "notes": "Provisional different-manufacturer proxy."},
+        "[\"Club 24 x 2.0\\\"\"]": {"price_cents": 2250, "source": "https://www.ebay.com/itm/276778071758", "notes": "Provisional proxy: half a two-tire bundle with tubes and strips."},
+        "[\"Duro 27.5 x 3.25\\\"\"]": {"price_cents": 6000, "source": "https://www.unicycle.com/duro-crux-27-5-x-3-25-tire/", "notes": "Duro Crux reference; generic catalog name does not specify tread."},
+        "[\"Maxxis 19 x 2.5\\\" Creepy Crawler\"]": {"price_cents": 4877, "source": "https://www.goudurix.com/en/tire-19x250-maxxis-creepy-crawler/ ; https://www.unicycle.co.uk/product/maxxis-creepy-crawler-tyre-19-x-2-5/", "notes": "Average of $36.00 and $61.53 converted from GBP 47.40 at the 2026-12-03 ECB rates."},
+        "[\"Duro 29 x 3.25\\\" Crux\"]": {"price_cents": 6000, "source": "https://www.unicycle.com/duro-crux-29-x-3-25-tire/"},
+        "[\"Innova 24 x 2.8\\\" Podium\"]": {
+          "price_cents": 5621,
+          "source": "https://www.unicycle.co.uk/product/duro-wildlife-leopard-24-x-3-tyre/",
+          "notes": "Provisional selling price uses a different 24-inch Duro tire as a proxy; no exact Podium price verified."
+        },
         "[\"Maxxis 27.5 x 3.8\\\" Minion FBR 120 TPI\"]": {
           "price_cents": 12833,
           "source": "https://www.bikeman.com/TR1444.html ; https://www.walmart.com/ip/Maxxis-Minion-FBR-27-5x3-80-Tire-120tpi-Dual-Compound-EXO-Casing-Tubeless/526652993 ; https://www.westendtrail.com/product/maxxis-minion-fbr-27.5-inch-393793-1.htm",
@@ -1050,6 +1671,30 @@
         }
       },
       "rim": {
+        "[\"KH Freeride 27.5\\\" Rim\",\"27.5\\\"\"]": {"price_cents": 15643, "source": "https://www.unicycle.co.uk/product/27-5-kris-holm-freeride-rim-36-holes-55mm/", "notes": "Provisional proxy: 55 mm version, not the catalog 47 mm rim."},
+        "[\"Nimbus Dominator Rim\",\"27.5\\\"\"]": {"price_cents": 6500, "source": "https://www.unicycle.com/unicycle-hardware/rims-and-wheels", "notes": "Dominator2 27.5-inch price reference; exact catalog version and width unspecified."},
+        "[\"Nimbus Dominator Rim\",\"29\\\"\"]": {"price_cents": 6500, "source": "https://www.unicycle.com/unicycle-hardware/rims-and-wheels", "notes": "Dominator2 29-inch price reference; exact catalog version and width unspecified."},
+        "[\"Nimbus Nightrider Rim\",\"36\\\"\"]": {"price_cents": 13000, "source": "https://www.unicycle.com/unicycle-hardware/rims-and-wheels", "notes": "Provisional proxy: 36-inch Dominator2 rim, not Nightrider."},
+        "[\"Qu-Ax DB-X Muni Rim\",\"24\\\"\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "Provisional proxy: 29-inch RGB rim, not 24-inch DB-X."},
+        "[\"Qu-Ax DB-X Muni Rim\",\"29\\\"\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "Provisional proxy: 29-inch RGB rim, not DB-X."},
+        "[\"Mad4One URC 24\\\" Fat Rim\",\"24\\\"\"]": {"price_cents": 11372, "source": "https://www.unicycle.co.uk/product/24-kris-holm-freeride-rim-36-holes-47mm/", "notes": "Provisional different rim proxy."},
+        "[\"Mad4One MAD-Round-32 27.5\\\" Rim\",\"27.5\\\"\"]": {"price_cents": 7188, "source": "https://www.mad4one.com/gb/rims/623-275-competition-rim-mad4one-584mm.html", "notes": "Provisional different rim proxy."},
+        "[\"Mad4One MAD-Round-32 29\\\" Rim\",\"29\\\"\"]": {"price_cents": 7188, "source": "https://www.mad4one.com/gb/rims/623-275-competition-rim-mad4one-584mm.html", "notes": "Provisional different model and size rim proxy."},
+        "[\"Qu-Ax BX45 24\\\" Rim\",\"24\\\"\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "Provisional different-model and size rim proxy."},
+        "[\"Qu-Ax DB-X Muni Rim\",\"27.5\\\"\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "Provisional different-model and size rim proxy."},
+        "[\"QX RGB 29\\\" Rim\",\"29\\\"\"]": {"price_cents": 7244, "source": "https://qu-ax.de/catalog/QX-series-rgb-rim-29_4", "notes": "EUR 66.90 converted at 1.0827 USD/EUR."},
+        "[\"Club 20\\\" Rim\",\"20\\\"\"]": {"price_cents": 4665, "source": "https://365cycles.com/products/weinmann-rim-tube-only-rims1840-bicycle-rims-for-custom-wheels", "notes": "Provisional different-width rim proxy."},
+        "[\"Club 24\\\" Rim\",\"24\\\"\"]": {"price_cents": 1662, "source": "https://www.huskybicycles.com/mm5/merchant.mvc?Store_Code=hb&Screen=PROD&Product_Code=536-127", "notes": "Provisional different-width rim proxy."},
+        "[\"Nimbus Dominator 2 29\\\" Rim\",\"29\\\"\"]": {"price_cents": 6500, "source": "https://www.unicycle.com/nimbus-29-dominator2-rim/", "notes": "Standalone ERD unspecified."},
+        "[\"KH24 stock Freeride rim ERD 468mm\",\"24\\\"\"]": {"price_cents": 11372, "source": "https://www.unicycle.co.uk/product/24-kris-holm-freeride-rim-36-holes-47mm/", "notes": "Provisional price proxy from 486mm ERD version, not 468mm."},
+        "[\"KH Freeride 27.5\\\" Rim (55mm)\",\"27.5\\\"\"]": {"price_cents": 15643, "source": "https://www.unicycle.co.uk/product/27-5-kris-holm-freeride-rim-36-holes-55mm/", "notes": "GBP 120.50 converted at the 2026-12-03 ECB rates; starter ERD not specified."},
+        "[\"KH Freeride 29\\\" Rim (55mm)\",\"29\\\"\"]": {"price_cents": 16318, "source": "https://www.unicycle.co.uk/product/29-kris-holm-freeride-rim-36-holes-55mm/", "notes": "GBP 125.70 converted at the 2026-12-03 ECB rates."},
+        "[\"Nimbus Stealth2 36\\\" Rim\",\"36\\\"\"]": {"price_cents": 15147, "source": "https://www.einradladen.com/Rim-787mm-36-Inch-Nimbus-Stealth2", "notes": "Provisional price from EUR 139.90 search result, converted at 1 EUR = 1.0827 USD; black braking-surface version is a proxy, direct page blocked."},
+        "[\"Nimbus Dominator 2 24\\\" Rim (492mm ERD)\",\"24\\\"\"]": {
+          "price_cents": 9360,
+          "source": "https://www.unicycle.co.uk/product/24-nimbus-dominator2-rim-black-42mm/",
+          "notes": "Provisional selling price uses a different 482.5mm ERD version as a proxy for the stock 492mm ERD rim."
+        },
         "[\"Nimbus Hatchet 27.5\\\" Rim\",\"27.5\\\"\"]": {
           "price_cents": 9000,
           "source": "https://www.unicycle.com/unicycle-hardware/rims-and-wheels",
@@ -1097,7 +1742,42 @@
           "exchange_rate_date": "2026-12-03"
         }
       },
+      "brakes": {
+        "[\"Shimano Deore M6100\",160]": {"price_cents": 12900, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.rei.com/product/C10259/shimano-sm-rt66-6-bolt-disc-brake-rotor", "notes": "$93 brake plus $36 rotor; adapter excluded and fit must be verified."},
+        "[\"Shimano SLX M7100\",160]": {"price_cents": 20100, "source": "https://www.rei.com/product/C10238/shimano-slx-bl-m7100br-m7100-disc-brake-and-lever-set ; https://www.rei.com/product/C10259/shimano-sm-rt66-6-bolt-disc-brake-rotor", "notes": "$165 brake plus $36 160 mm rotor. Adapter excluded; fit unverified."},
+        "[\"Shimano SLX M7100\",180]": {"price_cents": 19650, "source": "https://www.rei.com/product/C10238/shimano-slx-bl-m7100br-m7100-disc-brake-and-lever-set ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$165 brake plus $31.50 180 mm rotor. Adapter excluded; fit unverified."},
+        "[\"Shimano SLX M7100\",203]": {"price_cents": 21400, "source": "https://www.rei.com/product/C10238/shimano-slx-bl-m7100br-m7100-disc-brake-and-lever-set ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "$165 brake plus $49 203 mm rotor. Adapter excluded; fit unverified."},
+        "[\"Shimano Deore XT M8100\",160]": {"price_cents": 25594, "source": "https://365cycles.com/products/shimano-deore-xt-m8100-disc-brake-disc-brake-lever-mountain-bike-br8382-mtb-flat-bar-disc-brakes ; https://www.rei.com/product/C10259/shimano-sm-rt66-6-bolt-disc-brake-rotor", "notes": "$219.94 search-indexed single brake plus $36 rotor. Adapter excluded; fit unverified."},
+        "[\"Shimano Deore XT M8100\",180]": {"price_cents": 25144, "source": "https://365cycles.com/products/shimano-deore-xt-m8100-disc-brake-disc-brake-lever-mountain-bike-br8382-mtb-flat-bar-disc-brakes ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$219.94 search-indexed single brake plus $31.50 rotor. Adapter excluded; fit unverified."},
+        "[\"Shimano Deore XT M8100\",203]": {"price_cents": 26894, "source": "https://365cycles.com/products/shimano-deore-xt-m8100-disc-brake-disc-brake-lever-mountain-bike-br8382-mtb-flat-bar-disc-brakes ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "$219.94 search-indexed single brake plus $49 rotor. Adapter excluded; fit unverified."},
+        "[\"Shimano Deore XT M8100\",220]": {"price_cents": 29494, "source": "https://365cycles.com/products/shimano-deore-xt-m8100-disc-brake-disc-brake-lever-mountain-bike-br8382-mtb-flat-bar-disc-brakes ; https://www.rei.com/product/225309/sram-hs2-disc-brake-rotor-6-bolt", "notes": "$219.94 search-indexed single brake plus $75 SRAM rotor price proxy. Rotor and adapter fit unverified."},
+        "[\"Magura MT5 (4-Piston)\",180]": {"price_cents": 21550, "source": "https://www.magurausa-shop.com/product.htm?pid=117504 ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$184 brake plus $31.50 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Magura MT5 (4-Piston)\",203]": {"price_cents": 23300, "source": "https://www.magurausa-shop.com/product.htm?pid=117504 ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "$184 brake plus $49 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Magura MT4\",160]": {"price_cents": 14199, "source": "https://www.performancebike.com/magura-mt4-next-hydraulic-disc-brake-black-left-or-right-2700476/p1215856?v=362508 ; https://www.rei.com/product/C10259/shimano-sm-rt66-6-bolt-disc-brake-rotor", "notes": "$105.99 search-indexed MT4 Next brake plus $36 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Magura MT4\",180]": {"price_cents": 13749, "source": "https://www.performancebike.com/magura-mt4-next-hydraulic-disc-brake-black-left-or-right-2700476/p1215856?v=362508 ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$105.99 search-indexed MT4 Next brake plus $31.50 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Magura MT4\",203]": {"price_cents": 15499, "source": "https://www.performancebike.com/magura-mt4-next-hydraulic-disc-brake-black-left-or-right-2700476/p1215856?v=362508 ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "$105.99 search-indexed MT4 Next brake plus $49 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Tektro HD-M275\",160]": {"price_cents": 8899, "source": "https://www.trekbikes.com/us/en_US/equipment/cycling-components/bike-brakes-pads-levers/bike-disc-brakes/tektro-hd-m275-hydraulic-brakeset/p/32113/ ; https://www.rei.com/product/C10259/shimano-sm-rt66-6-bolt-disc-brake-rotor", "notes": "$52.99 brake plus $36 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Tektro HD-M275\",180]": {"price_cents": 8449, "source": "https://www.trekbikes.com/us/en_US/equipment/cycling-components/bike-brakes-pads-levers/bike-disc-brakes/tektro-hd-m275-hydraulic-brakeset/p/32113/ ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$52.99 brake plus $31.50 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Hope Tech 4 E4\",180]": {"price_cents": 30333, "source": "https://www.jensonusa.com/hope-tech-4-e4-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$271.83 brake plus $31.50 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Hope Tech 4 E4\",200]": {"price_cents": 34183, "source": "https://www.jensonusa.com/hope-tech-4-e4-disc-brake ; https://www.rei.com/product/225309/sram-hs2-disc-brake-rotor-6-bolt", "notes": "$271.83 brake plus $70 SRAM 200 mm rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Hope Tech 4 E4\",203]": {"price_cents": 32083, "source": "https://www.jensonusa.com/hope-tech-4-e4-disc-brake ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "$271.83 brake plus $49 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Hope Tech 4 E4\",220]": {"price_cents": 34683, "source": "https://www.jensonusa.com/hope-tech-4-e4-disc-brake ; https://www.rei.com/product/225309/sram-hs2-disc-brake-rotor-6-bolt", "notes": "$271.83 brake plus $75 SRAM 220 mm rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Magura HS33\",\"N/A\"]": {"price_cents": 21000, "source": "https://shop.howlerbikepark.com/products/magura-hs33-single-brake-front-or-rear", "notes": "$210 search-indexed HS33 R single rim brake; unicycle mounting hardware and fit unverified. No rotor."},
+        "[\"SRAM Level TL\",160]": {"price_cents": 9895, "source": "https://mikesbikes.com/products/sram-level-tl-disc-brakes ; https://www.rei.com/product/C10259/shimano-sm-rt66-6-bolt-disc-brake-rotor", "notes": "$62.95 search-indexed brake plus $36 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"SRAM Level TL\",180]": {"price_cents": 9445, "source": "https://mikesbikes.com/products/sram-level-tl-disc-brakes ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$62.95 search-indexed brake plus $31.50 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Bengal Helix 7.B\",160]": {"price_cents": 5075, "source": "https://www.ebay.com/itm/331208263308", "notes": "Provisional half of a $101.49 front/rear complete 160 mm brake and rotor set, rounded half up. Mounting and fit unverified."},
+        "[\"Bengal Helix 7.B\",180]": {"price_cents": 8449, "source": "https://www.trekbikes.com/us/en_US/equipment/cycling-components/bike-brakes-pads-levers/bike-disc-brakes/tektro-hd-m275-hydraulic-brakeset/p/32113/ ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "Provisional $52.99 Tektro brake proxy, not Bengal, plus $31.50 rotor price proxy; rotor and adapter fit unverified."},
+        "[\"Shimano Deore M6100\",180]": {"price_cents": 12450, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.backcountry.com/shimano-sm-rt66-disc-rotor-6-bolt", "notes": "$93 brake plus $31.50 rotor; adapter excluded and fit must be verified."},
+        "[\"Shimano Deore M6100\",203]": {"price_cents": 14200, "source": "https://ruk-bikes.com/en-us/products/shimano-deore-m6100-hydraulic-disc-brake ; https://www.bikeparts.com/BPC525919/shimano-sm-rt66lp-disc-brake-rotor-203mm-6-bolt", "notes": "$93 brake plus $49 rotor; adapter excluded and fit must be verified."}
+      },
       "pedals": {
+        "[\"Kris Holm\"]": {"price_cents": 3000, "source": "https://www.unicycle.com/nimbus-studded-plastic-pedals-black/", "notes": "Provisional proxy: Nimbus plastic pedals with removable pins, not KH molded-stud pedals."},
+        "[\"Qu-Ax\"]": {"price_cents": 1938, "source": "https://qu-ax.de/catalog/QU-AX-Cross-Pedals-aluminum-black", "notes": "Provisional proxy: aluminum Cross pedals, not the catalog CNC model."},
+        "[\"Penta BX\"]": {"price_cents": 1408, "source": "https://www.mad4one.com/gb/pedals/483-pedals-penta-bx.html", "notes": "EUR 13 converted at 1.0827 USD/EUR."},
+        "[\"Qu-Ax Cross Aluminum\"]": {"price_cents": 1938, "source": "https://qu-ax.de/catalog/QU-AX-Cross-Pedals-aluminum-black", "notes": "EUR 17.90 converted at 1.0827 USD/EUR."},
+        "[\"Qu-Ax Cross Plastic\"]": {"price_cents": 2371, "source": "https://qu-ax.de/catalog/QU-AX-Cross-Pedal-Plastic-black", "notes": "EUR 21.90 converted at 1.0827 USD/EUR."},
+        "[\"United plastic 9/16\"]": {"price_cents": 1000, "source": "https://www.unicycle.com/united-black-pedals/", "notes": "Stock listing does not confirm the exact pedal model."},
+        "[\"Wellgo Plastic\"]": {"price_cents": 1697, "source": "https://www.ebay.com/itm/151000878558", "notes": "Search-result US equivalent for a Wellgo B107P pair; exact factory SKU unspecified."},
         "[\"Nimbus\"]": {
           "price_cents": 3000,
           "source": "https://www.unicycle.com/nimbus-studded-plastic-pedals-black/",
@@ -1110,6 +1790,9 @@
           "notes": "Previously accepted price for the black plastic pair with removable steel pins; user approved treating it as Hatchet stock, whose listing does not specify a SKU.",
           "accepted_on": "2026-12-03"
         }
+      },
+      "handle_leather": {
+        "[\"Custom handle leather\"]": {"price_cents": 7461, "source": "https://www.mad4one.com/gb/saddles/585-kit-1-handlesaddle.html", "notes": "Provisional proxy: EUR 68.91 kit includes cushion and cover as well as a leather strip; not a leather-only customization price. Converted at 1.0827 USD/EUR."}
       }
     },
     "partial_parts": {

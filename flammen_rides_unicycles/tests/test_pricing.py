@@ -198,6 +198,88 @@ class PricingTests(unittest.TestCase):
         self.prices["parts"]["rim"] = pricing.load_prices()["parts"]["rim"]
         self.assertEqual(quote_build(self.order, self.prices)["lines"]["Rim replacement"], -1000)
 
+    def test_oracle_provisional_stock_prices_are_used_as_replacement_credits(self):
+        prices = pricing.load_prices()
+        oracle = prices["starters"][part_key("Nimbus Unicycles", 'Oracle 24" Mountain')]
+        self.order["wheel_size"] = '24"'
+        self.starter["included"]["tire"] = oracle["included"]["tire"]
+        self.starter["included"]["rim"] = oracle["included"]["rim"]
+        self.order["tire"] = 'Duro 24 x 3.0"'
+        self.order["rim"]["rim_model"] = 'Nimbus Dominator 24" Rim'
+        self.prices["parts"]["tire"] = prices["parts"]["tire"]
+        self.prices["parts"]["rim"] = prices["parts"]["rim"]
+        quote = quote_build(self.order, self.prices)
+        self.assertEqual(quote["lines"]["Tire replacement"], 0)
+        self.assertEqual(quote["lines"]["Rim replacement"], 0)
+
+    def test_kh_parts_can_be_selected_as_replacements(self):
+        prices = pricing.load_prices()
+        prices["starters"] = self.prices["starters"]
+        self.order["tire"] = 'Duro 27.5 x 3.25"'
+        self.order["seat_post"]["post_model"] = "KH Forged Fixed Pivotal Seatpost"
+        self.order["seat_post"]["length_mm"] = 320
+        self.order["rim"]["rim_model"] = "KH24 stock Freeride rim ERD 468mm"
+        self.order["brakes"] = {
+            "brakes_installed": True, "brake_model": "Shimano Deore M6100",
+            "rotor_diameter_mm": 203,
+        }
+        quote = quote_build(self.order, prices)
+        self.assertEqual(quote["lines"]["Tire replacement"], 5000)
+        self.assertEqual(quote["lines"]["Seat Post replacement"], 3000)
+        self.assertEqual(quote["lines"]["Rim replacement"], 10372)
+        self.assertEqual(quote["lines"]["Brakes replacement"], 13200)
+        self.order["brakes"]["rotor_diameter_mm"] = 180
+        self.assertEqual(quote_build(self.order, prices)["lines"]["Brakes replacement"], 11450)
+
+    def test_new_starter_components_can_be_selected_as_replacements(self):
+        prices = pricing.load_prices()
+        prices["starters"] = self.prices["starters"]
+        self.order["saddle"].update({"saddle_name": "Mad4One Super Comfy", "width": "Medium"})
+        self.order["seat_post"].update({"post_model": "Club Steel Seatpost", "length_mm": 300})
+        self.order["cranks"].update({"crank_model": "Qu-Ax Zero Q-Axle", "length": "145mm"})
+        self.order["pedals"]["pedal_brand"] = "Penta BX"
+        quote = quote_build(self.order, prices)
+        self.assertEqual(quote["lines"]["Saddle replacement"], 3000)
+        self.assertEqual(quote["lines"]["Seat Post replacement"], 800)
+        self.assertEqual(quote["lines"]["Cranks replacement"], 7326)
+        self.assertEqual(quote["lines"]["Pedals replacement"], 408)
+
+    def test_provisional_replacements_and_custom_leather_are_quoted(self):
+        prices = pricing.load_prices()
+        prices["starters"] = self.prices["starters"]
+        self.order["tire"] = 'Maxxis 20 x 2.5"'
+        self.order["saddle"].update({
+            "saddle_name": "Mad4One Handle Saddle",
+            "width": "Medium",
+            "leather_color": "Black",
+        })
+        self.starter["included"]["handle_leather"]["price_cents"] = 0
+        quote = quote_build(self.order, prices)
+        self.assertEqual(quote["lines"]["Tire replacement"], 3877)
+        self.assertEqual(quote["lines"]["Saddle replacement"], 11374)
+        self.assertEqual(quote["lines"]["Handle Leather replacement"], 7461)
+        self.assertEqual(quote["subtotal_cents"], 67713)
+
+    def test_new_brake_prices_include_rotor_or_rim_brake_only(self):
+        prices = pricing.load_prices()
+        prices["starters"] = self.prices["starters"]
+        self.starter["included"]["brakes"]["price_cents"] = 0
+        for model, rotor, amount in (
+            ("Shimano SLX M7100", 160, 20100),
+            ("Hope Tech 4 E4", 200, 34183),
+            ("Bengal Helix 7.B", 160, 5075),
+            ("Magura HS33", "N/A", 21000),
+        ):
+            with self.subTest(model=model, rotor=rotor):
+                self.order["brakes"] = {
+                    "brakes_installed": True,
+                    "brake_model": model,
+                    "rotor_diameter_mm": rotor,
+                }
+                quote = quote_build(self.order, prices)
+                self.assertEqual(quote["lines"]["Brakes replacement"], amount)
+                self.assertEqual(quote["subtotal_cents"], 45001 + amount)
+
     def test_accepted_listing_averages_are_used_for_quotes(self):
         prices = pricing.load_prices()
         expected = {

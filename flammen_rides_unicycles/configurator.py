@@ -104,18 +104,19 @@ def _compatible_tires(
     frame_wheel_size: str, model_specs: dict[str, Any] | None = None
 ) -> dict[str, list[str]]:
     TIRE_OPTIONS = get_catalog()["TIRE_OPTIONS"]
+    tire_wheel_size = (model_specs or {}).get("tire_wheel_size", frame_wheel_size)
     compatible = {
         brand: matching
         for brand, sizes in TIRE_OPTIONS.items()
         if (
             matching := [
-                size for size in sizes if f'{size.split()[0]}"' == frame_wheel_size
+                size for size in sizes if f'{size.split()[0]}"' == tire_wheel_size
             ]
         )
     }
     for brand, sizes in (model_specs or {}).get("additional_tires", {}).items():
         for size in sizes:
-            if f'{size.split()[0]}"' == frame_wheel_size:
+            if f'{size.split()[0]}"' == tire_wheel_size:
                 options = compatible.setdefault(brand, [])
                 if size not in options:
                     options.append(size)
@@ -249,9 +250,18 @@ def saddle_opts(
     }
 
 
+def _compatible_clamps(model_specs: dict[str, Any] | None = None) -> list[str]:
+    return [
+        name for name, specs in get_catalog()["CLAMP_STYLES"].items()
+        if not specs.get("model_specific", False)
+        or name in (model_specs or {}).get("additional_clamps", [])
+    ]
+
+
 def seat_post_opts(
     frame_seatpost_diameter_mm: float,
     saddle_mount_style: str,
+    model_specs: dict[str, Any] | None = None,
 ) -> dict[str, str | int | float]:
     """Configure a seatpost and clamp.
 
@@ -298,7 +308,7 @@ def seat_post_opts(
         default=available_lengths[0],
     )
 
-    clamp_names = list(CLAMP_STYLES.keys())
+    clamp_names = _compatible_clamps(model_specs)
     selected_clamp = get_menu_choice(
         "Available Clamp Styles:",
         clamp_names,

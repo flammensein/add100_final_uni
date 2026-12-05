@@ -20,6 +20,7 @@ if __package__:
         shipping_info,
     )
     from .configurator import (
+        _compatible_clamps,
         _compatible_rims,
         _compatible_saddles,
         _compatible_seat_posts,
@@ -52,6 +53,7 @@ else:
         shipping_info,
     )
     from configurator import (
+        _compatible_clamps,
         _compatible_rims,
         _compatible_saddles,
         _compatible_seat_posts,
@@ -163,6 +165,11 @@ def _edit_conflicts(
                 f"the seatpost does not match the {frame_diameter} mm frame and {mount_style} saddle mount",
             )
         )
+    elif (
+        order_data["seat_post"].get("clamp_style")
+        and order_data["seat_post"]["clamp_style"] not in _compatible_clamps(model_specs)
+    ):
+        conflicts.append(("Seatpost", "the clamp is not listed as compatible with this frame"))
 
     if order_data["brakes"]["brakes_installed"] != brakes_enabled:
         reason = "brakes were enabled" if brakes_enabled else "brakes were disabled"
@@ -218,6 +225,7 @@ def _edit_order_section(order_data: OrderData, brakes_enabled: bool) -> bool:
                 proposed["frame_brand"], proposed["selected_model"]
             ),
             saddle_mount_style=proposed["saddle"].get("mount_style", "Standard"),
+            model_specs=UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
         )
     elif section == "Rim":
         proposed["rim"] = rim_opts(
@@ -330,6 +338,7 @@ def _edit_order_section(order_data: OrderData, brakes_enabled: bool) -> bool:
                     saddle_mount_style=proposed["saddle"].get(
                         "mount_style", "Standard"
                     ),
+                    model_specs=UNICYCLE_BRANDS[proposed["frame_brand"]][proposed["selected_model"]],
                 )
             elif affected == "Brakes":
                 proposed["brakes"] = brake_opts(brakes_enabled=proposed_brakes_enabled)
@@ -417,6 +426,7 @@ def build_new_order() -> None:
     order_data["seat_post"] = seat_post_opts(
         frame_seatpost_diameter_mm=frame_seatpost_diameter_mm,
         saddle_mount_style=saddle_dict.get("mount_style", "Standard"),
+        model_specs=get_catalog()["UNICYCLE_BRANDS"][frame_brand][selected_model],
     )
 
     # 🧠 STEP 4: Select rim filtered by frame wheel_size

@@ -168,6 +168,8 @@ def format_invoice(
     destination = shipping.get("destination", {})
     billing = order_data.get("billing", {})
     shipping_cost = shipping.get("shipping_cost", 0.0)
+    post_length = seat_post.get("length_mm")
+    rotor_diameter = brakes.get("rotor_diameter_mm")
 
     return "\n".join(
         [
@@ -187,14 +189,19 @@ def format_invoice(
             f"({rim.get('rim_color', 'N/A')})",
             f"  Saddle:              {saddle.get('saddle_name', 'N/A')} "
             f"[{saddle.get('width', 'N/A')}]",
+            f"  Cushion / Leather:   {saddle.get('cushion_color', 'N/A')} / "
+            f"{saddle.get('leather_color', 'N/A')}",
             f"  Seatpost / Clamp:    {seat_post.get('post_model', 'N/A')} / "
             f"{seat_post.get('clamp_style', 'N/A')}",
+            f"  Post length / Clamp color: {f'{post_length} mm' if post_length is not None else 'N/A'} / "
+            f"{seat_post.get('clamp_color', 'N/A')}",
             f"  Cranks:              {cranks.get('crank_model', 'N/A')} "
-            f"({cranks.get('length', 'N/A')})",
+            f"({cranks.get('length', 'N/A')}, {cranks.get('color', 'N/A')})",
             f"  Pedals:              {pedals.get('pedal_brand', 'N/A')} "
             f"({pedals.get('color', 'N/A')})",
             f"  Brakes:              {brakes.get('brake_model', 'N/A')} "
             f"({brakes.get('type', 'N/A')})",
+            f"  Rotor diameter:      {f'{rotor_diameter} mm' if rotor_diameter not in (None, 'N/A') else 'N/A'}",
             "",
             "SHIP TO",
             f"  {destination.get('full_name', 'N/A')}",

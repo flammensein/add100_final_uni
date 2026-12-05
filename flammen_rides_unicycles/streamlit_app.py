@@ -5,6 +5,7 @@ import hmac
 import streamlit as st
 
 from configurator import (
+    _compatible_clamps,
     _compatible_rims,
     _compatible_saddles,
     _compatible_seat_posts,
@@ -122,6 +123,8 @@ def _render_frame_step(draft):
     )
     wheel_size = models[selected_model]["wheel_size"]
     model_specs = models[selected_model]
+    if model_specs.get("configuration_note"):
+        st.warning(model_specs["configuration_note"])
     compatible_tires = _compatible_tires(wheel_size, model_specs)
     if not compatible_tires:
         st.error(f"No tires are available for wheel size {wheel_size}.")
@@ -152,7 +155,7 @@ def _render_frame_step(draft):
             "Tire brand",
             tire_brands,
             index=_option_index(tire_brands, saved_tire_brand),
-            key=f"tire_brand_{wheel_size}",
+            key=f"tire_brand_{frame_brand}_{selected_model}",
             on_change=_mark_draft_started,
         )
     with col2:
@@ -161,7 +164,7 @@ def _render_frame_step(draft):
             "Tire size",
             tire_sizes,
             index=_option_index(tire_sizes, saved_tire_size),
-            key=f"tire_size_{wheel_size}_{tire_brand}",
+            key=f"tire_size_{frame_brand}_{selected_model}_{tire_brand}",
             on_change=_mark_draft_started,
         )
 
@@ -183,9 +186,9 @@ def _render_saddle_step(draft):
     frame_diameter = _frame_seatpost_diameter(
         draft["frame_brand"], draft["selected_model"]
     )
-    assigned_saddle = UNICYCLE_BRANDS[draft["frame_brand"]][
-        draft["selected_model"]
-    ].get("default_saddle", {})
+    model_specs = UNICYCLE_BRANDS[draft["frame_brand"]][draft["selected_model"]]
+    assigned_saddle = model_specs.get("default_saddle", {})
+    assigned_post = model_specs.get("default_seat_post", {})
     saved_saddle = draft.get("saddle", {})
     saved_post = draft.get("seat_post", {})
     col1, col2 = st.columns(2)
@@ -261,27 +264,45 @@ def _render_saddle_step(draft):
         post_name = st.selectbox(
             "Seatpost",
             compatible_posts,
-            index=_option_index(compatible_posts, saved_post.get("post_model")),
+            index=_option_index(
+                compatible_posts, saved_post.get("post_model", assigned_post.get("post_model"))
+            ),
         )
         post_specs = SEAT_POST_OPTIONS[post_name]
         post_lengths = post_specs.get("lengths_mm", [300])
         post_length = st.selectbox(
             "Seatpost length (mm)",
             post_lengths,
-            index=_option_index(post_lengths, saved_post.get("length_mm")),
+            index=_option_index(
+                post_lengths, saved_post.get(
+                    "length_mm",
+                    assigned_post.get("length_mm")
+                    if post_name == assigned_post.get("post_model") else None,
+                )
+            ),
         )
-        clamp_names = list(CLAMP_STYLES)
+        clamp_names = _compatible_clamps(model_specs)
+        if saved_post.get("clamp_style") and saved_post["clamp_style"] not in clamp_names:
+            st.warning("The previous clamp is incompatible. Choose a replacement.")
         clamp_name = st.selectbox(
             "Seatpost clamp",
             clamp_names,
-            index=_option_index(clamp_names, saved_post.get("clamp_style")),
+            index=_option_index(
+                clamp_names, saved_post.get("clamp_style", assigned_post.get("clamp_style"))
+            ),
         )
         clamp_color = "Standard Black"
         if CLAMP_STYLES[clamp_name].get("color_customizable", False):
             clamp_color = st.selectbox(
                 "Clamp color",
                 CLAMP_COLORS,
-                index=_option_index(CLAMP_COLORS, saved_post.get("clamp_color")),
+                index=_option_index(
+                    CLAMP_COLORS, saved_post.get(
+                        "clamp_color",
+                        assigned_post.get("clamp_color")
+                        if clamp_name == assigned_post.get("clamp_style") else None,
+                    )
+                ),
             )
 
     return {
@@ -334,7 +355,14 @@ def _render_drivetrain_step(draft):
         rim_color = st.selectbox(
             "Rim color",
             AVAILABLE_RIM_COLORS,
-            index=_option_index(AVAILABLE_RIM_COLORS, saved_rim.get("rim_color")),
+            index=_option_index(
+                AVAILABLE_RIM_COLORS,
+                saved_rim.get(
+                    "rim_color",
+                    model_specs.get("default_rim_color")
+                    if rim_name == model_specs.get("default_rim") else None,
+                ),
+            ),
         )
         rim_specs = RIM_OPTIONS[rim_name]
 
@@ -393,7 +421,13 @@ def _render_drivetrain_step(draft):
         pedal_color = st.selectbox(
             "Pedal color",
             pedal_colors,
-            index=_option_index(pedal_colors, saved_pedals.get("color")),
+            index=_option_index(
+                pedal_colors,
+                saved_pedals.get(
+                    "color", model_specs.get("default_pedal_color")
+                    if pedal_brand == model_specs.get("default_pedal") else None,
+                ),
+            ),
         )
 
         brake_data = {
@@ -406,7 +440,7 @@ def _render_drivetrain_step(draft):
         if model_specs.get("disc_brakes_supported", True):
             brakes_installed = st.checkbox(
                 "Install brakes",
-                value=saved_brakes.get("brakes_installed", True),
+                value=saved_brakes.get("brakes_installed", model_specs.get("default_brakes_installed", True)),
             )
         else:
             st.info("This frame does not support disc brakes.")

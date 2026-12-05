@@ -54,15 +54,20 @@ real customer orders.
 ### Streamlit pricing
 
 The web app uses the `PRICING` section of `product_catalog.json`, not the
-command-line app's $450 placeholder. The user-approved reference prices include
-16 starters and some component choices, but no complete bills of materials:
-new checkout and build-changing edits remain blocked until the missing data are
-available. `pricing-research.csv` lists missing option prices and
+command-line app's $450 placeholder. Reference prices include user-approved
+entries and provisional estimates. Checkout and build-changing edits require
+complete approved prices and included-component identities for the selected build.
+`pricing-research.csv` records replacement estimates and
 stock-component credits. Some catalog entries
 do not identify a purchasable SKU.
+This class project assumes all catalog inventory is available regardless of
+supplier stock status. Supplier availability notes are historical research
+context, not app inventory restrictions; compatibility and pricing still apply.
 The KH20 trials rim requires a tire for a 19-inch rim: some tires called
-"20-inch trials" fit it, but a regular 20-inch tire does not. The generic tire
-catalog does not identify which 20-inch tires fit.
+"20-inch trials" fit it, but a regular 20-inch tire does not. The KH20
+model offers the 19-inch Maxxis Creepy Crawler rather than generic 20-inch
+tires. Its brake-free default is an app assignment; the listing does not
+state whether a brake is included. Clamp and pedal credits use proxies.
 Confirm model versions, specifications, fit and included parts before quoting.
 Prices converted from EUR or GBP use the ECB's 2026-12-03
 [USD](https://www.ecb.europa.eu/rss/fxref-usd.html) and
@@ -72,6 +77,16 @@ U.S. retailer quotes. Source notes retain any product or availability caveats.
 One price is applied to every listed saddle width when the source has only one
 price. Brake-only and rotor reference prices are stored separately and do not
 stand in for a complete brake-and-rotor price.
+Replacement estimates include different-size or different-product proxies,
+including a 19-inch trials tire as the price reference for a regular 20-inch
+tire; they are not interchangeable. The custom handle-leather estimate uses a
+kit that also contains a cushion and cover. Some saddle references already
+include a leather strip, so charging the separate customization estimate may
+overlap the reference bundle; these are classroom estimates, not verified
+itemized prices. Brake combinations use a single brake plus a rotor estimate,
+except the rim-brake HS33 and the half-set Bengal 160 mm reference. Some use
+different-brand rotor or brake proxies. Adapters are excluded and neither rotor
+nor mounting compatibility is established.
 The Hatchet 27.5 app defaults to the user-identified black Nimbus Stadium
 Medium saddle. Its app-assigned brake is a
 Shimano Deore M6100 with a 180 mm
@@ -85,6 +100,9 @@ molded-stud option. The user approved using them as the Hatchet stock default
 and their $30 reference price as its credit; the starter listing gives no SKU.
 The Hatchet's polished VCX Plus cranks are selectable with a $120 credit. The
 current policy applies the $24 non-black surcharge to their silver finish.
+Its 300 mm Nimbus seatpost and red DoubleQuick clamp are the app defaults;
+the red clamp also incurs the $24 non-black surcharge. The app defaults to no
+custom handle leather without claiming the factory handle material.
 Its stock Maxxis Minion FBR 27.5 × 3.8 tire is selectable for the Hatchet
 only; its $128.33 selling price and credit average three user-approved search-result prices
 whose current values could not be verified directly. Other tire compatibility
@@ -92,6 +110,40 @@ checks still use wheel size and do not establish frame clearance.
 The stock Hatchet 27.5 rim is selectable for that model; its $90 selling price
 and replacement credit are user-approved provisional references from a 26-inch rim, not a
 verified price for the 27.5-inch rim.
+The Oracle 24 defaults to its listed Innova tire, 492 mm ERD rim, orange
+clamp, and gray 150 mm cranks. Its orange Stadium Medium saddle, aluminum
+seatpost, removable-pin pedals, and M6100/SM-RT66 brake are app assignments,
+not verified factory specifications. The tire's $56.21 price uses a different
+Duro tire as a proxy; the rim's $93.60 price uses a 482.5 mm ERD version as
+a proxy. Both prices and their replacement credits are provisional. The
+default subtotal includes $24 each for the orange saddle, orange clamp, and
+gray cranks; brake mounting fit remains unverified.
+Oracle 29 and 36 use app-assigned Stadium saddles, removable-pin pedals, and
+Shimano brakes where the source does not identify an exact model. The Oracle
+29 rim reference has no stated ERD. The Oracle 36 Stealth2 rim's $151.47
+selling price and credit use a search-indexed black braking-surface version
+as a provisional proxy; its page could not be verified directly. Brake
+mounting fit remains unverified for both.
+KH mountain and road defaults use app-assigned Medium Fusion One saddles,
+clear Wellgo pedals, and Shimano M6100 brakes. The KH24 rim's credit and
+selling price use a different-ERD rim as a provisional proxy. The KH36 tire
+is app-assigned as the Lite version. Brake and rotor prices exclude adapters;
+hub and mounting fit remain unverified.
+Club 20 and 24 default to their listed sizes, steel posts and United cranks.
+Club Logo saddle widths and the absence of brakes are app assignments.
+Their tire and rim prices and replacement credits use different-product
+proxies; the 24-inch tire proxy is half a bundle that also includes tubes.
+Qu-Ax Muni 24 and 27.5 use assigned saddle widths, pedal models and no-brake
+defaults; their rim and clamp credits use proxies. The RGB 29 specifications
+are based on a search-indexed listing that may differ from the priced model;
+its rim and 160 mm Shimano brake are app assignments and brake fit is unverified.
+Mad4One 24 uses a non-disc Fat model as a provisional price and default-parts
+reference; its match to the catalog frame and 4-inch tire clearance are
+unverified. The 27.5 and 29 references are road models, not confirmed Muni
+versions. Saddle, seatpost, clamp and rim prices use proxies; saddle width,
+and for the road references pedals and no brakes, are app assignments.
+The app warns about these uncertainties; disc and other physical fit must
+be verified before assembly.
 For the five previously listed price choices, the catalog uses the arithmetic
 mean of the supplied USD prices, rounded half up to cents. The catalog retains
 the individual prices and sources; one USD value was supplied by the user
@@ -105,7 +157,8 @@ selected non-black cushion, handle leather, clamp, rim, crank or pedal color
 adds $24; frame colors are excluded. Tax is calculated at 8%, rounded to cents;
 shipping is added afterward. A saved, unchanged build retains its original
 subtotal and tax when shipping changes. Changed builds are repriced and must
-be confirmed. Orders with web pricing must be edited in Streamlit, not the
+be confirmed. Invoices include selected component colors, seatpost length and
+brake rotor diameter. Orders with web pricing must be edited in Streamlit, not the
 command-line app.
 
 Prices are in integer cents. Within `PRICING`, `starters` maps the
@@ -150,8 +203,8 @@ saddle's mount style; seatpost `compatible_brands` entries are not used for
 matching. Frames without an available compatible seatpost and saddle are
 excluded from the frame menu, and saddles without a matching seatpost are
 excluded from the saddle menu. Missing or invalid frame diameters are reported
-as catalog errors rather than guessed. The QX RGB 29 currently has only a
-Pivotal seatpost in the catalog.
+as catalog errors rather than guessed. The QX RGB 29 offers both a Pivotal
+seatpost and a standard-mount QX RGB seatpost.
 After a configuration edit, existing components are checked for compatibility.
 If another section must change, the customer can update it or cancel the edit.
 Editing billing also prompts the customer to review shipping.
@@ -176,6 +229,8 @@ Frame seatpost-diameter references:
   25.4 mm.
 - The [QU-AX Pivotal seatpost](https://qu-ax.de/catalog/QU-AX-Pivotal-Seatpost-aluminum-316-mm)
   is 31.6 mm in diameter and 500 mm long.
+- The [QX RGB standard seatpost](https://qu-ax.de/catalog/QX-rgb-seatpost-316-mm-blue)
+  is 31.6 mm in diameter and 350 mm long.
 
 The configurator checks the listed diameter and mount specifications, not every
 physical fit or safety requirement. Verify parts and clamp compatibility against
