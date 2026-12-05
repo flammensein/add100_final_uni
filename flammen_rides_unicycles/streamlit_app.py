@@ -1140,7 +1140,7 @@ st.markdown(
     """
     <style>
     .st-key-brand_header {
-        background: linear-gradient(120deg, #1d3031, #314543);
+        background: linear-gradient(120deg, #723b2a, #3e5548);
         border-radius: 16px;
         padding: 1.5rem 2rem;
         border-left: 6px solid #e29b5d;
@@ -1160,10 +1160,13 @@ st.markdown(
         letter-spacing: 0.15em;
         text-transform: uppercase;
     }
+    [data-testid="stBaseButton-primary"]:not(:disabled) {
+        color: #142f32;
+    }
     [data-testid="stMetric"] {
-        background: #fffdf9;
-        color: #202d2e;
-        border: 1px solid #ded9ce;
+        background: #294d48;
+        color: #f6eee0;
+        border: 1px solid #658176;
         border-radius: 12px;
         padding: 1rem;
     }
