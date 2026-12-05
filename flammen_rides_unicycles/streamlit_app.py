@@ -1140,7 +1140,7 @@ st.markdown(
     """
     <style>
     .st-key-brand_header {
-        background: linear-gradient(120deg, #69354d, #723b2a, #3e5548);
+        background: linear-gradient(120deg, #7a294e, #59345e, #314847);
         border-radius: 16px;
         padding: 1.5rem 2rem;
         border-left: 6px solid #d38aa0;
@@ -1164,9 +1164,9 @@ st.markdown(
         color: #142f32;
     }
     [data-testid="stMetric"] {
-        background: #294d48;
+        background: #57384f;
         color: #f6eee0;
-        border: 1px solid #658176;
+        border: 1px solid #966d87;
         border-radius: 12px;
         padding: 1rem;
     }
