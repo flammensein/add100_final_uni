@@ -26,6 +26,8 @@ python3 -m streamlit run flammen_rides_unicycles/streamlit_app.py
 
 The app's dark workshop theme is configured in `.streamlit/config.toml`.
 Run it from the repository root so Streamlit loads that configuration.
+The layout responds to screen width rather than identifying browsers by name:
+on narrow screens, columns stack, buttons expand, and invoices wrap.
 
 The guided build uses the same catalog and component compatibility rules as the
 command-line app. Customers confirm their build before entering billing and

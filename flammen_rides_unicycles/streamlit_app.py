@@ -1140,10 +1140,10 @@ st.markdown(
     """
     <style>
     .st-key-brand_header {
-        background: linear-gradient(120deg, #723b2a, #3e5548);
+        background: linear-gradient(120deg, #69354d, #723b2a, #3e5548);
         border-radius: 16px;
         padding: 1.5rem 2rem;
-        border-left: 6px solid #e29b5d;
+        border-left: 6px solid #d38aa0;
     }
     .st-key-brand_header h1 {
         color: #fffaf1;
@@ -1172,6 +1172,27 @@ st.markdown(
     }
     @media (max-width: 640px) {
         .st-key-brand_header { padding: 1.25rem; }
+        [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+        [data-testid="stColumn"] {
+            flex: 1 1 100%;
+            min-width: 100%;
+        }
+        [data-testid="stElementContainer"]:has(> [data-testid="stButton"]),
+        [data-testid="stElementContainer"]:has(> [data-testid="stFormSubmitButton"]),
+        [data-testid="stButton"],
+        [data-testid="stFormSubmitButton"] {
+            width: 100%;
+        }
+        [data-testid="stButton"] button,
+        [data-testid="stFormSubmitButton"] button {
+            width: 100%;
+            min-height: 44px;
+        }
+        [data-testid="stCode"] pre,
+        [data-testid="stCode"] code {
+            white-space: pre-line !important;
+            overflow-wrap: anywhere;
+        }
     }
     </style>
     """,
